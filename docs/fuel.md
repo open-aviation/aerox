@@ -38,7 +38,7 @@ The AeroX catalogue reproduces the cruise-calibrated correction-factor baseline.
 | Along-path acceleration in still air | `acceleration_mps2`, m/s² | `acc_in`, units of gravity |
 | Total flow across all engines | kg/s | kg/h |
 
-For example, the AeroX result of 0.69288 kg/s above is about 2,494 kg/h at the same state. For an archived distilled teacher, NeuralFuel passes its stored engine constants and coefficients as `FuelParameters`, preserving the calibration used for that particular checkpoint.
+For example, the AeroX result of 0.69288 kg/s above is about 2,494 kg/h at the same state. To reconstruct an archived distilled teacher in AeroX, pass its stored engine constants and fitted coefficients as `FuelParameters` and convert its cruise altitude from feet to metres. NeuralFuel can run the archived neural weights directly.
 
 ## Method and limits
 
