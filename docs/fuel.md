@@ -27,6 +27,19 @@ engine = FuelParameters.from_engine("CFM56-5B4", n_engines=2, level=0.0)
 model = build_fuel_model("A320", parameters=engine)
 ```
 
+## Comparing with NeuralFuel
+
+The AeroX catalogue reproduces the cruise-calibrated correction-factor baseline. NeuralFuel’s shared ACARS network learns climb and cruise jointly from interval burn and fits its descent response in a second stage. On the A320, select `cfm56_5b` explicitly in both libraries to compare that engine family. The NeuralFuel selector is `load("a320", tier="osint", engine="cfm56_5b")`. [NeuralFuel model catalogue](https://github.com/open-aviation/neuralfuel/blob/main/models/README.md) · [A320 comparison on the same recorder flights](https://github.com/open-aviation/neuralfuel/blob/main/models/a320/README.md#independent-a320-cfm56-5b-recorder-comparison)
+
+| Quantity | AeroX `fuel_flow_kg_s` | NeuralFuel `fuel_flow` |
+|---|---|---|
+| Pressure altitude | `pressure_altitude_m`, metres | `alt_ft`, feet |
+| Static air temperature | `static_temperature_k`, kelvin | `sat_k`, kelvin |
+| Along-path acceleration in still air | `acceleration_mps2`, m/s² | `acc_in`, units of gravity |
+| Total flow across all engines | kg/s | kg/h |
+
+For example, the AeroX result of 0.69288 kg/s above is about 2,494 kg/h at the same state. For an archived distilled teacher, NeuralFuel passes its stored engine constants and coefficients as `FuelParameters`, preserving the calibration used for that particular checkpoint.
+
 ## Method and limits
 
 Required thrust equals scaled clean drag plus the mass times gravity times the sum of flight-path-angle sine and along-path acceleration in units of gravity. Drag uses the aircraft's geometry with wave drag, ISA Reynolds number, and lift equal to weight. At a supplied thrust, the engine model divides thrust by the ambient pressure ratio, then applies a smooth positive thrust floor of two percent of corrected cruise reference thrust. Powered fuel scales with corrected thrust, the Mach ratio, and the exponential of the calibrated level. A smooth fourth-power maximum with corrected engine idle flow bounds predicted fuel flow during descent. The pressure ratio and square root of the temperature ratio recover actual fuel flow.

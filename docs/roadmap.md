@@ -1,6 +1,10 @@
 # Roadmap
 
-Updated: 2026-11-28
+Updated: 2026-11-30
+
+## Since 0.7.1
+
+- The clean-flight fuel model estimates total engine flow from an aircraft state or supplied net thrust. It includes the cruise calibrations used as the grey-box baseline in NeuralFuel. [Fuel model and limits](fuel.md)
 
 ## Release 0.7.1
 

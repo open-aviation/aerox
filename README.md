@@ -108,6 +108,8 @@ The maximum lift-to-drag ratio of every turbofan aircraft in the database:
 
 ### Fuel flow
 
+The fuel API is available in source checkouts containing the changes after 0.7.1. Install that checkout with `pip install .` from its root.
+
 Compute total fuel flow in kg/s from Mach, pressure altitude in metres, mass in kg, climb angle and acceleration. The grey-box model combines aircraft drag with an engine law calibrated on cruise fuel burn for 16 aircraft types.
 
 ```python
@@ -117,7 +119,7 @@ fuel = build_fuel_model("A320", engine_family="cfm56_5b")
 print(fuel.fuel_flow_kg_s(mach=0.78, pressure_altitude_m=11000, mass_kg=65000))
 ```
 
-See [Fuel flow](docs/fuel.md) for engine selection, thrust inputs and phase-specific accuracy.
+This is the cruise-calibrated correction factor used in NeuralFuel comparisons. AeroX supplies the equations and the 20 calibrations. NeuralFuel distributes the networks trained on measured fuel burn. [Fuel API and accuracy](docs/fuel.md) · [NeuralFuel model catalogue](https://github.com/open-aviation/neuralfuel/blob/main/models/README.md)
 
 ### Kinematics
 
