@@ -1,9 +1,13 @@
-"""Grey-box clean-flight fuel model using geometry drag and corrected turbojet thrust."""
+"""Calibrated clean-flight fuel model using geometry drag and corrected engine thrust.
+
+Powered fuel flow is an effective cruise TSFC times the corrected thrust, with a
+Mach correction. Each calibration gives one effective TSFC, fitted to measured
+cruise fuel burn, so the value also absorbs the error of the drag model.
+"""
 
 from __future__ import annotations
 
 import csv
-from dataclasses import dataclass, fields
 from functools import cache
 import math
 from pathlib import Path
@@ -20,6 +24,29 @@ _TISA = aero.T0 + aero.beta * _TROP
 _EXPONENT = -aero.g0 / (aero.beta * aero.R)
 _DTROP = (_TISA / aero.T0) ** _EXPONENT
 
+# The calibrations give the effective TSFC at this reference condition.
+REFERENCE_MACH = 0.8
+REFERENCE_ALTITUDE_M = 10_668.0
+MACH_EXPONENT = 0.47
+# Smooth lower limit of the corrected thrust, as a fraction of the reference.
+_THRUST_FLOOR = 0.02
+
+# Engine name prefix to calibration family.
+_ENGINE_FAMILIES = {
+    "LEAP-1A": "leap_1a",
+    "PW11": "pw1100g",
+    "CFM56-5B": "cfm56_5b",
+    "V25": "v2500",
+    "CFM56-7B": "cfm56_7b",
+    "Trent XWB": "trent_xwb",
+    "GE90-115B": "ge90_115b",
+}
+MIXED = "mixed"
+
+
+def _isa_temperature(h):
+    return np.maximum(aero.T0 + aero.beta * h, _TISA)
+
 
 def _delta(h):
     h = np.asarray(h, dtype=float)
@@ -29,134 +56,155 @@ def _delta(h):
     )
 
 
-@dataclass(frozen=True)
-class FuelParameters:
-    """Per-engine cruise TSFC in kg/(N s), thrust in N and idle flow in kg/s.
-
-    Cruise altitude is pressure altitude in metres. Level is the natural log
-    of the powered-flow calibration factor. Engine count converts to total flow.
-    """
-
-    n_engines: int
-    tsfc_cruise: float
-    cruise_thrust_n: float
-    cruise_mach: float
-    cruise_alt_m: float
-    idle_ff_kgs: float
-    level: float = 0.0
-    mach_exp: float = 0.47
-    thrust_exp: float = 0.0
-    drag_scale: float = 1.0
-
-    @classmethod
-    def from_engine(cls, name, n_engines, **overrides):
-        """Use AeroX's ICAO and cruise data for an engine, with explicit overrides."""
-        with (_ENGINE_DATA / "engines.csv").open(encoding="utf8", newline="") as f:
-            row = next((v for v in csv.DictReader(f) if v["name"] == name), None)
-        if row is None:
-            raise ValueError(f"Unknown engine {name!r}")
-        values = {}
-        for key, column, scale in (
-            ("tsfc_cruise", "cruise_sfc", 0.001),
-            ("cruise_thrust_n", "cruise_thrust", 1.0),
-            ("cruise_mach", "cruise_mach", 1.0),
-            ("cruise_alt_m", "cruise_alt", aero.ft),
-            ("idle_ff_kgs", "ff_idl", 1.0),
-        ):
-            value = row[column]
-            if key not in overrides and (
-                not value or not math.isfinite(float(value)) or float(value) <= 0
-            ):
-                raise ValueError(f"Engine {name!r} needs an explicit {key}")
-            if value:
-                values[key] = float(value) * scale
-        return cls(n_engines=n_engines, **(values | overrides))
-
-    def __post_init__(self):
-        for field in fields(self):
-            value = getattr(self, field.name)
-            if isinstance(value, bool) or not math.isfinite(value):
-                raise ValueError(f"{field.name} must be a finite number")
-        if self.n_engines < 1 or int(self.n_engines) != self.n_engines:
-            raise ValueError("n_engines must be a positive integer")
-        for name in (
-            "tsfc_cruise",
-            "cruise_thrust_n",
-            "cruise_mach",
-            "cruise_alt_m",
-            "idle_ff_kgs",
-            "drag_scale",
-        ):
-            if getattr(self, name) <= 0:
-                raise ValueError(f"{name} must be positive")
-
-
 @cache
-def _calibrations():
+def _calibrations() -> dict[tuple[str, str], dict[str, float]]:
     with (_ENGINE_DATA / "fuel_calibrations.csv").open(
         newline="", encoding="utf8"
     ) as f:
-        result = {}
-        for row in csv.DictReader(f):
-            key = row.pop("aircraft"), row.pop("engine_family")
-            values = {k: float(v) for k, v in row.items()}
-            values["n_engines"] = int(row["n_engines"])
-            result[key] = FuelParameters(**values)
-        return result
+        return {
+            (row.pop("aircraft"), row.pop("engine_family")): {
+                k: float(v) for k, v in row.items()
+            }
+            for row in csv.DictReader(f)
+        }
+
+
+@cache
+def _engine_table() -> dict[str, dict[str, str]]:
+    with (_ENGINE_DATA / "engines.csv").open(encoding="utf8", newline="") as f:
+        return {row["name"].upper(): row for row in csv.DictReader(f)}
+
+
+def _engine_family(engine: str) -> str | None:
+    for prefix, family in _ENGINE_FAMILIES.items():
+        if engine.upper().startswith(prefix.upper()):
+            return family
+    return None
 
 
 def available_fuel_models() -> list[tuple[str, str]]:
-    """Calibrated (ICAO type, engine family) pairs; an empty family denotes a pooled fit."""
+    """Calibrated (ICAO type, engine family) pairs.
+
+    The family ``"mixed"`` is a calibration on a fleet with mixed or unknown
+    engines.
+    """
     return sorted(_calibrations())
 
 
 class FuelModel:
-    """Clean-flight, total-aircraft fuel flow from drag and corrected engine thrust."""
+    """Clean-flight fuel flow of the whole aircraft, in kg/s.
 
-    def __init__(self, aircraft: Aircraft, parameters: FuelParameters):
+    Build it with :func:`build_fuel_model`. ``tsfc`` is the effective cruise
+    TSFC per unit of thrust in kg/(N s) at Mach 0.8 and 10,668 m ISA,
+    ``idle_fuel_flow`` the idle flow of one engine in kg/s, and
+    ``reference_thrust`` the cruise thrust of one engine in N.
+    """
+
+    def __init__(
+        self,
+        aircraft: Aircraft,
+        *,
+        tsfc: float,
+        idle_fuel_flow: float,
+        reference_thrust: float,
+        engine: str | None = None,
+        calibration: str | None = None,
+    ):
+        for name, value in (
+            ("tsfc", tsfc),
+            ("idle_fuel_flow", idle_fuel_flow),
+            ("reference_thrust", reference_thrust),
+        ):
+            if isinstance(value, bool) or not math.isfinite(value) or value <= 0:
+                raise ValueError(f"{name} must be a positive finite number")
+        n_engines = aircraft.engine.number if aircraft.engine else None
+        if not n_engines or n_engines < 1:
+            raise ValueError(f"The {aircraft.icao} record has no engine count")
         self.drag: DragExpression = build_drag_model(aircraft).expression()
         if not self.drag.has_wave_drag:
             raise ValueError("The fuel model requires a drag model with wave drag")
-        self.area_m2 = aircraft.wing.area
-        self.parameters = parameters
-        cruise_theta = (
-            max(aero.T0 + aero.beta * parameters.cruise_alt_m, _TISA) / aero.T0
+        self.aircraft = aircraft
+        self.engine = engine
+        self.calibration = calibration
+        self.tsfc = float(tsfc)
+        self.idle_fuel_flow = float(idle_fuel_flow)
+        self.reference_thrust = float(reference_thrust)
+        self.n_engines = int(n_engines)
+        self._area = aircraft.wing.area
+        theta_ref = float(_isa_temperature(REFERENCE_ALTITUDE_M)) / aero.T0
+        self._corrected_reference = (
+            self.n_engines * self.reference_thrust / float(_delta(REFERENCE_ALTITUDE_M))
         )
-        self._reference_thrust = (
-            parameters.n_engines
-            * parameters.cruise_thrust_n
-            / float(_delta(parameters.cruise_alt_m))
+        self._log_sfc = math.log(self.tsfc / math.sqrt(theta_ref))
+        self._log_idle = math.log(self.n_engines * self.idle_fuel_flow)
+
+    def __repr__(self) -> str:
+        return (
+            f"FuelModel({self.aircraft.icao}, engine={self.engine!r}, "
+            f"calibration={self.calibration!r}, tsfc={self.tsfc:.4g})"
         )
-        self._log_sfc = math.log(parameters.tsfc_cruise / math.sqrt(cruise_theta))
-        self._log_idle = math.log(parameters.n_engines * parameters.idle_ff_kgs)
+
+    def fuel_flow(self, mach, h, mass, *, vs=0.0, acc=0.0, dT=0.0):
+        """Total fuel flow in kg/s.
+
+        Mach number, pressure altitude ``h`` in m, mass in kg, vertical rate
+        ``vs`` in m/s, along-path acceleration ``acc`` in m/s², and ISA
+        temperature deviation ``dT`` in K. Inputs broadcast as NumPy arrays.
+        """
+        mach, h, theta = _condition(mach, h, dT)
+        mass = np.asarray(mass, dtype=float)
+        vs = np.asarray(vs, dtype=float)
+        acc = np.asarray(acc, dtype=float)
+        if np.any(~np.isfinite(mass)) or np.any(mass <= 0):
+            raise ValueError("mass must be finite and positive")
+        if np.any(~np.isfinite(vs)) or np.any(~np.isfinite(acc)):
+            raise ValueError("vs and acc must be finite")
+        tas = mach * np.sqrt(aero.gamma * aero.R * aero.T0 * theta)
+        sin_gamma = vs / tas
+        if np.any(np.abs(sin_gamma) > 1):
+            raise ValueError("vs must not be larger than the true airspeed")
+        log_flow = self.log_flow_parts(
+            mach,
+            np.log(_delta(h)),
+            np.log(mass),
+            sin_gamma,
+            acc / aero.g0,
+            np.log(theta),
+        )[0]
+        return np.exp(log_flow)
+
+    def fuel_flow_at_thrust(self, thrust, mach, h, *, dT=0.0):
+        """Total fuel flow in kg/s for a given total net thrust in N."""
+        mach, h, theta = _condition(mach, h, dT)
+        thrust = np.asarray(thrust, dtype=float)
+        if np.any(~np.isfinite(thrust)):
+            raise ValueError("thrust must be finite")
+        log_flow = self._log_parts(
+            thrust, mach, np.log(_delta(h)), np.log(theta), self._log_sfc, np
+        )[0]
+        return np.exp(log_flow)
 
     def drag_n(self, mach, ln_delta, ln_mass, *, xp=np):
-        """Clean, level-flight drag in N using log pressure ratio and log mass in kg."""
+        """Clean, level-flight drag in N from the log pressure ratio and log mass."""
         delta = xp.exp(ln_delta)
         altitude = xp.where(
             delta > _DTROP,
             (1 - delta ** (1 / _EXPONENT)) * aero.T0 / (-aero.beta),
             _TROP - aero.R * _TISA / aero.g0 * (ln_delta - math.log(_DTROP)),
         )
-        pressure_area = 0.5 * aero.gamma * aero.p0 * delta * mach**2 * self.area_m2
+        pressure_area = 0.5 * aero.gamma * aero.p0 * delta * mach**2 * self._area
         lift = xp.exp(ln_mass) * aero.g0 / pressure_area
         return pressure_area * self.drag.cd(lift, mach, h=altitude, xp=xp)
 
-    def _log_parts(self, thrust, mach, ln_delta, ln_theta, level, b, q, xp):
-        scale = 0.02 * self._reference_thrust
+    def _log_parts(self, thrust, mach, ln_delta, ln_theta, log_sfc, xp):
+        scale = _THRUST_FLOOR * self._corrected_reference
         u = thrust / (xp.exp(ln_delta) * scale)
         bounded = xp.where(u < -30, -30.0, u)
         zero = bounded * 0
         log_thrust = (
             math.log(scale) + xp.log(xp.logaddexp(zero, bounded)) + (u - bounded)
         )
-        log_power = (
-            self._log_sfc
-            + level
-            + log_thrust
-            + b * xp.log(mach / self.parameters.cruise_mach)
-            + q * (log_thrust - math.log(self._reference_thrust))
-        )
+        log_power = log_sfc + log_thrust + MACH_EXPONENT * xp.log(mach / REFERENCE_MACH)
         log_idle = zero + self._log_idle
         correction = ln_delta + 0.5 * ln_theta
         return (
@@ -171,145 +219,136 @@ class FuelModel:
         ln_delta,
         ln_mass,
         sin_gamma,
-        acc_in,
+        acc_g,
         ln_theta,
         *,
         xp=np,
-        coefficients=None,
+        log_tsfc_factor=0.0,
     ):
-        """Natural logs of total, powered and idle kg/s; array backend preserves derivatives.
+        """Natural logs of the total, powered and idle flow in kg/s.
 
-        Inputs are Mach, log pressure ratio, log mass in kg, sine of the flight
-        path angle, acceleration in g and log temperature ratio. Optional
-        coefficients (level, Mach exponent, thrust exponent, drag scale) may be
-        differentiable scalars on the caller's backend.
+        For optimization and automatic differentiation with ``xp`` (NumPy,
+        JAX or a CasADi wrapper). Inputs are Mach, log pressure ratio, log
+        mass in kg, sine of the flight-path angle, acceleration in units of
+        g, and log temperature ratio. ``log_tsfc_factor`` multiplies the TSFC
+        by its exponential and can be a symbolic value.
         """
-        p = self.parameters
-        level, b, q, k = (
-            (p.level, p.mach_exp, p.thrust_exp, p.drag_scale)
-            if coefficients is None
-            else coefficients
-        )
-        thrust = k * self.drag_n(mach, ln_delta, ln_mass, xp=xp) + aero.g0 * xp.exp(
+        thrust = self.drag_n(mach, ln_delta, ln_mass, xp=xp) + aero.g0 * xp.exp(
             ln_mass
-        ) * (sin_gamma + acc_in)
-        return self._log_parts(thrust, mach, ln_delta, ln_theta, level, b, q, xp)
-
-    def fuel_flow_kg_s(
-        self,
-        mach,
-        pressure_altitude_m,
-        mass_kg,
-        *,
-        static_temperature_k=None,
-        sin_gamma=0.0,
-        acceleration_mps2=0.0,
-    ):
-        """Total fuel flow in kg/s at scalar or broadcastable clean-flight states."""
-        mach, delta, theta = _condition(mach, pressure_altitude_m, static_temperature_k)
-        mass = np.asarray(mass_kg, dtype=float)
-        sg = np.asarray(sin_gamma, dtype=float)
-        acc = np.asarray(acceleration_mps2, dtype=float)
-        if np.any(~np.isfinite(mass)) or np.any(mass <= 0):
-            raise ValueError("mass_kg must be finite and positive")
-        if np.any(~np.isfinite(sg)) or np.any(abs(sg) > 1) or np.any(~np.isfinite(acc)):
-            raise ValueError(
-                "sin_gamma must be within [-1, 1] and acceleration must be finite"
-            )
-        return np.exp(
-            self.log_flow_parts(
-                mach, np.log(delta), np.log(mass), sg, acc / aero.g0, np.log(theta)
-            )[0]
-        )
-
-    def from_thrust(
-        self,
-        total_aircraft_thrust_n,
-        *,
-        mach,
-        pressure_altitude_m,
-        static_temperature_k=None,
-    ):
-        """Total flow in kg/s for an independently supplied net thrust demand in N."""
-        mach, delta, theta = _condition(mach, pressure_altitude_m, static_temperature_k)
-        thrust = np.asarray(total_aircraft_thrust_n, dtype=float)
-        if np.any(~np.isfinite(thrust)):
-            raise ValueError("total_aircraft_thrust_n must be finite")
-        p = self.parameters
-        return np.exp(
-            self._log_parts(
-                thrust,
-                mach,
-                np.log(delta),
-                np.log(theta),
-                p.level,
-                p.mach_exp,
-                p.thrust_exp,
-                np,
-            )[0]
+        ) * (sin_gamma + acc_g)
+        return self._log_parts(
+            thrust, mach, ln_delta, ln_theta, self._log_sfc + log_tsfc_factor, xp
         )
 
 
-def _condition(mach, h, temperature):
+def _condition(mach, h, dT):
     mach = np.asarray(mach, dtype=float)
     h = np.asarray(h, dtype=float)
-    if np.any(~np.isfinite(h)):
-        raise ValueError("pressure_altitude_m must be finite")
-    temperature = (
-        np.maximum(aero.T0 + aero.beta * h, _TISA)
-        if temperature is None
-        else np.asarray(temperature, dtype=float)
-    )
-    if (
-        np.any(~np.isfinite(mach))
-        or np.any(mach <= 0)
-        or np.any(~np.isfinite(temperature))
-        or np.any(temperature <= 0)
-    ):
-        raise ValueError("Mach and static temperature must be positive and finite")
-    return mach, _delta(h), temperature / aero.T0
+    dT = np.asarray(dT, dtype=float)
+    if np.any(~np.isfinite(h)) or np.any(~np.isfinite(dT)):
+        raise ValueError("h and dT must be finite")
+    if np.any(~np.isfinite(mach)) or np.any(mach <= 0):
+        raise ValueError("mach must be positive and finite")
+    temperature = _isa_temperature(h) + dT
+    if np.any(temperature <= 0):
+        raise ValueError("The static temperature must be positive")
+    return mach, h, temperature / aero.T0
 
 
 def build_fuel_model(
     aircraft: Aircraft | str,
-    engine_family: str | None = None,
+    engine: str | None = None,
     *,
-    parameters: FuelParameters | None = None,
+    tsfc: float | None = None,
+    idle_fuel_flow: float | None = None,
 ) -> FuelModel:
-    """Build the pooled or sole calibrated fit, a named family, or an explicit engine model."""
+    """Build the fuel model of an aircraft type.
+
+    Without ``engine``, the model uses the calibration on a fleet with mixed
+    engines when the type has one, and else the default engine of the
+    aircraft record. With ``engine``, a name from the record's engine options,
+    it uses the calibration of that engine family, or the mixed-fleet
+    calibration of the type.
+
+    ``tsfc`` (effective cruise TSFC in kg/(N s)) and ``idle_fuel_flow`` (per
+    engine, kg/s) replace the calibrated values. For a type or engine without
+    a calibration, give ``tsfc``; the idle flow and cruise thrust then come
+    from the engine table.
+    """
     aircraft = (
         load_aircraft(aircraft.upper()) if isinstance(aircraft, str) else aircraft
     )
-    if parameters is not None:
-        if engine_family is not None:
+    code = str(aircraft.icao).upper()
+    record = aircraft.engine
+    options = [record.default, *record.options] if record else []
+    options = [name for name in options if name]
+    if engine is not None:
+        match = next((n for n in options if n.upper() == engine.upper()), None)
+        if match is None:
             raise ValueError(
-                "Choose an engine family or supply explicit fuel parameters"
+                f"Engine {engine!r} is not an option of the {code} record: {options}"
             )
-        return FuelModel(aircraft, parameters)
-    code = aircraft.icao.upper()
-    pairs = _calibrations()
-    families = [family for ty, family in pairs if ty == code]
-    family = (
-        engine_family.lower()
-        if engine_family is not None
-        else (families[0] if len(families) == 1 else "")
-    )
-    if (code, family) not in pairs:
-        raise ValueError(
-            f"No calibrated fuel model for {code} with family {family!r}; available: {families}. Supply FuelParameters for an uncalibrated engine."
+        engine = match
+
+    calibrations = _calibrations()
+    family = _engine_family(engine or (record.default if record else "") or "")
+    if engine is None and (code, MIXED) in calibrations:
+        key = (code, MIXED)
+    elif (code, family) in calibrations:
+        key = (code, family)
+        engine = engine or record.default
+    elif (code, MIXED) in calibrations:
+        key = (code, MIXED)
+    else:
+        key = None
+        engine = engine or (record.default if record else None)
+
+    if key is not None:
+        values = dict(calibrations[key])
+        calibration = key[1]
+    else:
+        if tsfc is None:
+            calibrated = sorted({ty for ty, _ in calibrations})
+            raise ValueError(
+                f"No fuel calibration for {code} with engine {engine!r}. "
+                f"Give tsfc= for an uncalibrated model. Calibrated types: {calibrated}"
+            )
+        row = _engine_table().get(str(engine).upper())
+        if row is None:
+            raise ValueError(f"Engine {engine!r} is not in the engine table")
+        values = {"idle_fuel_flow": _positive(row["ff_idl"])}
+        values["reference_thrust"] = _positive(row["cruise_thrust"]) or (
+            0.2 * (_positive(row["max_thrust"]) or math.nan)
         )
-    return FuelModel(aircraft, pairs[code, family])
+        if values["idle_fuel_flow"] is None and idle_fuel_flow is None:
+            raise ValueError(
+                f"Engine {engine!r} has no idle flow; give idle_fuel_flow="
+            )
+        calibration = None
+    if tsfc is not None:
+        values["tsfc"] = tsfc
+        calibration = None
+    if idle_fuel_flow is not None:
+        values["idle_fuel_flow"] = idle_fuel_flow
+        calibration = None
+    return FuelModel(aircraft, engine=engine, calibration=calibration, **values)
+
+
+def _positive(text: str) -> float | None:
+    try:
+        value = float(text)
+    except (TypeError, ValueError):
+        return None
+    return value if math.isfinite(value) and value > 0 else None
 
 
 def _fuel_at_thrust(model, thrust, mach, altitude, temperature):
-    """Evaluate the flight condition for the native model or the legacy thrust-only callback."""
+    """Fuel flow of the native model or a legacy thrust-only fuel model."""
     if isinstance(model, FuelModel):
-        return model.from_thrust(
-            thrust,
-            mach=mach,
-            pressure_altitude_m=altitude,
-            static_temperature_k=temperature,
+        dT = np.asarray(temperature, dtype=float) - _isa_temperature(
+            np.asarray(altitude, dtype=float)
         )
+        return model.fuel_flow_at_thrust(thrust, mach, altitude, dT=dT)
     if np.ndim(thrust) == 0:
         return model.fuel_flow_scalar(float(thrust))
     if hasattr(model, "fuel_flow_kg_s"):

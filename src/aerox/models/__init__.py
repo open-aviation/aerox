@@ -11,7 +11,7 @@ from .drag import (
     build_drag_report,
     build_parabolic_polar,
 )
-from .fuel import FuelModel, FuelParameters, available_fuel_models, build_fuel_model
+from .fuel import FuelModel, available_fuel_models, build_fuel_model
 from .kinematics import (
     KinematicParameters,
     kinematic_parameters_from_aircraft,
@@ -64,7 +64,6 @@ __all__ = [
     "EffectiveN1Envelope",
     "EffectiveThrustMap",
     "FuelModel",
-    "FuelParameters",
     "GeometryDragModel",
     "GuardedHybridLiftModel",
     "KinematicParameters",
