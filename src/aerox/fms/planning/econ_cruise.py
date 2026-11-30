@@ -20,6 +20,7 @@ from aerox.models._atmosphere import (
     unit_reynolds_number,
 )
 from aerox.models.drag import DragCondition, DragModel
+from aerox.models.fuel import FuelModel, _fuel_at_thrust
 from aerox.fms.performance import FuelFlowModel, MaximumThrustModel
 
 FloatArray = NDArray[np.float64]
@@ -47,7 +48,7 @@ class EconomyCruiseOptimizer:
     """Grid-search an ECON cruise target with one physical drag model."""
 
     drag_model: DragModel
-    fuel_flow_model: FuelFlowModel
+    fuel_flow_model: FuelFlowModel | FuelModel
     wing_area_m2: float
     maximum_thrust_model: MaximumThrustModel | None = None
     minimum_lift_coefficient: float | None = None
@@ -158,7 +159,16 @@ class EconomyCruiseOptimizer:
         if np.any(drag_coefficient <= 0.0):
             raise ValueError("drag model must return positive coefficients")
         drag = dynamic_pressure_area * drag_coefficient
-        fuel_flow = np.asarray(self.fuel_flow_model.fuel_flow_kg_s(drag), dtype=float)
+        fuel_flow = np.asarray(
+            _fuel_at_thrust(
+                self.fuel_flow_model,
+                drag,
+                mach,
+                pressure_altitude_m,
+                static_temperature_k,
+            ),
+            dtype=float,
+        )
         if fuel_flow.shape != mach.shape or np.any(~np.isfinite(fuel_flow)):
             raise ValueError(
                 "fuel-flow model must return one finite value per Mach point"

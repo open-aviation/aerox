@@ -21,6 +21,7 @@ from aerox.models._atmosphere import (
     unit_reynolds_number,
 )
 from aerox.models.drag import DragCondition, DragModel
+from aerox.models.fuel import FuelModel, _fuel_at_thrust
 from aerox.models.openap import CalibratedFuelFlow, OpenAPFuelFlowPrior
 
 FloatArray = NDArray[np.float64]
@@ -190,7 +191,7 @@ class PointMassModel:
     wing_area_m2: float
     lift_map: EffectiveLiftMap | PitchAwareLiftModel
     drag_model: DragModel
-    fuel_flow_prior: OpenAPFuelFlowPrior | CalibratedFuelFlow
+    fuel_flow_prior: OpenAPFuelFlowPrior | CalibratedFuelFlow | FuelModel
 
     def __post_init__(self) -> None:
         if not np.isfinite(self.wing_area_m2) or self.wing_area_m2 <= 0.0:
@@ -274,7 +275,15 @@ class PointMassModel:
         drag_coefficient += control.drag_coefficient_increment
         lift = dynamic_pressure * self.wing_area_m2 * lift_coefficient
         drag = dynamic_pressure * self.wing_area_m2 * drag_coefficient
-        fuel_flow = self.fuel_flow_prior.fuel_flow_scalar(control.net_thrust_n)
+        fuel_flow = float(
+            _fuel_at_thrust(
+                self.fuel_flow_prior,
+                control.net_thrust_n,
+                mach,
+                altitude,
+                control.static_temperature_k,
+            )
+        )
         return PointMassForces(
             angle_of_attack_rad=angle_of_attack,
             mach=mach,

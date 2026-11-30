@@ -13,6 +13,8 @@ from aerox.models._atmosphere import (
 )
 from aerox.fms.planning.econ_cruise import EconomyCruiseOptimizer
 from aerox.models._atmosphere import G0
+from aerox import aero
+from aerox.models.fuel import FuelModel, _fuel_at_thrust
 from aerox.navigation import wind_corrected_path
 
 from ..environment import SpatialEnvironmentProfile
@@ -310,7 +312,7 @@ def plan_continuous_speed_mass_profile(
     top_of_climb_along_path_m: float,
     top_of_descent_along_path_m: float,
     performance: ProfilePerformance,
-    fuel_flow_model: FuelFlowModel,
+    fuel_flow_model: FuelFlowModel | FuelModel,
     initial_mass_kg: float,
     environment_profile: SpatialEnvironmentProfile,
     spacing_m: float = 500.0,
@@ -529,7 +531,13 @@ def plan_continuous_speed_mass_profile(
         minimum_thrust = drag + mass * minimum_excess
         thrust = np.clip(drag + mass * demand, minimum_thrust, maximum_thrust)
         fuel_flow = np.asarray(
-            [fuel_flow_model.fuel_flow_scalar(float(value)) for value in thrust]
+            _fuel_at_thrust(
+                fuel_flow_model,
+                thrust,
+                speed / np.sqrt(aero.gamma * aero.R * temperature),
+                altitude,
+                temperature,
+            )
         )
         if fuel_flow.shape != thrust.shape or np.any(~np.isfinite(fuel_flow)):
             raise ValueError("fuel-flow model must return one finite value per point")
@@ -587,7 +595,13 @@ def plan_continuous_speed_mass_profile(
     minimum_thrust = drag + mass * minimum_excess
     thrust = np.clip(drag + mass * demand, minimum_thrust, maximum_thrust)
     fuel_flow = np.asarray(
-        [fuel_flow_model.fuel_flow_scalar(float(value)) for value in thrust]
+        _fuel_at_thrust(
+            fuel_flow_model,
+            thrust,
+            speed / np.sqrt(aero.gamma * aero.R * temperature),
+            altitude,
+            temperature,
+        )
     )
     if fuel_flow.shape != thrust.shape or np.any(~np.isfinite(fuel_flow)):
         raise ValueError("fuel-flow model must return one finite value per point")

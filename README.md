@@ -106,6 +106,19 @@ The maximum lift-to-drag ratio of every turbofan aircraft in the database:
 
 <img src="docs/figures/fleet-lift-to-drag.png" alt="Maximum lift-to-drag ratio against wing aspect ratio for turbofan aircraft" width="572">
 
+### Fuel flow
+
+Compute total fuel flow in kg/s from Mach, pressure altitude in metres, mass in kg, climb angle and acceleration. The grey-box model combines aircraft drag with an engine law calibrated on cruise fuel burn for 16 aircraft types.
+
+```python
+from aerox.models import build_fuel_model
+
+fuel = build_fuel_model("A320", engine_family="cfm56_5b")
+print(fuel.fuel_flow_kg_s(mach=0.78, pressure_altitude_m=11000, mass_kg=65000))
+```
+
+See [Fuel flow](docs/fuel.md) for engine selection, thrust inputs and phase-specific accuracy.
+
 ### Kinematics
 
 Each record also has the typical speeds and vertical rates of each flight phase, from takeoff to landing:
