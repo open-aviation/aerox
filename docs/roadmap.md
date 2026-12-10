@@ -2,9 +2,11 @@
 
 Updated: 2026-12-10
 
-## Next release
+## Release 0.10
 
 - **Drag rise above the cruise Mach number.** The wave drag has a cubic drag-rise term `30 max(0, M − M_on)³`, with the onset `M_on = max(M_cruise, MMO − 0.075)`. It is zero at and below the record cruise Mach number, so the cruise drag and the calibrated fuel model at cruise do not change. Against flight-test drag curves of ten transport types, the model gives 0.98 of the measured drag at MMO on average instead of 0.85 (nine types; the 737-300 curves end below MMO). At MMO the drag increases by 8 counts for the A320 and 737-800, 38 counts for the 777-300ER and 103 counts for the 747-400, and by at most 127 counts. `tools/fit_drag_rise_term.py` reproduces the coefficient. [Drag rise and limits](drag.md#drag-rise-above-the-cruise-mach-number)
+
+- **Control surfaces.** 20 records have aileron span stations and 18 have an aileron chord ratio, measured from manufacturer drawings. The 757-200, 767-300, 777-200 and 747-400 have elevator and rudder area ratios. The elevator area ratio of the A320 family changes from 0.48 to 0.31. The A350-900 and A350-1000 have flap stations, which lower their flap drag at the highest setting by 9.5 %. [Aircraft data](aircraft-data.md)
 
 ## Release 0.9
 
