@@ -1,19 +1,12 @@
 # Roadmap
 
-Updated: 2026-11-30
+Updated: 2026-12-10
 
-## Next release
+## Release 0.9
 
-- **Available thrust.** `build_thrust_model` gives take-off, maximum
-  continuous, maximum climb, maximum cruise and idle thrust from the type
-  certificate ratings of 528 engine variants, with a fitted lapse, flat
-  rating and a correction of the maximum climb and cruise ratings to
-  published CFM56 maximum cruise thrust. The Mach trend of the lapse at
-  altitude follows open engine decks. `tools/fit_thrust_lapse.py`
-  reproduces the lapse constants.
-  [Thrust model and limits](thrust.md)
-- **Data.** The 737 MAX 8 engine option LEAP-1B28B1J1 is now LEAP-1B28BBJ1,
-  the name in the type certificate and the ICAO databank.
+- **Available thrust.** `build_thrust_model` gives take-off, maximum continuous, maximum climb, maximum cruise and idle thrust from the type certificate ratings of 528 engine variants, with a fitted lapse, a flat rating and a correction of the maximum climb and cruise ratings to published CFM56 maximum cruise thrust. It covers the default engine of 93 of the 102 turbofan records. `tools/fit_thrust_lapse.py` reproduces the lapse constants. [Thrust model and limits](thrust.md)
+- **Viewer.** The 3D and 2D views draw the flaps, slats, elevators and rudder that a record describes, show their values, and turn the flaps and slats to a recorded setting. A dashed outline marks a surface drawn with a drawing default. [Aircraft data](aircraft-data.md)
+- **Data.** The 737 MAX 8 engine option LEAP-1B28B1J1 is now LEAP-1B28BBJ1, the name in the type certificate and the ICAO databank.
 
 ## Release 0.8
 
