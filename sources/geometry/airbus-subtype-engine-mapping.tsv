@@ -9,6 +9,16 @@ A306	A300 B4-622R	PW4158	PRATT & WHITNEY PW 4158	easa_a172_issue_08	Section 17.2
 A306	A300 F4-605R	CF6-80C2A5; CF6-80C2A5F	GENERAL ELECTRIC CF6-80C2A5; GENERAL ELECTRIC CF6-80C2A5F	easa_a172_issue_08	Section 18.2; PDF p.52	certified A300 F4-600R freighter installations
 A306	A300 F4-622R	PW4158	PRATT & WHITNEY PW 4158	easa_a172_issue_08	Section 18.2; PDF p.52	certified A300 F4-600R freighter installation
 A306	A300 C4-605R Variant F	CF6-80C2A5	GENERAL ELECTRIC CF6-80C2A5	easa_a172_issue_08	Section 19.2; PDF p.54	certified exclusive-cargo variant
+A310	A310-203	CF6-80A3	GENERAL ELECTRIC CF6-80A3	easa_a172_issue_08	Section 11.2; PDF p.34	certified A310-200 installation
+A310	A310-221	JT9D-7R4D, -7R4D1	PRATT & WHITNEY JT9D-7R4D1	easa_a172_issue_08	Section 11.2; PDF p.34	certified A310-200 installation	The EEDB row "JT9D-7R4D, -7R4D1" covers the JT9D-7R4D1
+A310	A310-222	JT9D-7R4E, -7R4E1	PRATT & WHITNEY JT9D-7R4E1	easa_a172_issue_08	Section 11.2; PDF p.34	certified A310-200 installation	The EEDB row "JT9D-7R4E, -7R4E1" covers the JT9D-7R4E1
+A310	A310-204	CF6-80C2A2	GENERAL ELECTRIC CF6-80C2A2	easa_a172_issue_08	Section 11.2; PDF p.34	certified A310-200 installation
+A310	A310-203C	CF6-80A3	GENERAL ELECTRIC CF6-80A3	easa_a172_issue_08	Section 12.2; PDF p.36	certified A310-203C installation
+A310	A310-322	JT9D-7R4E, -7R4E1	PRATT & WHITNEY JT9D-7R4E1	easa_a172_issue_08	Section 13.2; PDF p.38	certified A310-300 installation	The EEDB row "JT9D-7R4E, -7R4E1" covers the JT9D-7R4E1
+A310	A310-304	CF6-80C2A2	GENERAL ELECTRIC CF6-80C2A2	easa_a172_issue_08	Section 13.2; PDF p.38	certified A310-300 installation
+A310	A310-324	PW4152	PRATT & WHITNEY PW 4152	easa_a172_issue_08	Section 13.2; PDF p.38	certified A310-300 installation
+A310	A310-308	CF6-80C2A8; CF6-80C2A2	GENERAL ELECTRIC CF6-80C2A8; GENERAL ELECTRIC CF6-80C2A2	easa_a172_issue_08	Section 13.2; PDF p.38	certified A310-300 installations
+A310	A310-325	PW4156	PRATT & WHITNEY 4156A	easa_a172_issue_08	Section 13.2; PDF p.38	certified A310-300 installation	The certified PW4156A maps to the EEDB row PW4156 (249.1 kN, equal to the TCDS take-off thrust of 24,908 daN in Section 14.2)
 A318	A318-111	CFM56-5B8/P	CFMI CFM 56-5B8/P	easa_a064_issue_63	Section 4 III.5; PDF p.169	basic certified installation	MOD 37147/38770 changes the denomination to CFM 56-5B8/3
 A318	A318-112	CFM56-5B9/P	CFMI CFM 56-5B9/P	easa_a064_issue_63	Section 4 III.5; PDF p.169	basic certified installation	MOD 37147/38770 changes the denomination to CFM 56-5B9/3
 A318	A318-121	PW6122A	PW 6122A	easa_a064_issue_63	Section 4 III.5; PDF p.169	basic certified installation

@@ -556,6 +556,10 @@ FIELD flaps.eta_outboard
   Notes: Jenkinson "Flap Span/Wing Span"; CAD checks (A320, 737-800) show it equals the outboard flap station / semi-span from the centreline, not the net flapped span Rudolph 1996 (sect. 2.4.2): articulating vane/main double-slotted inboard, single-slotted outboard Outboard station interpretation checked on A320 and B738 drawings.
 END FIELD
 
+LEGACY PARAMETERS
+  This record was added after the original aerox database and has no original aerox values.
+  The kinematic values without a named source above are copied from the A306 record.
+
 DRAG MODEL
   Active aerox physical drag model and reference-condition polar snapshot.
   Scaled or substituted geometry fields: wing.root_chord, engine.nacelle_max_diameter, engine.nacelle_length
@@ -655,10 +659,10 @@ FIELD subtypes
   Value: 10 unique certified subtype mapping(s)
   Status: certified-published
   Source: easa_a172_issue_08 | icao_eedb_issue_32
-  Page or section: Section 11.2, p. 34 | Section 12.2, p. 36 | Section 13.2, p. 38 | Section 14.2, p. 42
+  Page or section: Section 11.2; PDF p.34 | Section 12.2; PDF p.36 | Section 13.2; PDF p.38
   Applicability: Certified subtype applicability with query identifiers normalized to ICAO EEDB Issue 32.
+  Evidence inventory: sources/geometry/airbus-subtype-engine-mapping.tsv
   Engine table: src/aerox/data/engines/engines.csv
-  Notes: The EEDB names the JT9D-7R4D1 and JT9D-7R4E1 rows "JT9D-7R4D, -7R4D1" and "JT9D-7R4E, -7R4E1". The certified PW4156A (A310-325) maps to the EEDB row PW4156 (249.1 kN, equal to the TCDS take-off thrust of 24,908 daN).
   Mappings:
     A310-203:
       - CF6-80A3
@@ -682,7 +686,3 @@ FIELD subtypes
     A310-325:
       - PW4156
 END FIELD
-
-LEGACY PARAMETERS
-  This record was added after the original aerox database and has no original aerox values.
-  The kinematic values without a named source above are copied from the A306 record.
