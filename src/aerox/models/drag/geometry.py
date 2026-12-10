@@ -322,7 +322,11 @@ class GeometryDragModel(CdShorthand):
 
 @dataclass(frozen=True)
 class TransonicGeometryDragBreakdown:
-    """Geometry-derived drag components plus the canonical wave increment."""
+    """Geometry-derived drag components plus the canonical wave increment.
+
+    ``wave`` includes ``drag_rise``, the cubic term above the drag-rise onset
+    Mach.
+    """
 
     component_parasite: Mapping[str, FloatArray]
     parasite_increments: Mapping[str, FloatArray]
@@ -335,6 +339,7 @@ class TransonicGeometryDragBreakdown:
     slat: FloatArray
     gear: FloatArray
     wave: FloatArray
+    drag_rise: FloatArray
     critical_mach: FloatArray
     total: FloatArray
 
@@ -379,6 +384,12 @@ class TransonicGeometryDragModel(CdShorthand):
     def critical_mach(self, lift_coefficient: ArrayLike) -> FloatArray:
         return self.wave_drag.critical_mach(lift_coefficient)
 
+    @property
+    def drag_rise_onset_mach(self) -> float | None:
+        """Mach number above which the drag-rise term adds to the wave drag."""
+
+        return self.wave_drag.drag_rise_onset_mach
+
     def expression(self) -> DragExpression:
         """The model as a closed-form expression for any math backend.
 
@@ -394,6 +405,7 @@ class TransonicGeometryDragModel(CdShorthand):
                 - 0.108
             ),
             critical_mach_slope=-0.1 / cosine**3,
+            drag_rise_onset_mach=self.wave_drag.drag_rise_onset_mach,
         )
 
     def breakdown(
@@ -423,6 +435,7 @@ class TransonicGeometryDragModel(CdShorthand):
             slat=base.slat,
             gear=base.gear,
             wave=wave,
+            drag_rise=self.wave_drag.drag_rise(mach),
             critical_mach=critical,
             total=base.total + wave,
         )

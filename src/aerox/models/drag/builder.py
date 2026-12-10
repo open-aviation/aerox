@@ -45,7 +45,7 @@ from .geometry import (
     geometry_drag_model_from_dimensions,
 )
 from .polar import ParabolicDragPolar, project_parabolic_polar
-from .wave import KornLockWaveDrag
+from .wave import KornLockWaveDrag, drag_rise_onset_mach
 
 GEOMETRY_DRAG_MODEL_ID = "aerox-geometry-drag-v2"
 KORN_LOCK_WAVE_DRAG_MODEL_ID = "aerox-korn-lock-wave-v1"
@@ -1019,7 +1019,9 @@ def build_drag_model(
     """Build the full drag model of an aircraft from its geometry.
 
     The zero-lift drag changes with the Mach and Reynolds number, and aircraft
-    with a wave drag model also have wave drag above the critical Mach number.
+    with a wave drag model also have wave drag above the critical Mach number,
+    and a drag-rise term above the drag-rise onset Mach (see
+    :mod:`aerox.models.drag.wave`).
     Flap, slat and landing gear drag apply when the condition has them deployed
     (see :mod:`aerox.models.drag.deployed`).
     For a constant ``CD = cd0 + k CL²``, use :func:`build_parabolic_polar`.
@@ -1039,6 +1041,10 @@ def build_drag_model(
         wing_sweep_rad=float(np.deg2rad(geometry.wing_sweep_deg)),
         thickness_to_chord_ratio=geometry.wing_thickness_to_chord_ratio,
         technology_factor=float(drag.wave_drag_technology_factor),
+        drag_rise_onset_mach=drag_rise_onset_mach(
+            float(drag.reference_mach),
+            None if aircraft.mmo is None else float(aircraft.mmo),
+        ),
     )
     return TransonicGeometryDragModel(
         base_model=base,

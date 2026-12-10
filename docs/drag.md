@@ -35,7 +35,8 @@ CD = CD0(Re, M) + CDi(CL) + CDp(CL) + CDw(CL, M)
 - **Induced drag, `CDi`.** `CL² / (π A e)`, with the span efficiency factor `e`
   stored in the aircraft record.
 - **Lift-dependent profile drag, `CDp`.** Grows with `CD0` and `CL²`.
-- **Wave drag, `CDw`.** The Korn equation with Lock's fourth-power law. It is
+- **Wave drag, `CDw`.** The Korn equation with Lock's fourth-power law, plus
+  a drag-rise term above the cruise Mach number (see below). The Lock part is
   zero below the critical Mach number. The drag-divergence Mach number is
   `κ / cos Λ − (t/c) / cos² Λ − CL / (10 cos³ Λ)`, with the quarter-chord
   sweep `Λ`, and the critical Mach number is 0.108 lower. The technology
@@ -53,6 +54,21 @@ CD = CD0(Re, M) + CDi(CL) + CDp(CL) + CDw(CL, M)
   `drag.wave_drag_technology_factor` holds the value in use, and
   `drag.wave_drag_source_tier` is `C-airfoil-class` when it comes from the
   class.
+
+  The drag-rise term adds
+
+  ```
+  ΔCD = K max(0, M − M_on)³,   M_on = max(M_cr, MMO − G),   K = 30,   G = 0.075
+  ```
+
+  to the wave drag. `M_cr` is the record cruise Mach number
+  `drag.reference_mach`, and `MMO` is the record `mmo`; without an MMO,
+  `M_on = M_cr`. The term does not depend on the lift coefficient. It is zero
+  at and below the cruise Mach number, so the drag at cruise does not change.
+  The value and the slope are continuous at `M_on`. `G` limits the onset for
+  records whose cruise Mach number is far below MMO, so the term adds at most
+  `K G³ = 0.0127` (127 counts) at MMO. See [Drag rise above the cruise Mach
+  number](#drag-rise-above-the-cruise-mach-number) for the fit and its limits.
 
 The model is identified as `aerox-geometry-drag-v2` and the wave drag as
 `aerox-korn-lock-wave-v1` in the `drag` group of each record.
@@ -251,7 +267,9 @@ print(b.span_induced, b.lift_dependent_profile, b.total)
 ```
 
 For aircraft with wave drag (the A320 above), the breakdown also has
-`b.wave` and `b.critical_mach`. For the other aircraft these two fields do not
+`b.wave`, `b.drag_rise` and `b.critical_mach`. `b.wave` includes
+`b.drag_rise`. The onset Mach number of the drag-rise term is
+`model.drag_rise_onset_mach`. For the other aircraft these fields do not
 exist.
 
 `build_drag_report` rebuilds the drag model parameters from the aircraft
@@ -341,10 +359,40 @@ reynolds_per_m = aircraft_reynolds / sqrt(reference_area_m2)
   above the same reference model on average. Give the real altitude or
   Reynolds number: at cruise altitude, a Mach number of 0.6 gives a Reynolds
   number that is too low, and the drag is then about 10 % too high.
-- Between the cruise Mach number and MMO the model is too low, by about 10 %
-  on average and by about 18 % at MMO, against published flight-test curves
-  for ten transport types, with the supercritical technology factor 0.95 for
-  every type. The wave drag starts too late and rises too slowly. See the
-  [roadmap](roadmap.md).
+- At MMO, the model gives 0.98 of the measured flight-test drag on average
+  for nine transport types, with the limits listed in the next section.
 - The record field `drag.confidence` rates the geometry behind each model as
   medium, medium-low, or low.
+
+### Drag rise above the cruise Mach number
+
+The drag-rise coefficient `K` comes from the flight-test drag curves of ten
+transport types in Obert, *Aerodynamic Design of Transport Aircraft* (2009),
+chapter 24, as digitized by Krull
+([doi:10.7910/DVN/2UBNIE](https://doi.org/10.7910/DVN/2UBNIE)). The types
+are the 737-300, 737-800, 747-100, 757-200, 767-300, 777-200, A300B2,
+A320-200, A340-200 and MD-11. The 747-100, A300B2 and A340-200 use the
+geometry of the B744, A306 and A343 records. The fit uses the rise of the
+measured drag from the record cruise Mach number to MMO, with equal weight
+for each type. It gives `K = 30.5`, and 29.4 to 33.1 when one type is left
+out. `tools/fit_drag_rise_term.py` reproduces the fit, and its `--check`
+option confirms that the constant in `wave.py` agrees with it.
+
+In every type the measured rise starts near the cruise Mach number of the
+type. Without the term, the model gives 0.85 of the measured drag at MMO on
+average. With the term, the ratio is 0.98, and the RMS error of the rise from
+the cruise Mach number to MMO falls from 16.1 to 8.2 drag counts. The
+737-300 curves end below MMO and have no ratio at MMO.
+
+Limits:
+
+- The 767-300 gets 15 % too much drag at MMO.
+- Types whose model drag is low at cruise stay low at MMO: the A320 gets 0.87
+  and the 737-800 0.91 of the measured drag.
+- Wind-tunnel data of the NASA Common Research Model and the DLR-F4 show a
+  rise that starts inside the cruise range. The term does not add this rise.
+- The flight-test curves are of older types. No data test the business and
+  regional jets.
+- The gradual drag increase below the cruise Mach number is not modelled.
+- The onset depends on the record cruise Mach number. Most of these values
+  are typical values without a traced source.

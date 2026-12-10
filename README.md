@@ -177,7 +177,7 @@ cas = aero.mach2cas(mach=0.78, h=10_000)   # m/s
 
 ## Current accuracy and limits
 
-- At cruise, the drag model agrees with a reference performance model within 5 % for most jet transports. In climb and descent near Mach 0.6 it is 2 to 3 % above that model. Between the cruise Mach number and MMO it is too low, by about 10 % on average.
+- At cruise, the drag model agrees with a reference performance model within 5 % for most jet transports. In climb and descent near Mach 0.6 it is 2 to 3 % above that model. At MMO it gives 0.98 of the measured flight-test drag on average for nine transport types, from 0.87 for the A320 to 1.15 for the 767-300 (see [Drag](docs/drag.md#drag-rise-above-the-cruise-mach-number)).
 - Flap, slat and landing gear drag come from handbook methods: GASP for flaps and Torenbeek for slats and landing gear. Spoiler drag is not modelled.
 - The fuel model is calibrated in cruise. For the A320 with CFM56-5B, its error is about 2 % in climb and cruise, but about 43 % in descent.
 - Against published maximum cruise thrust at cruise altitude, the mean error of the thrust model is about 9 %. Below 10,000 ft its maximum climb thrust has no reference other than ANP, and it is 14 % above ANP. Idle thrust has no supporting data.
@@ -186,7 +186,7 @@ cas = aero.mach2cas(mach=0.78, h=10_000)   # m/s
 ## Sources
 
 - **Aircraft data.** Type certificate data sheets (EASA, FAA, Transport Canada, CAA New Zealand), manufacturer airport planning documents, and manufacturer CAD drawings (Airbus, Boeing), from which the wing and tail geometry is measured. Military types use NASA technical reports and USAF fact sheets. Every geometry and mass value in a record has a source note under `src/aerox/data/aircraft/sources`. The cited documents are listed in `sources/sources.yml`, and the drawings and measurement tables are in `sources/`. Values not yet traced to such a document are marked `legacy-unverified`. The kinematic values have no source notes yet.
-- **Drag methods.** Component drag build-up after Raymer, Kroo, and Scholz, nacelle and pylon terms after FLOPS and SUAVE, wave drag from the Korn equation with Lock's fourth-power law, flap drag after GASP, and slat and landing gear drag after Torenbeek.
+- **Drag methods.** Component drag build-up after Raymer, Kroo, and Scholz, nacelle and pylon terms after FLOPS and SUAVE, wave drag from the Korn equation with Lock's fourth-power law and a drag-rise term fitted to flight-test drag curves in Obert (2009), flap drag after GASP, and slat and landing gear drag after Torenbeek.
 - **Fuel flow.** Engine idle fuel flow from the ICAO Aircraft Engine Emissions Databank (issue 32). The effective cruise TSFC of each calibration is fitted to measured cruise fuel burn.
 - **Thrust.** Take-off and maximum continuous ratings and flat-rating temperatures from EASA, UK CAA, JCAB and FAA engine type certificate data sheets, listed in `sources/sources.yml`. Bypass ratios from the ICAO Aircraft Engine Emissions Databank. Maximum cruise thrust points from manufacturer pages and published engine tables, in `src/aerox/data/engines/engine_max_cruise.csv`. The Mach-number shape of the lapse at altitude from NASA Aviary engine decks (Apache License 2.0), in `sources/engines/deck-thrust-shapes.tsv`.
 - **Atmosphere.** `aerox.aero` is ported from `openap.aero` (OpenAP 2.6.0).

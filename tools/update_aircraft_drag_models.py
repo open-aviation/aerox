@@ -434,7 +434,8 @@ is handled by the condition-aware physical model. For
 {summary["active_wave_model_coverage"]} subsonic civil turbofans, the runtime
 model also derives critical Mach from sweep, thickness ratio, lift coefficient,
 and a stored airfoil-technology factor, then applies the Lock fourth-power wave
-increment. The coefficient `20` and the critical-Mach equation are owned by the
+increment and a cubic drag-rise term above `max(reference Mach, MMO - 0.075)`.
+The coefficients and the critical-Mach equation are owned by the
 versioned `aerox-korn-lock-wave-v1` formulation rather than duplicated in every
 aircraft file. Piston, turboprop, supersonic, and special military layouts are
 explicitly marked not applicable; no transonic prior is fabricated for them.

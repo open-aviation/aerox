@@ -2,6 +2,10 @@
 
 Updated: 2026-12-10
 
+## Next release
+
+- **Drag rise above the cruise Mach number.** The wave drag has a cubic drag-rise term `30 max(0, M − M_on)³`, with the onset `M_on = max(M_cruise, MMO − 0.075)`. It is zero at and below the record cruise Mach number, so the cruise drag and the calibrated fuel model at cruise do not change. Against flight-test drag curves of ten transport types, the model gives 0.98 of the measured drag at MMO on average instead of 0.85 (nine types; the 737-300 curves end below MMO). At MMO the drag increases by 8 counts for the A320 and 737-800, 38 counts for the 777-300ER and 103 counts for the 747-400, and by at most 127 counts. `tools/fit_drag_rise_term.py` reproduces the coefficient. [Drag rise and limits](drag.md#drag-rise-above-the-cruise-mach-number)
+
 ## Release 0.9
 
 - **Available thrust.** `build_thrust_model` gives take-off, maximum continuous, maximum climb, maximum cruise and idle thrust from the type certificate ratings of 528 engine variants, with a fitted lapse, a flat rating and a correction of the maximum climb and cruise ratings to published CFM56 maximum cruise thrust. It covers the default engine of 93 of the 102 turbofan records. `tools/fit_thrust_lapse.py` reproduces the lapse constants. [Thrust model and limits](thrust.md)
@@ -120,9 +124,11 @@ Updated: 2026-12-10
 - Drag agrees with a reference performance model within 5 % at cruise for most
   jet transports. In climb and descent near Mach 0.6, at the flown altitude,
   it is 2 to 3 % above that model.
-- Between the cruise Mach number and MMO, drag is too low: about 10 % on
-  average and about 18 % at MMO, against published flight-test curves. The
-  wave drag starts too late and rises too slowly.
+- At MMO, drag is 0.98 of published flight-test curves on average, from
+  0.87 for the A320 to 1.15 for the 767-300. The drag-rise onset depends on
+  the record cruise Mach number, which mostly has no traced source. The
+  gradual drag increase below the cruise Mach number is not modelled, and no
+  data test the business and regional jets.
 - High-lift drag uses representative flap and slat angles. Chord, slat
   geometry and flap stations are sparse. The model has no separate terms
   for trim, slot-gap scheduling, ground effect or gear interference.
@@ -137,12 +143,9 @@ Updated: 2026-12-10
 
 ## Planned work
 
-1. **Drag rise above the cruise Mach number.** A wave drag method that
-   starts earlier and rises faster, and sourced wing thickness ratios and
-   sweep angles for the records that use default values. Two studies of
-   published methods found no replacement that improves the drag near MMO
-   and keeps the cruise drag. The two references used differ by about 5 %
-   at cruise, so the next check uses measured flight data.
+1. **Drag rise above the cruise Mach number.** Sourced cruise Mach numbers
+   for the drag-rise onset, and sourced wing thickness ratios and sweep
+   angles for the records that use default values.
 2. **Wing reference areas.** Confirmed sources for the open values listed
    above.
 3. **High-lift data.** Obtain flap chord, flap and slat stations, and actual
