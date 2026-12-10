@@ -79,3 +79,9 @@ Nacelle geometry
       sources; those rows use the short-duct default.
     - No pylon dimensions are published; pylons are 20 % of the nacelle
       friction and form drag.
+
+Bypass ratios of engines outside the ICAO databank
+  File: engine_bypass_ratios.csv
+  Maintained by hand. One row per engine family with a published bypass
+  ratio and its source. The thrust model uses a row only when the ICAO
+  databank has no bypass ratio for the engine or its family.

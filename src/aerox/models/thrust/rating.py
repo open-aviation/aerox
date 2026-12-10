@@ -166,6 +166,18 @@ def _icao() -> dict[str, dict[str, str]]:
 
 
 @cache
+def _family_bypass_ratios() -> dict[str, float]:
+    """Published bypass ratios of engine families outside the ICAO databank."""
+    with (_ENGINE_DATA / "engine_bypass_ratios.csv").open(
+        encoding="utf8", newline=""
+    ) as f:
+        return {
+            row["engine_family"]: float(row["bypass_ratio"])
+            for row in csv.DictReader(f)
+        }
+
+
+@cache
 def _cruise_points() -> dict[str, dict[str, str]]:
     """Points used for the correction: those of a source that defines the value
     as maximum cruise thrust (CORRECTION_SOURCES)."""
@@ -500,6 +512,9 @@ def _engine_model(
             if family_bpr:
                 bpr = median(family_bpr)
                 defaults.append("bypass_ratio_of_family")
+            elif row["engine_family"] in _family_bypass_ratios():
+                bpr = _family_bypass_ratios()[row["engine_family"]]
+                defaults.append("bypass_ratio_of_literature")
         values.update(
             rating_source="tcds",
             thrust_definition=row["thrust_definition"],

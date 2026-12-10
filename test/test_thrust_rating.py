@@ -122,7 +122,7 @@ def test_coverage_of_the_aircraft_records():
             sources[build_thrust_model(code).rating_source] += 1
         except ValueError:
             sources["error"] += 1
-    assert sources == {"tcds": 78, "icao": 2, "error": 22}
+    assert sources == {"tcds": 79, "icao": 2, "error": 21}
 
 
 def test_static_thrust_equals_the_table_value():
@@ -343,3 +343,12 @@ def test_lapse_constants_match_the_fit():
     ledger = yaml.safe_load(Path("sources/sources.yml").read_text())["sources"]
     assert {r["source"] for r in rows} <= {s["id"] for s in ledger}
     assert {r["fit"] for r in rows} == {"yes", "no"}
+
+
+def test_bypass_ratio_of_engine_outside_icao_databank():
+    """The CFE738 has a type-certificate rating but no ICAO databank entry."""
+    model = build_thrust_model("F2TH")
+    assert model.rating_source == "tcds"
+    assert model.bypass_ratio == pytest.approx(5.3)
+    assert "bypass_ratio_of_literature" in model.defaults
+    assert model.max_takeoff(0.0, 0.0) == pytest.approx(2 * 26325, rel=0.01)
