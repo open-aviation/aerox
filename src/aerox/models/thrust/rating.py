@@ -65,11 +65,15 @@ IDLE_FRACTION = 0.07
 RATINGS = ("takeoff", "max_continuous", "max_climb", "max_cruise", "idle")
 
 # Explicit record-name aliases to type-certificate variants. EASA TCDS E.066
-# lists the CFM56-3 models without their sub-model suffixes.
+# lists the CFM56-3 models without their sub-model suffixes. FAA TCDS E6WE
+# Note 11 defines the nameplate form TFE731-2-XY as the basic TFE731-2 model
+# with an installation rating code X and an equipment code Y.
 RATING_ALIASES = {
     "CFM56-3-B1": "CFM56-3",
     "CFM56-3B-2": "CFM56-3B",
     "CFM56-3C-1": "CFM56-3C",
+    "TFE731-2-2B": "TFE731-2",
+    "TFE731-2-3B": "TFE731-2",
 }
 # Sub-model and installation suffixes tried in this order when a name has no
 # exact entry, for example CFM56-5B8 -> CFM56-5B8/P and Trent 772 -> Trent 772-60.

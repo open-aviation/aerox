@@ -4473,6 +4473,43 @@ sources:
   redistribution: link-only
   notes:
   - Take-off, maximum continuous and flat-rating values for BR700-715 in sources/engines/engine-ratings.tsv.
+- id: engine_tcds_easa_tcds_e_034_issue_10
+  title: 'Type Certificate Data Sheet EASA TCDS E.034 Issue 10, SaM146 engines'
+  organization: European Union Aviation Safety Agency
+  url: 'https://www.easa.europa.eu/en/downloads/7737/en'
+  document_number: 'EASA TCDS E.034 Issue 10'
+  publication_date: '2022-07-11'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Take-off, maximum continuous and flat-rating values for SaM146 in sources/engines/engine-ratings.tsv.
+  - Issue 10 records a temporary suspension of the type certificate; the ratings are unchanged.
+- id: engine_tcds_easa_tcds_e_036_issue_24
+  title: 'Type Certificate Data Sheet EASA TCDS E.036 Issue 24, Trent 1000, Trent 7000 engines'
+  organization: European Union Aviation Safety Agency
+  url: 'https://www.easa.europa.eu/en/downloads/7733/en'
+  document_number: 'EASA TCDS E.036 Issue 24'
+  publication_date: '2026-06-09'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Cross-check of the Trent 1000 and Trent 7000 values in sources/engines/engine-ratings.tsv; no rows are taken from this sheet.
+- id: engine_tcds_easa_tcds_e_042_issue_07
+  title: 'Type Certificate Data Sheet EASA TCDS E.042 Issue 07, Trent 700 engines'
+  organization: European Union Aviation Safety Agency
+  url: 'https://www.easa.europa.eu/en/downloads/7723/en'
+  document_number: 'EASA TCDS E.042 Issue 07'
+  publication_date: '2022-10-13'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Cross-check of the Trent 700 values in sources/engines/engine-ratings.tsv; no rows are taken from this sheet.
 - id: engine_tcds_easa_tcds_e_047_issue_04
   title: 'Type Certificate Data Sheet EASA TCDS E.047 Issue 04, Trent 800 engines'
   organization: European Union Aviation Safety Agency, hosted by UK Civil Aviation Authority
@@ -4557,6 +4594,31 @@ sources:
   redistribution: link-only
   notes:
   - Take-off, maximum continuous and flat-rating values for CFM56-5A in sources/engines/engine-ratings.tsv.
+- id: engine_tcds_easa_tcds_e_111_issue_20
+  title: 'Type Certificate Data Sheet EASA TCDS E.111 Issue 20, Trent XWB engines'
+  organization: European Union Aviation Safety Agency
+  url: 'https://www.easa.europa.eu/en/downloads/7635/en'
+  document_number: 'EASA TCDS E.111 Issue 20'
+  publication_date: '2026-03-30'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Cross-check of the Trent XWB values in sources/engines/engine-ratings.tsv; no rows are taken from this sheet.
+- id: engine_tcds_easa_tcds_im_e_002_issue_05
+  title: 'Type Certificate Data Sheet EASA TCDS IM.E.002 Issue 05, GE90 engines'
+  organization: European Union Aviation Safety Agency
+  url: 'https://www.easa.europa.eu/en/downloads/7799/en'
+  document_number: 'EASA TCDS IM.E.002 Issue 05'
+  publication_date: '2023-03-05'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Cross-check of the GE90 values in sources/engines/engine-ratings.tsv; no rows are taken from this sheet.
+  - Records that the GE90-75B model was deleted from the FAA type certificate on 1995-07-24.
 - id: engine_tcds_easa_tcds_im_e_007_issue_03
   title: 'Type Certificate Data Sheet EASA TCDS IM.E.007 Issue 03, CF6-80E1 engines'
   organization: European Union Aviation Safety Agency, hosted by UK Civil Aviation Authority
@@ -4629,6 +4691,18 @@ sources:
   redistribution: link-only
   notes:
   - Take-off, maximum continuous and flat-rating values for PW4000-94 in sources/engines/engine-ratings.tsv.
+- id: engine_tcds_easa_tcds_im_e_058_issue_10
+  title: 'Type Certificate Data Sheet EASA TCDS IM.E.058 Issue 10, AS907 engines'
+  organization: European Union Aviation Safety Agency
+  url: 'https://www.easa.europa.eu/en/downloads/7703/en'
+  document_number: 'EASA TCDS IM.E.058 Issue 10'
+  publication_date: '2026-07-30'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Cross-check of the AS907 values in sources/engines/engine-ratings.tsv; no rows are taken from this sheet.
 - id: engine_tcds_easa_tcds_im_e_069_issue_04
   title: 'Type Certificate Data Sheet EASA TCDS IM.E.069 Issue 04, V2500-A5, V2500-D5, V2500-E5 engines'
   organization: European Union Aviation Safety Agency, hosted by UK Civil Aviation Authority
@@ -4653,6 +4727,66 @@ sources:
   redistribution: link-only
   notes:
   - Take-off, maximum continuous and flat-rating values for PW1500G, PW1900G in sources/engines/engine-ratings.tsv.
+- id: engine_tcds_easa_tcds_im_e_093_issue_14
+  title: 'Type Certificate Data Sheet EASA TCDS IM.E.093 Issue 14, PW1100G-JM engines'
+  organization: European Union Aviation Safety Agency
+  url: 'https://www.easa.europa.eu/en/downloads/20016/en'
+  document_number: 'EASA TCDS IM.E.093 Issue 14'
+  publication_date: '2026-10-16'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Take-off, maximum continuous and flat-rating values for PW1130G-JM in sources/engines/engine-ratings.tsv.
+- id: engine_tcds_faa_tcds_e00087en_revision_13
+  title: 'Type Certificate Data Sheet FAA TCDS E00087EN Revision 13, PW1100G-JM engines'
+  organization: Federal Aviation Administration
+  url: 'https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID115578277120260713164318.0001'
+  document_number: 'FAA TCDS E00087EN Revision 13'
+  publication_date: '2026-07-10'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Confirms the PW1130G-JM maximum continuous thrust in sources/engines/engine-ratings.tsv.
+- id: engine_tcds_faa_tcds_e17ne_revision_16
+  title: 'Type Certificate Data Sheet FAA TCDS E17NE Revision 16, PW2000, F117 engines'
+  organization: Federal Aviation Administration
+  url: 'https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID168112879220251219190226.0001'
+  document_number: 'FAA TCDS E17NE Revision 16'
+  publication_date: '2025-10-24'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Take-off, maximum continuous and flat-rating values for PW2000 and F117-PW-100 in sources/engines/engine-ratings.tsv.
+- id: engine_tcds_faa_tcds_e31ne_revision_9
+  title: 'Type Certificate Data Sheet FAA TCDS E31NE Revision 9, V2500-A1 engines'
+  organization: Federal Aviation Administration
+  url: 'https://drs.faa.gov/browse/excelExternalWindow/F724DC616B554FC38525670C006A5EDB.0001'
+  document_number: 'FAA TCDS E31NE Revision 9'
+  publication_date: '1995-03-22'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Take-off, maximum continuous and flat-rating values for V2500-A1 in sources/engines/engine-ratings.tsv.
+- id: engine_tcds_faa_tcds_e44ne_revision_5
+  title: 'Type Certificate Data Sheet FAA TCDS E44NE Revision 5, CFE738 engines'
+  organization: Federal Aviation Administration
+  url: 'https://drs.faa.gov/browse/excelExternalWindow/B8A7E27BE41BB6A4862573E70069F0F2.0001'
+  document_number: 'FAA TCDS E44NE Revision 5'
+  publication_date: '2008-02-01'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Take-off, maximum continuous and flat-rating values for CFE738-1-1B in sources/engines/engine-ratings.tsv.
 - id: engine_tcds_faa_tcds_e46ne_revision_8
   title: 'Type Certificate Data Sheet FAA TCDS E46NE Revision 8, PW4000-112 engines'
   organization: Federal Aviation Administration
@@ -4665,7 +4799,32 @@ sources:
   redistribution: link-only
   notes:
   - Take-off, maximum continuous and flat-rating values for PW4000-112 in sources/engines/engine-ratings.tsv.
-  - Copy filed as a PTAB exhibit (IPR2017-00428); Revision 8 of 2012 may be superseded.
+  - Copy filed as a PTAB exhibit (IPR2017-00428); superseded by Revision 9 (2026-01-28). Only the withdrawn PW4090D and PW4098 rows, marked excluded, still cite it.
+- id: engine_tcds_faa_tcds_e46ne_revision_9
+  title: 'Type Certificate Data Sheet FAA TCDS E46NE Revision 9, PW4000-112 engines'
+  organization: Federal Aviation Administration
+  url: 'https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID173048128420260202232623.0001'
+  document_number: 'FAA TCDS E46NE Revision 9'
+  publication_date: '2026-01-28'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Take-off, maximum continuous and flat-rating values for PW4000-112 in sources/engines/engine-ratings.tsv.
+  - Supersedes Revision 8 (2012); PW4090D and PW4098 were withdrawn on 2026-01-28.
+- id: engine_tcds_faa_tcds_e6we_revision_18
+  title: 'Type Certificate Data Sheet FAA TCDS E6WE Revision 18, TFE731-2, -3, -4, -5 engines'
+  organization: Federal Aviation Administration
+  url: 'https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID176321561520260605175830.0001'
+  document_number: 'FAA TCDS E6WE Revision 18'
+  publication_date: '2026-03-27'
+  accessed: '2026-12-10'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Take-off, maximum continuous and flat-rating values for TFE731-2, -3, -4 and -5 in sources/engines/engine-ratings.tsv.
 - id: engine_tcds_im_e_011_issue_07
   title: 'Type Certificate Data Sheet IM.E.011 Issue 07, TFE731 engines'
   organization: European Union Aviation Safety Agency, hosted by UK Civil Aviation Authority

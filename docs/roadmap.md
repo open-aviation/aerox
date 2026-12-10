@@ -6,7 +6,7 @@ Updated: 2026-11-30
 
 - **Available thrust.** `build_thrust_model` gives take-off, maximum
   continuous, maximum climb, maximum cruise and idle thrust from the type
-  certificate ratings of 495 engine variants, with a fitted lapse, flat
+  certificate ratings of 528 engine variants, with a fitted lapse, flat
   rating and a correction of the maximum climb and cruise ratings to
   published CFM56 maximum cruise thrust. The Mach trend of the lapse at
   altitude follows open engine decks. `tools/fit_thrust_lapse.py`

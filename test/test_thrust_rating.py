@@ -33,6 +33,8 @@ RATING_PAIRS = {
     "CFM56-5C3": "CFM56-5C3/P",
     "GEnx-1B75": "GEnx-1B75/P1",
     "TAY Mk611-8": "Tay 611-8",
+    "TFE731-2-2B": "TFE731-2",
+    "TFE731-2-3B": "TFE731-2",
     "Trent 768": "RB211-Trent 768-60",
     "Trent 772": "RB211-Trent 772-60",
     "Trent 875": "RB211 Trent 875-17",
@@ -55,12 +57,10 @@ ICAO_PAIRS = {
 UNMATCHED = {
     "ATF3-6A-4C",
     "CF700-2D-2",
-    "CFE738-1-1B",
     "D-18T",
     "F100-PW-100",
     "F100-PW-200",
     "F108-CF-100",
-    "F117-PW-100",
     "F405-RR-401",
     "FJ44-1AP-21",
     "GE90-75B",
@@ -70,8 +70,6 @@ UNMATCHED = {
     "J85-GE-5",
     "PW1919G-RC",
     "PW545A",
-    "TFE731-2-3B",
-    "TFE731-5BR",
 }
 
 
@@ -124,7 +122,7 @@ def test_coverage_of_the_aircraft_records():
             sources[build_thrust_model(code).rating_source] += 1
         except ValueError:
             sources["error"] += 1
-    assert sources == {"tcds": 66, "icao": 10, "error": 26}
+    assert sources == {"tcds": 78, "icao": 2, "error": 22}
 
 
 def test_static_thrust_equals_the_table_value():
@@ -298,13 +296,14 @@ def test_rating_table_is_generated_and_sourced():
     assert result.returncode == 0, result.stdout + result.stderr
     rows = _ratings()
     names = [row["engine"] for row in rows]
-    assert len(names) == len(set(names)) == 495
+    assert len(names) == len(set(names)) == 528
     assert {row["takeoff_rating_type"] for row in rows} <= {"normal", "bump"}
     ledger = yaml.safe_load(Path("sources/sources.yml").read_text())["sources"]
     documents = {str(s.get("document_number")) for s in ledger}
     assert {row["doc_id"] for row in rows} <= documents
     pw1130 = next(row for row in rows if row["engine"] == "PW1130G-JM")
-    assert pw1130["mct_thrust_n"] == "" and "conflicting" in pw1130["note"]
+    assert pw1130["mct_thrust_n"] == "135270"
+    assert pw1130["doc_id"] == "EASA TCDS IM.E.093 Issue 14"
 
 
 def test_max_cruise_points_are_sourced():

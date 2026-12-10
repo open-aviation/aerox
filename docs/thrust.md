@@ -89,11 +89,11 @@ The correction points are the 25 CFM56 values of the CFM web pages, which define
 
 ## Engines and data
 
-`build_thrust_model` uses the default engine of the aircraft record, or `engine=` from the record's engine options. The ratings come from `src/aerox/data/engines/engine_ratings.csv`, which `tools/generate_engine_ratings.py` builds from the research table `sources/engines/engine-ratings.tsv`. That table has the take-off thrust, maximum continuous thrust and flat-rating temperatures of 498 engine variants, read from EASA, UK CAA, JCAB and FAA type certificate data sheets. The sheets are listed in `sources/sources.yml`.
+`build_thrust_model` uses the default engine of the aircraft record, or `engine=` from the record's engine options. The ratings come from `src/aerox/data/engines/engine_ratings.csv`, which `tools/generate_engine_ratings.py` builds from the research table `sources/engines/engine-ratings.tsv`. That table has the take-off thrust, maximum continuous thrust and flat-rating temperatures of 533 engine variants, read from EASA, UK CAA, JCAB and FAA type certificate data sheets. The sheets are listed in `sources/sources.yml`.
 
-Record names match the table names by these rules, in order: an explicit alias (the CFM56-3 sub-models), the same name without case, spaces, the "RB211" prefix of Trent names and "Mk", and the name with a sub-model suffix such as `/P` or an installation suffix such as `-60`. The test `test_engine_name_matching_is_explicit` lists every pair.
+Record names match the table names by these rules, in order: an explicit alias (the CFM56-3 sub-models and the TFE731-2 nameplate names TFE731-2-2B and TFE731-2-3B), the same name without case, spaces, the "RB211" prefix of Trent names and "Mk", and the name with a sub-model suffix such as `/P` or an installation suffix such as `-60`. The test `test_engine_name_matching_is_explicit` lists every pair.
 
-Of the 102 turbofan records, 66 default engines have a type certificate row, 10 use the ICAO databank with default ratings, and 26 give an error. Ten of the errors are engines with a type certificate row but no bypass ratio (FJ44, FJ33, HF120, PW535E, PW617F-E); give `bypass_ratio=`. The others have no data: military engines, D-18T, TFE731-2-3B and -5BR, CFE738, CF700, PW545A, and the HTF7250G and HTF7350.
+Of the 102 turbofan records, 78 default engines have a type certificate row, 2 use the ICAO databank with default ratings (RB211-535E4 and HTF7000), and 22 give an error. Eleven of the errors are engines with a type certificate row but no bypass ratio (FJ44, FJ33, HF120, PW535E, PW617F-E, CFE738-1-1B); give `bypass_ratio=`. The others have no data: military engines, D-18T, CF700, FJ44-1AP-21, PW545A, and the HTF7250G and HTF7350. No sheet found so far links the HTF7000, HTF7250G or HTF7350 names to a type-certificate model.
 
 You can replace the table values:
 
@@ -117,7 +117,7 @@ Each reference is reported on its own. "Off" is the model without the correction
 | 127 maximum cruise points, leave one family out, mean error | 8.9 % (p10 0.87, p90 1.16) | 11.3 % with its fallback (median 0.91) |
 | CFM56-7B18 to -7B27 maximum climb, correction off | 0.77 to 1.08 of CFM | 0.82 to 1.01 |
 | Mach shape of five engine decks, 15,000 ft and above, mean error | 1.5 % | not compared |
-| Take-off thrust at the break temperature, 495 variants | within 1 % of the rating | not modelled |
+| Take-off thrust at the break temperature, 528 variants | within 1 % of the rating | not modelled |
 | Measured cruise flights, p99 of required / maximum cruise, 23 groups | 0.64 to 1.02 | 0.73 to 1.00 |
 | ANP take-off (cross-check only), median | 1.05 | 1.07 |
 | ANP maximum climb (cross-check only), median | 1.14 | 0.82 |
@@ -134,9 +134,9 @@ ANP (ECAC Doc 29) coefficients are a cross-check only and were not used in the f
 - **Derated variants.** Without a correction, the model is 24 % below the published maximum climb of the CFM56-7B18 and 8 % above that of the CFM56-7B27. CFM publishes the same maximum climb thrust for all CFM56-7B variants, but the model scales the thrust with the take-off rating of each variant.
 - **Idle.** 7 % of take-off thrust, without supporting data.
 - **Engines with defaults.** Models from the ICAO databank have a default maximum continuous ratio and default break temperatures. The bypass ratio always comes from the ICAO databank; a type certificate variant without an ICAO entry uses the median of its engine family.
-- **Take-off and APR.** The model uses the normal take-off rating. The APR (automatic power reserve) thrust of 40 variants is in `apr_thrust` as data only. The CF6-80E1A4/B take-off value is a thrust bump rating, equal to the CF6-80E1A3 take-off thrust.
+- **Take-off and APR.** The model uses the normal take-off rating. The APR (automatic power reserve) thrust of 45 variants is in `apr_thrust` as data only. The CF6-80E1A4/B take-off value is a thrust bump rating, equal to the CF6-80E1A3 take-off thrust.
 - **Net and ideal thrust.** The sheets define thrust in different ways: net installed thrust (Rolls-Royce), ideal thrust (PW4000, V2500, PW800 and PW1100G/1400G, partly by interpretation of the sheet wording), or no definition. The model uses the values as printed and does not convert between definitions.
-- **Sources.** The PW4000-112 rows come from a 2012 copy of FAA TCDS E46NE that was filed as a patent-court exhibit. The PW1130G-JM sheets disagree on the maximum continuous thrust; the model uses the default ratio for it.
+- **Sources.** The PW4000-112 rows come from FAA TCDS E46NE Revision 9 (2026). PW4090D and PW4098 are withdrawn from that type certificate and have no rating. For the PW1130G-JM maximum continuous thrust, UK.TC.E.00127 Issue 04 prints the PW1133G-JM value (145.81 kN). FAA TCDS E00087EN, EASA TCDS IM.E.093 and JCAB TADS 756 print 135.27 kN, and the table uses 135.27 kN.
 
 ## Math backends
 
