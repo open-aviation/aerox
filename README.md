@@ -130,7 +130,7 @@ from aerox.models import build_thrust_model
 
 thrust = build_thrust_model("A320", engine="V2527-A5")
 thrust.max_takeoff(mach=0.2, h=0, dT=15)   # 184 kN
-thrust.max_climb(mach=0.6, h=6000)         # 91.2 kN
+thrust.max_climb(mach=0.6, h=6000)         # 91.0 kN
 thrust.max_cruise(mach=0.78, h=11000)      # 45.7 kN
 ```
 

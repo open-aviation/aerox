@@ -82,6 +82,7 @@ Nacelle geometry
 
 Bypass ratios of engines outside the ICAO databank
   File: engine_bypass_ratios.csv
-  Maintained by hand. One row per engine family with a published bypass
-  ratio and its source. The thrust model uses a row only when the ICAO
-  databank has no bypass ratio for the engine or its family.
+  Maintained by hand. One row per engine variant or engine family, with the
+  bypass ratio, its basis (published or estimate) and its source. The thrust
+  model uses a row only when the ICAO databank has no bypass ratio for the
+  engine or its family. A variant row has priority over a family row.

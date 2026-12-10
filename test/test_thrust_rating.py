@@ -35,6 +35,9 @@ RATING_PAIRS = {
     "TAY Mk611-8": "Tay 611-8",
     "TFE731-2-2B": "TFE731-2",
     "TFE731-2-3B": "TFE731-2",
+    "HTF7000": "AS907-1-1A",
+    "HTF7250G": "AS907-2-1G",
+    "HTF7350": "AS907-2-1A",
     "Trent 768": "RB211-Trent 768-60",
     "Trent 772": "RB211-Trent 772-60",
     "Trent 875": "RB211 Trent 875-17",
@@ -65,8 +68,6 @@ UNMATCHED = {
     "FJ44-1AP-21",
     "GE90-75B",
     "GEnx-1B74",
-    "HTF7250G",
-    "HTF7350",
     "J85-GE-5",
     "PW1919G-RC",
     "PW545A",
@@ -122,7 +123,7 @@ def test_coverage_of_the_aircraft_records():
             sources[build_thrust_model(code).rating_source] += 1
         except ValueError:
             sources["error"] += 1
-    assert sources == {"tcds": 79, "icao": 2, "error": 21}
+    assert sources == {"tcds": 92, "icao": 1, "error": 9}
 
 
 def test_static_thrust_equals_the_table_value():
@@ -164,14 +165,20 @@ def test_rating_order():
     h = np.linspace(0, 12500, 11)[None, :]
     for code, model in _tcds_defaults().items():
         to = model.max_takeoff(mach, h)
-        assert np.all(model.max_continuous(mach, h) <= to * (1 + 1e-9)), code
-        aloft = h >= 3000
+        continuous = model.max_continuous(mach, h)
         climb, cruise = model.max_climb(mach, h), model.max_cruise(mach, h)
-        assert np.all((cruise <= climb)[:, aloft[0]]), code
-        # A correction above 1 can lift maximum climb above the take-off rating
-        # evaluated at altitude.
+        assert np.all(cruise < climb), code
+        # Maximum continuous is never below maximum climb, and at sea level it
+        # is the certified value.
+        assert np.all(climb <= continuous * (1 + 1e-9)), code
+        certified = model.continuous_thrust / model.static_thrust
+        cold = model.max_continuous(mach[:, 0], 0.0, -30.0)
+        cold_to = model.max_takeoff(mach[:, 0], 0.0, -30.0)
+        assert cold == pytest.approx(certified * cold_to, rel=1e-9), code
+        # A correction above 1 can lift maximum climb and maximum continuous
+        # above the take-off rating evaluated at altitude.
         limit = to * max(model.correction, 1.0)
-        assert np.all((climb <= limit)[:, aloft[0]]), code
+        assert np.all(continuous <= limit * (1 + 1e-9)), code
         assert np.all(model.idle(mach, h) < cruise), code
 
 
@@ -185,10 +192,12 @@ def test_correction_reproduces_the_published_point():
     off = build_thrust_model("A320", correction=1.0)
     assert off.correction == 1.0
     # Only maximum climb and maximum cruise have the correction, and it fades to
-    # 1 at sea level.
-    for rating in ("max_takeoff", "max_continuous", "idle"):
+    # 1 at sea level. Maximum continuous changes only where maximum climb
+    # sets it.
+    for rating in ("max_takeoff", "idle"):
         on, plain = getattr(model, rating), getattr(off, rating)
         assert on(0.8, 35000 * FT) == pytest.approx(plain(0.8, 35000 * FT), rel=1e-12)
+    assert model.max_continuous(0.3, 0.0) == pytest.approx(off.max_continuous(0.3, 0.0))
     assert model.max_climb(0.3, 0.0) == pytest.approx(off.max_climb(0.3, 0.0))
     ratio = model.max_climb(0.8, 35000 * FT) / off.max_climb(0.8, 35000 * FT)
     assert ratio == pytest.approx(model.correction, rel=1e-12)
@@ -255,8 +264,6 @@ def test_engine_selection_and_errors():
         build_thrust_model("A320", "GE90-115B")
     with pytest.raises(ValueError, match="no type-certificate rating"):
         build_thrust_model("A124")
-    with pytest.raises(ValueError, match="bypass_ratio="):
-        build_thrust_model("C525")
     with pytest.raises(ValueError, match="rating must be"):
         xwb.thrust("max_go_around", 0.5, 0.0)
     with pytest.raises(ValueError, match="mach"):
@@ -352,3 +359,7 @@ def test_bypass_ratio_of_engine_outside_icao_databank():
     assert model.bypass_ratio == pytest.approx(5.3)
     assert "bypass_ratio_of_literature" in model.defaults
     assert model.max_takeoff(0.0, 0.0) == pytest.approx(2 * 26325, rel=0.01)
+    # A variant row has priority over a family row.
+    assert build_thrust_model("C25C").bypass_ratio == pytest.approx(1.8)
+    assert build_thrust_model("C525").bypass_ratio == pytest.approx(3.28)
+    assert "bypass_ratio_estimate" in build_thrust_model("SF50").defaults

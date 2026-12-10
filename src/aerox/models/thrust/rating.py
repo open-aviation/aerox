@@ -43,8 +43,10 @@ LAPSE_P = 0.7589
 LAPSE_TR = 0.9515
 _LAPSE_SHARPNESS = 60.0
 _MACH_EPS = 1e-8
-# Max climb = (1 - MCL_DELTA_FACTOR delta) x take-off level; max cruise = 0.93 x
-# max climb. The cruise factor is the assumption of Lents et al. (NASA NTRS
+# Max climb = (1 - k delta) x take-off level, with k = MCL_DELTA_FACTOR or, when
+# the certified maximum continuous thrust is below 0.90 of the take-off thrust,
+# k = 1 - MCT / take-off, so that maximum climb at sea level does not exceed the
+# certified maximum continuous thrust. Max cruise = 0.93 x max climb. The cruise factor is the assumption of Lents et al. (NASA NTRS
 # 20170000881); the CFM56 pages give a median ratio of 0.917 (n = 26).
 MCL_DELTA_FACTOR = 0.10
 MCR_FACTOR = 0.93
@@ -67,13 +69,18 @@ RATINGS = ("takeoff", "max_continuous", "max_climb", "max_cruise", "idle")
 # Explicit record-name aliases to type-certificate variants. EASA TCDS E.066
 # lists the CFM56-3 models without their sub-model suffixes. FAA TCDS E6WE
 # Note 11 defines the nameplate form TFE731-2-XY as the basic TFE731-2 model
-# with an installation rating code X and an equipment code Y.
+# with an installation rating code X and an equipment code Y. The ICAO
+# databank names the HTF7000 models with their certified AS907 model, for
+# example "HTF7250G (AS907-2-1G)".
 RATING_ALIASES = {
     "CFM56-3-B1": "CFM56-3",
     "CFM56-3B-2": "CFM56-3B",
     "CFM56-3C-1": "CFM56-3C",
     "TFE731-2-2B": "TFE731-2",
     "TFE731-2-3B": "TFE731-2",
+    "HTF7000": "AS907-1-1A",
+    "HTF7250G": "AS907-2-1G",
+    "HTF7350": "AS907-2-1A",
 }
 # Sub-model and installation suffixes tried in this order when a name has no
 # exact entry, for example CFM56-5B8 -> CFM56-5B8/P and Trent 772 -> Trent 772-60.
@@ -166,13 +173,14 @@ def _icao() -> dict[str, dict[str, str]]:
 
 
 @cache
-def _family_bypass_ratios() -> dict[str, float]:
-    """Published bypass ratios of engine families outside the ICAO databank."""
+def _other_bypass_ratios() -> dict[str, tuple[float, str]]:
+    """Bypass ratio and basis ("published" or "estimate") of engine variants or
+    families outside the ICAO databank."""
     with (_ENGINE_DATA / "engine_bypass_ratios.csv").open(
         encoding="utf8", newline=""
     ) as f:
         return {
-            row["engine_family"]: float(row["bypass_ratio"])
+            row["engine"]: (float(row["bypass_ratio"]), row["basis"])
             for row in csv.DictReader(f)
         }
 
@@ -329,6 +337,9 @@ class ThrustModel:
         # The correction of the maximum climb and maximum cruise ratings applies
         # in full at the cruise point (or 35,000 ft) and fades with 1 - delta to
         # 1 at sea level. The other ratings have no correction.
+        self._climb_delta_factor = max(
+            MCL_DELTA_FACTOR, 1 - self.continuous_thrust / self.static_thrust
+        )
         h_ref = cruise_point.h if cruise_point else CORRECTION_ALTITUDE_M
         self._correction_delta = float(atmosphere(h_ref)[0])
         self._ln_correction = 0.0
@@ -358,19 +369,23 @@ class ThrustModel:
         if rating not in RATINGS:
             raise ValueError(f"rating must be one of {RATINGS}")
         delta, theta = atmosphere(h, xp)
-        if rating == "max_continuous":
-            level = self.continuous_thrust
-        else:
-            level = self.static_thrust
+        level = self.static_thrust
         flat = self.flat_rating_temperatures[
             "takeoff" if rating in ("takeoff", "idle") else "continuous"
         ]
         factor = 1.0
-        if rating in ("max_climb", "max_cruise"):
+        if rating in ("max_continuous", "max_climb", "max_cruise"):
             fade = (1 - delta) / (1 - self._correction_delta)
-            factor = (1 - MCL_DELTA_FACTOR * delta) * xp.exp(self._ln_correction * fade)
+            factor = (1 - self._climb_delta_factor * delta) * xp.exp(
+                self._ln_correction * fade
+            )
             if rating == "max_cruise":
                 factor = MCR_FACTOR * factor
+            elif rating == "max_continuous":
+                # Maximum continuous is the highest rating without a time
+                # limit, so it is never below maximum climb.
+                certified = self.continuous_thrust / self.static_thrust
+                factor = _math(xp).maximum(certified, factor)
         elif rating == "idle":
             factor = IDLE_FRACTION
         return (
@@ -512,9 +527,16 @@ def _engine_model(
             if family_bpr:
                 bpr = median(family_bpr)
                 defaults.append("bypass_ratio_of_family")
-            elif row["engine_family"] in _family_bypass_ratios():
-                bpr = _family_bypass_ratios()[row["engine_family"]]
-                defaults.append("bypass_ratio_of_literature")
+            else:
+                other = _other_bypass_ratios()
+                entry = other.get(variant) or other.get(row["engine_family"])
+                if entry:
+                    bpr = entry[0]
+                    defaults.append(
+                        "bypass_ratio_estimate"
+                        if entry[1] == "estimate"
+                        else "bypass_ratio_of_literature"
+                    )
         values.update(
             rating_source="tcds",
             thrust_definition=row["thrust_definition"],

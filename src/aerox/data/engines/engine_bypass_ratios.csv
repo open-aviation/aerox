@@ -1,2 +1,11 @@
-engine_family,bypass_ratio,source,note
-CFE738,5.3,"Roux, Turbofan and Turbojet Engines: Database Handbook (2007), pp. 125-126","Value as quoted in the Wikipedia article CFE CFE738 (https://en.wikipedia.org/wiki/CFE_CFE738), read 2026-12-10; the handbook was not read at the source."
+engine,bypass_ratio,basis,source,note
+CFE738,5.3,published,"Roux, Turbofan and Turbojet Engines: Database Handbook (2007), pp. 125-126","Engine family. Value as quoted in the Wikipedia article CFE CFE738 (https://en.wikipedia.org/wiki/CFE_CFE738), read 2026-12-10; the handbook was not read at the source."
+HF120,2.9,published,"GE Honda Aero Engines, HF120 specification sheet (04/07)","Agrees with Aviation Week, 2016-05-26, GE Honda HF120-H1A Turbofans."
+PW617F-E,2.7,published,"The Engine Yearbook 2011, directory of commercial aircraft turbofans, p. 143","Agrees with FAA draft Flight Standardization Board Report EMB-505 Revision 6."
+PW535E,3.0,published,"FAA draft Flight Standardization Board Report EMB-505 Revision 6","One source."
+FJ44-1A,3.28,published,"Business & Commercial Aviation, June 2000, Citation CJ1 report (3.3:1)","A table of the Hamburg University of Applied Sciences (Scholz) gives 3.28 for the 1,900 lbf FJ44. The later FJ44-1AP has 2.58 in the Cessna Citation M2 specification."
+FJ44-2A,2.1,published,"Business & Commercial Aviation, 2006-09-01, Williams FJ44-2A Engines","The article gives 2.1:1 for the -2 engines. Secondary web tables give 4.1 (FJ44-2A) and 3.3 (FJ44-2C) without a reference; not used."
+FJ44-2C,2.1,published,"Business & Commercial Aviation, 2006-09-01, Williams FJ44-2A Engines","The article gives 2.1:1 for the -2 engines. Secondary web tables give 4.1 (FJ44-2A) and 3.3 (FJ44-2C) without a reference; not used."
+FJ44-3A,2.09,published,"Cessna Citation CJ3 brochure, engine specification","One source."
+FJ44-4A,1.8,published,"Cessna Citation CJ4 brochure, engine specification","One source."
+FJ33-5A,2.1,estimate,"Median of the FJ44-1AP, -2, -3A, -3A-24 and -4A values (2.58, 2.1, 2.09, 2.2, 1.8)","No published value found. Williams International and the EASA data sheet give none."
