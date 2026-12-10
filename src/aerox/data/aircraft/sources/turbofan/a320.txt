@@ -168,7 +168,7 @@ FIELD wing.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a320_autocad_wtf_2012_05 | airbus_a320_acap_2026_07
+  Searched source: easa_a064_issue_63 | airbus_a320_autocad_wtf_2012_05 | airbus_a320_acap_2026_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD wing.tip_chord
@@ -177,7 +177,7 @@ FIELD wing.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a320_autocad_wtf_2012_05 | airbus_a320_acap_2026_07
+  Searched source: easa_a064_issue_63 | airbus_a320_autocad_wtf_2012_05 | airbus_a320_acap_2026_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD wing.taper_ratio
@@ -186,7 +186,7 @@ FIELD wing.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a320_autocad_wtf_2012_05 | airbus_a320_acap_2026_07
+  Searched source: easa_a064_issue_63 | airbus_a320_autocad_wtf_2012_05 | airbus_a320_acap_2026_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD wing.aspect_ratio
@@ -374,19 +374,16 @@ FIELD horizontal_tail.arm
 END FIELD
 
 FIELD horizontal_tail.elevator_area_ratio
-  Value: 0.480561
+  Value: 0.31
   Unit: nondimensional
-  Status: inferred-with-uncertainty
-  Source: airbus_a320_autocad_wtf_2012_05
-  Source URL: https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-02/Airbus_A320_WTF-May-2012.zip
-  Document title: Airbus A320 wing-tip-fence AutoCAD 3-view aircraft drawing
-  Revision date: 2012-05
-  Page or section: Top-view elevator hinge entities 5006/501A and tail planform vectors
-  Formula: S_elevator/S_horizontal_tail
-  Inputs: S_elevator=14.82214 m2; S_horizontal_tail=30.84343 m2
-  Applicability: Visible elevator planform relative to gross trapezoidal horizontal tail
-  Uncertainty: 0.44056 to 0.52056 engineering bound
-  Notes: Physical surface ratio only; does not encode fly-by-wire control law.
+  Status: secondary-compilation
+  Source: sadraey_2012_ch12_elevator
+  Page or section: Table 12.1, row 18 (Airbus 320): SE/Sh 0.31, CE/Ch 0.32
+  Applicability: A320 elevator area divided by horizontal tail area
+  Uncertainty: +/-0.03; two-digit table value of a textbook compilation
+  Previous value: 0.480561 nondimensional
+  Correction reason: Replaced the legacy aerox value with the cited exact-scope value.
+  Notes: The Airbus AutoCAD top view has a line at about 52 % of the local tail chord, which gave 0.48 before. That value is outside the range 0.19 to 0.31 of the transport aircraft in the same table, so the line is probably not the elevator hinge line.
 END FIELD
 
 FIELD vertical_tail.area
@@ -695,6 +692,32 @@ FIELD flaps.settings.FULL-V2500.slat_angle_deg
   Source: easa_a064_issue_63
   Page or section: Section 1, VFE table footnote **, PDF p.46
   Applicability: A320 with IAE V2500
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.784, 0.954]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a320_autocad_wtf_2012_05
+  Page or section: Airbus_A320_WTF.dxf top view, entities 4CFC/4CFD and 4CFE
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: inboard end x=60338.0 mm, outboard end x=63242.9 mm, centreline x=46974.6 mm, semi-span 17050 mm
+  Uncertainty: +/-0.01
+  Notes: Single outboard aileron. Measured on the drawing; rows A320 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.26
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a320_autocad_wtf_2012_05 | janes_all_the_worlds_aircraft_2004_2005
+  Page or section: Airbus_A320_WTF.dxf top view, hinge 4CFE, TE 5CE1, LE 65A1; Jane's djvu page 258 AREAS
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.258, 0.260 and 0.263 at the inboard end, mid-span and outboard end
+  Uncertainty: +/-0.02
+  Notes: The measured aileron area of 2 x 1.47 m2 agrees with Jane's 'Ailerons (total) 2.74 m2' within 7 %. Measured on the drawing; rows A320 in sources/geometry/control-surface-cad-measurements.csv.
 END FIELD
 
 LEGACY PARAMETERS

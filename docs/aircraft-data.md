@@ -40,6 +40,7 @@ The main groups of a record, with their units:
 | Wing | `wing`: `area`, `span`, `mac`, `sweep`, `t/c`, chords, `taper_ratio`, `aspect_ratio`, `dihedral`, `airfoil_class` | m², m, deg; class name |
 | Tails | `horizontal_tail`, `vertical_tail`: area, span or height, chords, sweep, arm, control-surface area ratio | m², m, deg |
 | Flaps and slats | `flaps`: type, area, stations, area and chord ratios, named settings | m², deg |
+| Ailerons | `aileron` (optional): `span_limits`, `chord_ratio` | - |
 | Engines | `engine`: `type`, `mount`, `number`, `default`, `options` | |
 | Drag | `drag`: the drag model and its reference condition, see [Drag](drag.md) | |
 | Kinematics | `kinematic`: takeoff distance and V2, climb speeds and vertical rates | m, kt, ft/min |
@@ -82,6 +83,20 @@ when the record gives no value. A missing setting raises `KeyError`. See
 [Drag](drag.md#flaps-slats-and-landing-gear) for class defaults and the
 configuration inputs.
 
+### Control surfaces
+
+`horizontal_tail.elevator_area_ratio` and `vertical_tail.rudder_area_ratio`
+are the elevator or rudder area divided by the gross area of the tail
+surface. The gross area includes the control surface.
+
+`aileron` is an optional group. A record contains it only when a source
+gives at least one value. `span_limits` gives the inboard and outboard
+stations of the outboard aileron as `[eta_inboard, eta_outboard]`, with the
+same station definition as the flaps. `chord_ratio` is the aileron chord
+divided by the local wing chord. Inboard ailerons and flaperons are not
+recorded. The source note lists the drawing and the measurement method of
+each value in its CONTROL SURFACES section.
+
 `src/aerox/data/engines/engines.csv` is a table of turbofan engines. Most
 turbofan names in `engine.options` match the `name` column of this table, but
 not all. The engine names of turboprop and piston aircraft are descriptions
@@ -123,7 +138,9 @@ when the record gives at least one value for them, and the **Flaps** menu
 turns the flaps and slats to the angles of a recorded setting. A dashed
 outline marks a surface drawn partly with the drawing defaults in
 `CONTROL_DEFAULTS` of `src/aerox/plot.py`; select the surface to see which
-values come from the record.
+values come from the record. When the record gives no outboard flap
+station, the drawn flaps end at the drawing default or at the inboard end of
+the recorded aileron, whichever is nearer to the fuselage.
 
 To change a value, edit the record and its source note, then apply the
 tools in `tools/` (`update_aircraft_geometry.py`,

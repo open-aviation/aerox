@@ -491,6 +491,58 @@ FIELD vertical_tail.rudder_area_ratio
   Notes: Physical area ratio only; not control effectiveness; two panel sweeps remain evidence-only.
 END FIELD
 
+HIGH-LIFT DEVICES
+
+FIELD flaps.eta_inboard
+  Value: 0.103
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Page or section: A350-1000.dxf top view, trailing edge 28A2 at the belly fairing
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: x=135379.9 mm; centreline x=132035.35 mm; semi-span 32375 mm
+  Uncertainty: +/-0.02
+  Notes: Inboard flap end at the wing-body fairing. Measured on the drawing; rows A35K in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD flaps.eta_outboard
+  Value: 0.619
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Page or section: A350-1000.dxf top view, flap end line 2862
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: x=152089.9 mm
+  Uncertainty: +/-0.01
+  Notes: Outboard flap end, inboard of the aileron. Measured on the drawing; rows A35K in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.633, 0.899]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Page or section: A350-1000.dxf top view, entities 288F (inboard end), 288D (break), 288C (outboard end)
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: x=152520.1 and 161142.8 mm; centreline x=132035.35 mm; semi-span 32375 mm
+  Uncertainty: +/-0.01
+  Notes: Two ailerons with a break at eta 0.755; the limits cover both. Measured on the drawing; rows A35K in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.24
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Page or section: A350-1000.dxf top view, end chords 288F/288D/288C, LE 2893, TE 2896
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.216, 0.233 and 0.268 at the inboard end, break and outboard end
+  Uncertainty: +/-0.02
+  Notes: Mean over the span. Measured on the drawing; rows A35K in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

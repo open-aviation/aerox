@@ -124,11 +124,12 @@ def test_load_a320_certified_and_higher_order_data():
     assert aircraft.geometry is None
     assert isinstance(aircraft.horizontal_tail, Tail)
     assert aircraft.horizontal_tail.area == pytest.approx(30.843428)
-    assert aircraft.horizontal_tail.elevator_area_ratio == pytest.approx(0.480561)
+    assert aircraft.horizontal_tail.elevator_area_ratio == pytest.approx(0.31)
     assert isinstance(aircraft.vertical_tail, Tail)
     assert aircraft.vertical_tail.area == pytest.approx(21.514182)
     assert aircraft.vertical_tail.rudder_area_ratio == pytest.approx(0.299983)
-    assert aircraft.aileron is None
+    assert aircraft.aileron.span_limits == [0.784, 0.954]
+    assert aircraft.rudder is None
     assert aircraft.mass_properties is None
     assert aircraft.engines_for_subtype("A320-214") == [
         "CFM56-5B4",

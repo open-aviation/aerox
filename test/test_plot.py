@@ -74,7 +74,7 @@ def test_viewer_record_rows_carry_values_and_source_notes():
     assert rows["wing.tip_chord"][1] is None
     assert rows["wing.tip_chord"][3] == "unresolved"
     assert "reason_unavailable" in rows["wing.tip_chord"][5]
-    assert rows["aileron.chord_ratio"][1:5] == [None, "", "", ""]
+    assert rows["rudder.chord_ratio"][1:5] == [None, "", "", ""]
 
 
 def test_viewer_header_and_source_documents():
@@ -106,7 +106,7 @@ def test_write_viewer_keeps_each_note_text_once(tmp_path):
 def test_control_surfaces_follow_the_record():
     geometry = aircraft_geometry(load_aircraft("A320"))
     controls = {c["name"]: c for c in geometry.controls}
-    assert set(controls) == {"flap", "slat", "elevator", "rudder"}
+    assert set(controls) == {"flap", "slat", "aileron", "elevator", "rudder"}
     # Flap stations, area and served area ratio are in the record.
     assert not controls["flap"]["approximate"]
     rows = {row[0]: row for row in geometry.details["flap"]["rows"]}
@@ -114,11 +114,18 @@ def test_control_surfaces_follow_the_record():
     assert rows["Chord ratio"][3] == "derived"
     # No slat chord or stations in the record: drawn with defaults.
     assert controls["slat"]["approximate"]
+    # Aileron stations and chord ratio are in the record.
+    assert not controls["aileron"]["approximate"]
     rows = {row[0]: row for row in geometry.details["elevator"]["rows"]}
-    assert rows["Chord ratio"][1] == pytest.approx(0.480561)
+    assert rows["Chord ratio"][1] == pytest.approx(0.31)
     # A record without flap or slat data gets no flaps or slats.
-    names = {c["name"] for c in aircraft_geometry(load_aircraft("A359")).controls}
+    names = {c["name"] for c in aircraft_geometry(load_aircraft("A388")).controls}
     assert names == {"rudder"}
+    # Without flap stations, the drawn flaps end at the recorded aileron.
+    aircraft = load_aircraft("B738")
+    aircraft.flaps.eta_outboard = None
+    rows = {row[0]: row for row in aircraft_geometry(aircraft).details["flap"]["rows"]}
+    assert rows["Outboard station η"][1] == pytest.approx(0.617)
     assert not aircraft_geometry(load_aircraft("AT72")).controls
 
 

@@ -61,7 +61,7 @@ horizontal_tail:
   sweep: 27.945112
   dihedral: 6.28171
   arm: 17.46996
-  elevator_area_ratio: 0.480561
+  elevator_area_ratio: 0.31
 vertical_tail:
   area: 21.514182
   height: 5.87
@@ -99,6 +99,11 @@ flaps:
     FULL-V2500:
       flap_angle_deg: 40.0
       slat_angle_deg: 27.0
+aileron:
+  span_limits:
+  - 0.784
+  - 0.954
+  chord_ratio: 0.26
 engine:
   type: turbofan
   mount: wing

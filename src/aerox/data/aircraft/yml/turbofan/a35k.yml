@@ -66,12 +66,17 @@ vertical_tail:
 flaps:
   type: null
   area: null
-  eta_inboard: null
-  eta_outboard: null
+  eta_inboard: 0.103
+  eta_outboard: 0.619
   flapped_area_ratio: null
   chord_ratio: null
   slatted_area_ratio: null
   settings: null
+aileron:
+  span_limits:
+  - 0.633
+  - 0.899
+  chord_ratio: 0.24
 engine:
   type: turbofan
   mount: wing

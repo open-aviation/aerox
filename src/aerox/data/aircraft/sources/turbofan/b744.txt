@@ -175,7 +175,7 @@ FIELD wing.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD wing.tip_chord
@@ -184,7 +184,7 @@ FIELD wing.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD wing.taper_ratio
@@ -193,7 +193,7 @@ FIELD wing.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD wing.aspect_ratio
@@ -211,7 +211,7 @@ FIELD wing.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD wing.airfoil_class
@@ -328,7 +328,7 @@ FIELD horizontal_tail.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD horizontal_tail.arm
@@ -337,16 +337,20 @@ FIELD horizontal_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD horizontal_tail.elevator_area_ratio
-  Value: null
+  Value: 0.222
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
+  Page or section: djvu page 644, BOEING 747 AREAS: Tailplane 136.57 m2, Elevators (total, incl tabs) 30.38 m2
+  Formula: S_control/S_tail (gross, both sides for the elevators)
+  Inputs: S_control=30.38 m2; S_tail=136.57 m2
+  Applicability: Boeing 747-400 physical surface ratio
+  Uncertainty: +/-0.02; Jane's gives no definition of the control-surface area
+  Notes: Jane's tail area equals the gross tail area of the Jenkinson table.
 END FIELD
 
 FIELD vertical_tail.area
@@ -456,16 +460,20 @@ FIELD vertical_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD vertical_tail.rudder_area_ratio
-  Value: null
+  Value: 0.277
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima196_issue_19 | boeing_747_400_acap_rev_f_2024_12 | boeing_747_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
+  Page or section: djvu page 644, BOEING 747 AREAS: Fin 77.11 m2, Rudder 21.37 m2
+  Formula: S_control/S_tail (gross, both sides for the elevators)
+  Inputs: S_control=21.37 m2; S_tail=77.11 m2
+  Applicability: Boeing 747-400 physical surface ratio
+  Uncertainty: +/-0.02; Jane's gives no definition of the control-surface area
+  Notes: Jane's tail area equals the gross tail area of the Jenkinson table.
 END FIELD
 
 HIGH-LIFT DEVICES
@@ -495,6 +503,32 @@ FIELD flaps.eta_outboard
   Source: jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
   Page or section: Data A Table 3B, column 747-400, rows "Trailing Edge Flaps Type", "Flap Span/Wing Span", "Area (m2)"
   Notes: Jenkinson "Flap Span/Wing Span"; CAD checks (A320, 737-800) show it equals the outboard flap station / semi-span from the centreline, not the net flapped span Outboard station interpretation checked on A320 and B738 drawings.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.66, 0.868]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_747_400_cad_3view
+  Page or section: 747-400.dxf top view, polyline 1F2E
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: y=940.1 and 673.5 units; centreline y=1785.3; winglet tip y=504.6
+  Uncertainty: +/-0.01
+  Notes: Outboard aileron only. The inboard aileron between the flaps is not in the record. Measured on the drawing; rows B744 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.22
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_747_400_cad_3view
+  Page or section: 747-400.dxf top view, hinge and end chords 1F2E, LE 2095
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.219 and 0.227 at the two ends
+  Uncertainty: +/-0.02
+  Notes: Measured on the drawing; rows B744 in sources/geometry/control-surface-cad-measurements.csv.
 END FIELD
 
 LEGACY PARAMETERS

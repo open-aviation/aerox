@@ -199,7 +199,7 @@ FIELD wing.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
 END FIELD
 
 FIELD wing.tip_chord
@@ -208,7 +208,7 @@ FIELD wing.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
 END FIELD
 
 FIELD wing.taper_ratio
@@ -217,7 +217,7 @@ FIELD wing.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
 END FIELD
 
 FIELD wing.aspect_ratio
@@ -235,7 +235,7 @@ FIELD wing.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
 END FIELD
 
 FIELD wing.airfoil_class
@@ -244,7 +244,7 @@ FIELD wing.airfoil_class
   Status: unresolved
   Source: -
   Reason unavailable: No source gives the airfoil generation; the wave drag model uses the default technology factor.
-  Searched source: easa_ima003_issue_20 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | obert_2009_aerodynamic_design_of_transport_aircraft | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
 END FIELD
 
 FIELD horizontal_tail.area
@@ -352,7 +352,7 @@ FIELD horizontal_tail.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
 END FIELD
 
 FIELD horizontal_tail.arm
@@ -361,16 +361,20 @@ FIELD horizontal_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
 END FIELD
 
 FIELD horizontal_tail.elevator_area_ratio
-  Value: null
+  Value: 0.252
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
+  Page or section: djvu page 654, BOEING 777 AREAS: Horizontal tail surfaces, projected 101.26 m2; Elevators, incl tabs (total) 25.48 m2
+  Formula: S_control/S_tail (gross, both sides for the elevators)
+  Inputs: S_control=25.48 m2; S_tail=101.26 m2
+  Applicability: Boeing 777-200 physical surface ratio
+  Uncertainty: +/-0.02; Jane's gives no definition of the control-surface area
+  Notes: Jane's tail area equals the gross tail area of the Jenkinson table.
 END FIELD
 
 FIELD vertical_tail.area
@@ -480,16 +484,20 @@ FIELD vertical_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
 END FIELD
 
 FIELD vertical_tail.rudder_area_ratio
-  Value: null
+  Value: 0.341
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_classic_acap_rev_e_2024_12 | boeing_777_200_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
+  Page or section: djvu page 654, BOEING 777 AREAS: Vertical tail surfaces, projected 53.23 m2; Rudder, incl tab 18.16 m2
+  Formula: S_control/S_tail (gross, both sides for the elevators)
+  Inputs: S_control=18.16 m2; S_tail=53.23 m2
+  Applicability: Boeing 777-200 physical surface ratio
+  Uncertainty: +/-0.02; Jane's gives no definition of the control-surface area
+  Notes: Jane's tail area equals the gross tail area of the Jenkinson table.
 END FIELD
 
 HIGH-LIFT DEVICES
@@ -519,6 +527,32 @@ FIELD flaps.eta_outboard
   Source: jenkinson_simpkin_rhodes_1999_data_a_table_4_xls
   Page or section: Data A Table 4B, column 777-200, rows "Trailing Edge Flaps Type", "Flap Span/Wing Span", "Area (m2)"
   Notes: Jenkinson "Flap Span/Wing Span"; CAD checks (A320, 737-800) show it equals the outboard flap station / semi-span from the centreline, not the net flapped span Outboard station interpretation checked on A320 and B738 drawings.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.778, 0.978]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_777_200_cad_3view
+  Page or section: 777-200.dxf top view, lines 1512 (inboard end) and 1510 (outboard end)
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: y=1076.8 and 840.5 units; centreline y=2000; drawn tip y=814
+  Uncertainty: +/-0.01
+  Notes: Outboard aileron only; the flaperon between the flaps is not in the record. Measured on the drawing; rows B772 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.16
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_777_200_cad_3view | janes_all_the_worlds_aircraft_2004_2005
+  Page or section: 777-200.dxf top view, hinge 1511, TE 1513, LE 11A5; Jane's djvu page 653 AREAS
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.161 and 0.163 at the two ends
+  Uncertainty: +/-0.02
+  Notes: The measured area of 2 x 3.0 m2 is 15 % less than Jane's 'Ailerons (total) 7.11 m2'. Measured on the drawing; rows B772 in sources/geometry/control-surface-cad-measurements.csv.
 END FIELD
 
 LEGACY PARAMETERS

@@ -497,6 +497,32 @@ FIELD vertical_tail.rudder_area_ratio
   Search record: Reviewed all four exact-model Boeing 737 MAX CAD drawings; the visible crown-to-tip fin is common, while no unambiguous rudder hinge was identified.
 END FIELD
 
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.59, 0.786]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_737_800_cad_3view
+  Page or section: 737-800.dxf top view, polyline 3EC4
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: 10.59 m / 17.96 m; 14.12 m / 17.96 m
+  Uncertainty: +/-0.02
+  Notes: Sister value from the 737-800 drawing; the 737 MAX 8 wing is the 737NG wing with a new winglet. The 737-800 stations (10.59 and 14.12 m from the centreline) are divided by the record semi-span of 17.96 m.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.19
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_737_800_cad_3view
+  Page or section: 737-800.dxf top view, hinge 3EC4
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 737-800 chord ratio
+  Uncertainty: +/-0.03
+  Notes: Sister value from the 737-800 drawing; the 737 MAX 8 wing is the 737NG wing with a new winglet. The 737-800 stations (10.59 and 14.12 m from the centreline) are divided by the record semi-span of 17.96 m.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

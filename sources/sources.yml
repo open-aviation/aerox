@@ -5298,3 +5298,14 @@ sources:
   notes:
   - Appendix engine performance table of a geared turbofan with a bypass ratio of 24.
   - Cross-check of the Mach-number shape of the thrust lapse; not used in the fit.
+- id: sadraey_2012_ch12_elevator
+  title: 'Aircraft Design: A Systems Engineering Approach, Chapter 12 Design of Control Surfaces, elevator section'
+  organization: M. H. Sadraey / Wiley (chapter PDF on a Universidad de Sevilla course page)
+  url: https://aero.us.es/adesign/Slides/Extra/Stability/Design_Control_Surface/Chapter%2012.%20Desig%20of%20Control%20Surfaces%20%28Elevator%29.pdf
+  issue: '2012'
+  accessed: '2026-12-10'
+  evidence_type: published-reference
+  license: course copy of a textbook chapter; link only
+  notes:
+  - Table 12.1 gives the elevator area ratio SE/Sh and chord ratio CE/Ch of 21 aircraft, including the A320 (0.31, 0.32).
+  - The aileron and rudder sections of the same chapter (same folder) were checked; their transport-aircraft rows were not used.

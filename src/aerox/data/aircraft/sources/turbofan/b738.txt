@@ -517,6 +517,32 @@ FIELD flaps.flapped_area_ratio
   Notes: trapezoid formula (eta2-eta1)(2-(1-lambda)(eta1+eta2))/(1+lambda) with eta 0.110/0.609 and Jenkinson taper 0.278 ignores the 737 inboard trailing-edge extension (Yehudi); CAD integration not done
 END FIELD
 
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.617, 0.823]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_737_800_cad_3view
+  Page or section: 737-800.dxf top view, polyline 3EC4
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: y=-742.1 and -881.3 units; centreline y=-325.3; 0.025414 m/unit; semi-span 17.16 m
+  Uncertainty: +/-0.01
+  Notes: Outboard aileron. Measured on the drawing; rows B738 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.19
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_737_800_cad_3view
+  Page or section: 737-800.dxf top view, hinge 3EC4, TE 586E, LE 58E7/3E4B/3E16
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.176, 0.189 and 0.218 at three stations
+  Uncertainty: +/-0.02
+  Notes: Mean over the span. Measured on the drawing; rows B738 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

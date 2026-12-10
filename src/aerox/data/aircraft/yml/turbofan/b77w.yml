@@ -61,7 +61,7 @@ vertical_tail:
   taper_ratio: null
   sweep: null
   arm: null
-  rudder_area_ratio: null
+  rudder_area_ratio: 0.341
 flaps:
   type: mixed-single-double-slotted
   area: null
@@ -71,6 +71,11 @@ flaps:
   chord_ratio: null
   slatted_area_ratio: null
   settings: null
+aileron:
+  span_limits:
+  - 0.732
+  - 0.92
+  chord_ratio: 0.16
 engine:
   type: turbofan
   mount: wing

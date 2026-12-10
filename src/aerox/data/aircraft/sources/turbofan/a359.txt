@@ -483,6 +483,58 @@ FIELD vertical_tail.rudder_area_ratio
   Notes: Physical area ratio only; not control effectiveness.
 END FIELD
 
+HIGH-LIFT DEVICES
+
+FIELD flaps.eta_inboard
+  Value: 0.103
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Page or section: A350-1000.dxf top view, trailing edge 28A2 at the belly fairing
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: x=135379.9 mm; centreline x=132035.35 mm; semi-span 32375 mm
+  Uncertainty: +/-0.02
+  Notes: Sister value from the A350-1000 drawing; the A350-900 has the same flap span stations. Inboard flap end at the wing-body fairing. Measured on the drawing; rows A35K in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD flaps.eta_outboard
+  Value: 0.619
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Page or section: A350-1000.dxf top view, flap end line 2862
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: x=152089.9 mm
+  Uncertainty: +/-0.01
+  Notes: Sister value from the A350-1000 drawing; the A350-900 has the same flap span stations. Outboard flap end, inboard of the aileron. Measured on the drawing; rows A35K in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.633, 0.899]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Page or section: A350-1000.dxf top view, entities 288F, 288D, 288C
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: A350-1000 stations
+  Uncertainty: +/-0.015
+  Notes: Sister value from the A350-1000 drawing; the A350-900 has the same span and outer wing. The A350-1000 trailing-edge extension is inboard, on the flaps.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.24
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Page or section: A350-1000.dxf top view, end chords 288F/288D/288C
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: A350-1000 chord ratio
+  Uncertainty: +/-0.03
+  Notes: Sister value from the A350-1000 drawing; the A350-900 has the same span and outer wing. The A350-1000 trailing-edge extension is inboard, on the flaps.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

@@ -91,7 +91,8 @@ CONTROL_DEFAULTS = {
     # Flap chord / local wing chord, by flap type; "other" for every other type.
     "flap_chord_ratio": {"plain": 0.25, "split": 0.25, "other": 0.30},
     # Flap stations: the inboard end at the fuselage side; the outboard end at
-    # this fraction of the semi-span.
+    # this fraction of the semi-span, or at the recorded aileron inboard end
+    # when that is nearer.
     "flap_eta_outboard": 0.70,
     # Slats: chord ratio, and stations from the fuselage side to this fraction.
     "slat_chord_ratio": 0.17,
@@ -449,6 +450,13 @@ def _control_surfaces(aircraft, wing, ht, fins, fuselage_width):
     settings = (flaps.settings or {}) if flaps is not None else {}
     up = [0.0, 1.0, 0.0]
 
+    def limits(section):
+        """Span limits of a control-surface section, when valid."""
+        value = getattr(section, "span_limits", None) if section is not None else None
+        if value and len(value) == 2 and 0 <= value[0] < value[1] <= 1:
+            return float(value[0]), float(value[1])
+        return None
+
     # Flaps
     flap_e1 = None
     flap_keys = ("type", "area", "eta_inboard", "eta_outboard")
@@ -466,6 +474,9 @@ def _control_surfaces(aircraft, wing, ht, fins, fuselage_width):
         e1_origin = "record" if e1 is not None else "drawing rule"
         if e1 is None:
             e1 = CONTROL_DEFAULTS["flap_eta_outboard"]
+            aileron_span = limits(aircraft.aileron)
+            if aileron_span is not None:
+                e1 = min(e1, aileron_span[0])
         if e0 is None:
             e0 = eta_side if eta_side < e1 - 0.1 else max(0.0, e1 - 0.3)
         rows.append(["Inboard station η", e0, "", e0_origin])
@@ -554,13 +565,6 @@ def _control_surfaces(aircraft, wing, ht, fins, fuselage_width):
             up,
             "slat",
         )
-
-    def limits(section):
-        """Span limits of a control-surface section, when valid."""
-        value = getattr(section, "span_limits", None) if section is not None else None
-        if value and len(value) == 2 and 0 <= value[0] < value[1] <= 1:
-            return float(value[0]), float(value[1])
-        return None
 
     # Ailerons
     aileron = aircraft.aileron

@@ -63,7 +63,9 @@ def parameter_paths(
 def get_path(document: Mapping[str, Any], path: str) -> Any:
     value: Any = document
     for name in path.split("."):
-        value = value[name]
+        if value is None:
+            return None  # an optional section that the record does not have
+        value = value.get(name)
     return value
 
 

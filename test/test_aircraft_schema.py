@@ -9,6 +9,7 @@ import yaml
 from aerox import Flaps, load_aircraft
 from aerox.aircraft import _load_flaps, parse_source_notes
 from tools.migrate_aircraft_data import (
+    OPTIONAL_SECTIONS,
     SIMPLE_TEMPLATE,
     dump_document,
     high_lift_fields,
@@ -17,6 +18,7 @@ from tools.migrate_aircraft_data import (
 )
 from tools.update_aircraft_geometry import (
     GEOMETRY_UNITS,
+    _split_source_section,
     render_geometry_section,
     render_high_lift_section,
 )
@@ -60,7 +62,11 @@ def test_all_aircraft_use_the_original_compact_parameter_layout(records):
     assert len(records) > 150
     for path, document in records:
         assert not validate_simple(document), path
-        assert list(document) == list(SIMPLE_TEMPLATE)
+        assert list(document) == [
+            key
+            for key in SIMPLE_TEMPLATE
+            if key not in OPTIONAL_SECTIONS or key in document
+        ]
         assert "schema_version" not in document
         assert "flight_controls" not in document
         assert "data_quality" not in document
@@ -99,7 +105,7 @@ def test_only_compact_certification_and_geometry_extensions_were_added(records):
         "vertical_tail",
     }
     for _, document in records:
-        assert set(document) == original_sections | additions
+        assert set(document) - OPTIONAL_SECTIONS == original_sections | additions
         assert list(document["certification"]) == [
             "model",
             "authority",
@@ -245,7 +251,9 @@ def test_every_aircraft_has_one_short_plain_text_source_note(records):
         assert text.startswith("AEROX AIRCRAFT SOURCE NOTES\n")
         assert '{"' not in text
         original_sections = render_high_lift_section({"flaps": {}}, text, {})
-        assert len(original_sections.splitlines()) < 670
+        # The control-surface section is new, like the high-lift section.
+        before, after = _split_source_section(original_sections, "CONTROL SURFACES")
+        assert len((before + after).splitlines()) < 670
 
 
 def test_high_lift_fields_have_source_notes_and_registered_documents(records):
@@ -268,6 +276,45 @@ def test_high_lift_fields_have_source_notes_and_registered_documents(records):
             assert set(note[key]["source"].split(" | ")) <= source_ids
         setting_count += len(document["flaps"]["settings"] or {})
     assert setting_count > 100
+
+
+def test_aileron_fields_have_source_notes_and_registered_documents(records):
+    ledger = yaml.safe_load(Path("sources/sources.yml").read_text())["sources"]
+    source_ids = {record["id"] for record in ledger}
+    count = 0
+    for path, document in records:
+        sidecar = SOURCE_ROOT / path.parent.name / f"{path.stem}.txt"
+        note = parse_source_notes(sidecar.read_text())["fields"]
+        aileron = document.get("aileron") or {}
+        fields = {
+            f"aileron.{key}": value
+            for key, value in aileron.items()
+            if value is not None
+        }
+        assert {key for key in note if key.startswith("aileron.")} == fields.keys()
+        for key, value in fields.items():
+            assert note[key]["value"] == str(value), (path, key)
+            assert note[key]["status"] == "inferred-with-uncertainty"
+            assert set(note[key]["source"].split(" | ")) <= source_ids
+        count += bool(fields)
+    assert count >= 20
+    aircraft = load_aircraft("A320")
+    assert aircraft.aileron.span_limits == [0.784, 0.954]
+    assert aircraft.aileron.chord_ratio == pytest.approx(0.26)
+
+
+@pytest.mark.parametrize(
+    "aileron",
+    [
+        {"span_limits": [0.9, 0.8], "chord_ratio": 0.2},
+        {"span_limits": [0.8], "chord_ratio": 0.2},
+        {"span_limits": None, "chord_ratio": 1.2},
+    ],
+)
+def test_aileron_section_rejects_invalid_values(aileron):
+    document = yaml.safe_load((ROOT / "turbofan/a320.yml").read_text())
+    document["aileron"] = aileron
+    assert any(issue.startswith("aileron.") for issue in validate_simple(document))
 
 
 def test_high_lift_named_settings_preserve_variant_and_missing_angles():

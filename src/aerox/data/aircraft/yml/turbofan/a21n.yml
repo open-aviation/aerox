@@ -66,7 +66,7 @@ horizontal_tail:
   sweep: 27.945107
   dihedral: null
   arm: null
-  elevator_area_ratio: 0.480561
+  elevator_area_ratio: 0.31
 vertical_tail:
   area: null
   height: null
@@ -122,6 +122,11 @@ flaps:
     2 XLR:
       flap_angle_deg: 14
       slat_angle_deg: 22
+aileron:
+  span_limits:
+  - 0.747
+  - 0.909
+  chord_ratio: 0.26
 engine:
   type: turbofan
   mount: wing

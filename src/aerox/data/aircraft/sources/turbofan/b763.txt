@@ -189,7 +189,7 @@ FIELD wing.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD wing.tip_chord
@@ -198,7 +198,7 @@ FIELD wing.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD wing.taper_ratio
@@ -207,7 +207,7 @@ FIELD wing.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD wing.aspect_ratio
@@ -225,7 +225,7 @@ FIELD wing.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD wing.airfoil_class
@@ -343,7 +343,7 @@ FIELD horizontal_tail.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD horizontal_tail.arm
@@ -352,16 +352,20 @@ FIELD horizontal_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD horizontal_tail.elevator_area_ratio
-  Value: null
+  Value: 0.229
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
+  Page or section: djvu page 650, BOEING 767 AREAS: Tailplane 59.88 m2, Elevators (total) 17.81 m2
+  Formula: S_control/S_tail (gross, both sides for the elevators)
+  Inputs: S_control=17.81 m2; S_tail=77.69 m2
+  Applicability: Boeing 767-300 physical surface ratio
+  Uncertainty: +/-0.02; Jane's gives no definition of the control-surface area
+  Notes: Jane's lists the fixed surface without the control surface; the sum equals the gross tail area of the Jenkinson table, which is the divisor.
 END FIELD
 
 FIELD vertical_tail.area
@@ -471,16 +475,20 @@ FIELD vertical_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
 END FIELD
 
 FIELD vertical_tail.rudder_area_ratio
-  Value: null
+  Value: 0.346
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_300_cad_3view
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
+  Page or section: djvu page 650, BOEING 767 AREAS: Fin 30.19 m2, Rudder 15.95 m2
+  Formula: S_control/S_tail (gross, both sides for the elevators)
+  Inputs: S_control=15.95 m2; S_tail=46.14 m2
+  Applicability: Boeing 767-300 physical surface ratio
+  Uncertainty: +/-0.02; Jane's gives no definition of the control-surface area
+  Notes: Jane's lists the fixed surface without the control surface; the sum equals the gross tail area of the Jenkinson table, which is the divisor.
 END FIELD
 
 HIGH-LIFT DEVICES
@@ -510,6 +518,32 @@ FIELD flaps.eta_outboard
   Source: jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
   Page or section: Data A Table 3B, column 767-300ER, rows "Trailing Edge Flaps Type", "Flap Span/Wing Span", "Area (m2)"
   Notes: Jenkinson "Flap Span/Wing Span"; CAD checks (A320, 737-800) show it equals the outboard flap station / semi-span from the centreline, not the net flapped span Outboard station interpretation checked on A320 and B738 drawings.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.761, 0.986]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_767_300_cad_3view
+  Page or section: 767-300.dxf top view, lines 158 (inboard end) and 15A (outboard end)
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: y=-712.9 and -923.2 units; centreline y=0; semi-span 936.4 units
+  Uncertainty: +/-0.01
+  Notes: Outboard aileron only. The inboard aileron between the flaps (eta 0.31 to 0.38) is not in the record. Measured on the drawing; rows B763 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.18
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_767_300_cad_3view | janes_all_the_worlds_aircraft_2004_2005
+  Page or section: 767-300.dxf top view, hinge 15B, TE 139, LE 13D; Jane's djvu page 650 AREAS
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.187 and 0.17 at the two ends
+  Uncertainty: +/-0.02
+  Notes: Inboard and outboard ailerons measure 2 x 5.7 m2 against Jane's 'Ailerons (total) 11.58 m2'. Measured on the drawing; rows B763 in sources/geometry/control-surface-cad-measurements.csv.
 END FIELD
 
 LEGACY PARAMETERS

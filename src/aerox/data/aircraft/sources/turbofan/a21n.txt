@@ -180,7 +180,7 @@ FIELD wing.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD wing.tip_chord
@@ -189,7 +189,7 @@ FIELD wing.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD wing.taper_ratio
@@ -198,7 +198,7 @@ FIELD wing.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD wing.aspect_ratio
@@ -218,7 +218,7 @@ FIELD wing.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD wing.airfoil_class
@@ -341,7 +341,7 @@ FIELD horizontal_tail.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD horizontal_tail.arm
@@ -350,23 +350,20 @@ FIELD horizontal_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD horizontal_tail.elevator_area_ratio
-  Value: 0.480561
+  Value: 0.31
   Unit: nondimensional
   Status: inferred-with-uncertainty
-  Source: airbus_a321_autocad_sharklet_2014_07
-  Source URL: https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-02/A321_sharklet-001-Jul-2014.zip
-  Document title: Airbus A321 sharklet AutoCAD 3-view aircraft drawing
-  Revision date: 2014-07
-  Page or section: LE 7382/744D; TE 834D/83B3; hinge 6FFA/6FE5
-  Formula: gross elevator trapezoid area divided by gross tail trapezoid area
-  Inputs: reviewed tail edges and elevator hinge line
-  Applicability: A21N candidate; current A321neo ACAP independently publishes the same 12.45 m span
-  Uncertainty: engineering bound +/-0.04
-  Notes: Physical projected surface geometry only; not control-law authority or aerodynamic effectiveness.
+  Source: sadraey_2012_ch12_elevator | airbus_a321_autocad_sharklet_2014_07
+  Page or section: Sadraey Table 12.1, row 18 (Airbus 320); the CAD drawing shows the same tail planform as the A320 drawing
+  Applicability: Sister value: the A320 family types share the horizontal tail planform
+  Uncertainty: +/-0.04
+  Previous value: 0.480561 nondimensional
+  Correction reason: Replaced the legacy aerox value with a value inferred from the cited sources; the note gives the scope and the uncertainty.
+  Notes: Sister-subtype value from the A320 row. The Airbus AutoCAD top view has a line at about 52 % of the local tail chord, which gave 0.48 before. That value is outside the range 0.19 to 0.31 of the transport aircraft in the same table, so the line is probably not the elevator hinge line.
 END FIELD
 
 FIELD vertical_tail.area
@@ -375,7 +372,7 @@ FIELD vertical_tail.area
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD vertical_tail.height
@@ -384,7 +381,7 @@ FIELD vertical_tail.height
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD vertical_tail.mac
@@ -393,7 +390,7 @@ FIELD vertical_tail.mac
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD vertical_tail.root_chord
@@ -402,7 +399,7 @@ FIELD vertical_tail.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD vertical_tail.tip_chord
@@ -411,7 +408,7 @@ FIELD vertical_tail.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD vertical_tail.taper_ratio
@@ -420,7 +417,7 @@ FIELD vertical_tail.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD vertical_tail.sweep
@@ -429,7 +426,7 @@ FIELD vertical_tail.sweep
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD vertical_tail.arm
@@ -438,7 +435,7 @@ FIELD vertical_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 FIELD vertical_tail.rudder_area_ratio
@@ -447,7 +444,7 @@ FIELD vertical_tail.rudder_area_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07
+  Searched source: easa_a064_issue_63 | airbus_a321_acap_2026_07 | airbus_a321_autocad_sharklet_2014_07 | sadraey_2012_ch12_elevator
 END FIELD
 
 HIGH-LIFT DEVICES
@@ -694,6 +691,32 @@ FIELD flaps.settings.2 XLR.slat_angle_deg
   Source: easa_a064_issue_63
   Page or section: Section 2, A321-253NY/-271NY VFE table, p. 100
   Applicability: A321-253NY/-271NY (XLR)
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.747, 0.909]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a320_autocad_wtf_2012_05
+  Page or section: Airbus_A320_WTF.dxf top view, entities 4CFC/4CFD and 4CFE
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: 13.364 m / 17.9 m; 16.268 m / 17.9 m
+  Uncertainty: +/-0.02
+  Notes: Sister value from the A320 drawing: the A21N wing is the A320 wing with sharklets. The A320 stations (13.364 and 16.268 m from the centreline) are divided by the record semi-span of 17.9 m.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.26
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a320_autocad_wtf_2012_05
+  Page or section: Airbus_A320_WTF.dxf top view, hinge 4CFE
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: A320 chord ratio
+  Uncertainty: +/-0.02
+  Notes: Sister value from the A320 drawing: the A21N wing is the A320 wing with sharklets. The A320 stations (13.364 and 16.268 m from the centreline) are divided by the record semi-span of 17.9 m.
 END FIELD
 
 LEGACY PARAMETERS

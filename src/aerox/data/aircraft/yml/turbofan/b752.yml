@@ -51,7 +51,7 @@ horizontal_tail:
   sweep: 24.967486
   dihedral: null
   arm: null
-  elevator_area_ratio: null
+  elevator_area_ratio: 0.249
 vertical_tail:
   area: 34.37
   height: 7.33
@@ -61,16 +61,21 @@ vertical_tail:
   taper_ratio: 0.35
   sweep: 39
   arm: null
-  rudder_area_ratio: null
+  rudder_area_ratio: 0.338
 flaps:
   type: double-slotted
   area: 30.38
   eta_inboard: null
-  eta_outboard: 0.757
+  eta_outboard: 0.751
   flapped_area_ratio: null
   chord_ratio: null
   slatted_area_ratio: null
   settings: null
+aileron:
+  span_limits:
+  - 0.755
+  - 0.979
+  chord_ratio: 0.21
 engine:
   type: turbofan
   mount: wing

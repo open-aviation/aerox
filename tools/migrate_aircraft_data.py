@@ -101,6 +101,7 @@ SIMPLE_TEMPLATE: dict[str, Any] = {
         "slatted_area_ratio": None,
         "settings": None,
     },
+    "aileron": {"span_limits": None, "chord_ratio": None},
     "engine": {
         "type": None,
         "mount": None,
@@ -149,6 +150,9 @@ SIMPLE_TEMPLATE: dict[str, Any] = {
     },
 }
 
+#: Sections that a record has only when it gives a value for them.
+OPTIONAL_SECTIONS = frozenset({"aileron"})
+
 CANONICAL_PATHS = {
     "certification.model": "identification.represented_model",
     "certification.authority": "certification.authority",
@@ -194,11 +198,15 @@ def _first(*values: Any) -> Any:
 
 
 def _ordered_like_template(
-    data: Mapping[str, Any], template: Mapping[str, Any]
+    data: Mapping[str, Any],
+    template: Mapping[str, Any],
+    optional: frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, empty in template.items():
         value = data.get(key)
+        if key in optional and value is None:
+            continue
         if isinstance(empty, Mapping):
             value = value if isinstance(value, Mapping) else {}
             result[key] = _ordered_like_template(value, empty)
@@ -257,6 +265,8 @@ def _derive_geometry(document: dict[str, Any]) -> None:
 def simple_from_canonical(data: Mapping[str, Any]) -> dict[str, Any]:
     options = _get(data, "propulsion.certified_engine_options") or []
     result = copy.deepcopy(SIMPLE_TEMPLATE)
+    for key in OPTIONAL_SECTIONS:
+        del result[key]
     result.update(
         {
             "aircraft": _get(data, "identification.name"),
@@ -501,7 +511,12 @@ def validate_simple(document: Any) -> list[str]:
             if not isinstance(value, Mapping):
                 issues.append(f"{path}: expected mapping")
                 return
-            if list(value) != list(template):
+            expected = [
+                key
+                for key in template
+                if path or key not in OPTIONAL_SECTIONS or key in value
+            ]
+            if list(value) != expected:
                 issues.append(
                     f"{path or '<root>'}: fields/order differ from compact format"
                 )
@@ -572,6 +587,26 @@ def validate_simple(document: Any) -> list[str]:
                         issues.append(f"{item_path}: duplicate engine designation")
                 else:
                     issues.append(f"{item_path}: expected an engine string or list")
+
+    aileron = document.get("aileron")
+    if isinstance(aileron, Mapping):
+        limits = aileron.get("span_limits")
+        if limits is not None and not (
+            isinstance(limits, list)
+            and len(limits) == 2
+            and all(
+                isinstance(v, (int, float)) and not isinstance(v, bool) for v in limits
+            )
+            and 0 <= limits[0] < limits[1] <= 1
+        ):
+            issues.append("aileron.span_limits: expected [inboard, outboard] in 0..1")
+        chord = aileron.get("chord_ratio")
+        if chord is not None and (
+            isinstance(chord, bool)
+            or not isinstance(chord, (int, float))
+            or not 0 < chord < 1
+        ):
+            issues.append("aileron.chord_ratio: expected a number between 0 and 1")
 
     geometry_fields = {
         "wing": SIMPLE_TEMPLATE["wing"],
@@ -775,7 +810,7 @@ def normalize_bundle(
         simple = simple_from_canonical(document)
         sidecar = render_source_notes(simple, document, sidecar_text)
     else:
-        simple = _ordered_like_template(document, SIMPLE_TEMPLATE)
+        simple = _ordered_like_template(document, SIMPLE_TEMPLATE, OPTIONAL_SECTIONS)
         simple["subtypes"] = _compact_subtypes(simple["subtypes"])
         sidecar = sidecar_text
     issue_date = simple["certification"]["issue_date"]
