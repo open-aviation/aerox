@@ -2,6 +2,19 @@
 
 Updated: 2026-11-30
 
+## Next release
+
+- **Available thrust.** `build_thrust_model` gives take-off, maximum
+  continuous, maximum climb, maximum cruise and idle thrust from the type
+  certificate ratings of 495 engine variants, with a fitted lapse, flat
+  rating and a correction of the maximum climb and cruise ratings to
+  published CFM56 maximum cruise thrust. The Mach trend of the lapse at
+  altitude follows open engine decks. `tools/fit_thrust_lapse.py`
+  reproduces the lapse constants.
+  [Thrust model and limits](thrust.md)
+- **Data.** The 737 MAX 8 engine option LEAP-1B28B1J1 is now LEAP-1B28BBJ1,
+  the name in the type certificate and the ICAO databank.
+
 ## Release 0.8
 
 - **Fuel flow.** The calibrated fuel model estimates total engine flow from an aircraft state or supplied net thrust. It includes cruise calibrations for 20 engine configurations of 16 types. [Fuel model and limits](fuel.md)

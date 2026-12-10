@@ -121,6 +121,21 @@ fuel.fuel_flow(mach=0.78, h=9000, mass=65000, vs=8, dT=10)   # climb at 8 m/s, I
 
 [Fuel API and accuracy](docs/fuel.md)
 
+### Available thrust
+
+The thrust model gives the maximum thrust of all engines in N, from the type certificate ratings of the engine, with the altitude in m and the ISA deviation in K:
+
+```python
+from aerox.models import build_thrust_model
+
+thrust = build_thrust_model("A320", engine="V2527-A5")
+thrust.max_takeoff(mach=0.2, h=0, dT=15)   # 184 kN
+thrust.max_climb(mach=0.6, h=6000)         # 91.2 kN
+thrust.max_cruise(mach=0.78, h=11000)      # 45.7 kN
+```
+
+[Thrust model and accuracy](docs/thrust.md)
+
 ### Kinematics
 
 Each record also has the typical speeds and vertical rates of each flight phase, from takeoff to landing:
@@ -153,6 +168,7 @@ cas = aero.mach2cas(mach=0.78, h=10_000)   # m/s
 - **Aircraft data.** One YAML record per type with geometry, mass limits, and engine data. Each geometry and mass value has a source note under `src/aerox/data/aircraft/sources`.
 - **Drag.** A geometry model with skin friction and form drag, induced and wave drag, and terms for deployed flaps, slats and landing gear.
 - **Fuel flow.** A calibrated fuel model from the drag and an engine law fitted to measured cruise fuel burn, for 16 types (see [Fuel flow](docs/fuel.md)).
+- **Available thrust.** Take-off, maximum continuous, maximum climb, maximum cruise and idle thrust from the type certificate ratings of 495 engine variants (see [Available thrust](docs/thrust.md)).
 - **Math backends.** The drag model is also available as a closed-form expression for JAX and CasADi, for optimization and automatic differentiation (see [Math backends](docs/backends.md)).
 - **Viewer and drawings.** `aerox view` and `aerox.plot`, 2D and 3D outline drawings of each aircraft and a table of its record values.
 - **Kinematics.** Typical speeds and vertical rates of each flight phase, for every aircraft.
@@ -164,18 +180,20 @@ cas = aero.mach2cas(mach=0.78, h=10_000)   # m/s
 - At cruise, the drag model agrees with a reference performance model within 5 % for most jet transports. In climb and descent near Mach 0.6 it is 2 to 3 % above that model. Between the cruise Mach number and MMO it is too low, by about 10 % on average.
 - Flap, slat and landing gear drag come from handbook methods: GASP for flaps and Torenbeek for slats and landing gear. Spoiler drag is not modelled.
 - The fuel model is calibrated in cruise. For the A320 with CFM56-5B, its error is about 2 % in climb and cruise, but about 43 % in descent.
-- The modules for thrust, lift, flight dynamics, and simulation are experimental. Their interfaces can change.
+- Against published maximum cruise thrust at cruise altitude, the mean error of the thrust model is about 9 %. Below 10,000 ft its maximum climb thrust has no reference other than ANP, and it is 14 % above ANP. Idle thrust has no supporting data.
+- The modules for lift, flight dynamics, and simulation, and the older thrust classes, are experimental. Their interfaces can change.
 
 ## Sources
 
 - **Aircraft data.** Type certificate data sheets (EASA, FAA, Transport Canada, CAA New Zealand), manufacturer airport planning documents, and manufacturer CAD drawings (Airbus, Boeing), from which the wing and tail geometry is measured. Military types use NASA technical reports and USAF fact sheets. Every geometry and mass value in a record has a source note under `src/aerox/data/aircraft/sources`. The cited documents are listed in `sources/sources.yml`, and the drawings and measurement tables are in `sources/`. Values not yet traced to such a document are marked `legacy-unverified`. The kinematic values have no source notes yet.
 - **Drag methods.** Component drag build-up after Raymer, Kroo, and Scholz, nacelle and pylon terms after FLOPS and SUAVE, wave drag from the Korn equation with Lock's fourth-power law, flap drag after GASP, and slat and landing gear drag after Torenbeek.
 - **Fuel flow.** Engine idle fuel flow from the ICAO Aircraft Engine Emissions Databank (issue 32). The effective cruise TSFC of each calibration is fitted to measured cruise fuel burn.
+- **Thrust.** Take-off and maximum continuous ratings and flat-rating temperatures from EASA, UK CAA, JCAB and FAA engine type certificate data sheets, listed in `sources/sources.yml`. Bypass ratios from the ICAO Aircraft Engine Emissions Databank. Maximum cruise thrust points from manufacturer pages and published engine tables, in `src/aerox/data/engines/engine_max_cruise.csv`. The Mach-number shape of the lapse at altitude from NASA Aviary engine decks (Apache License 2.0), in `sources/engines/deck-thrust-shapes.tsv`.
 - **Atmosphere.** `aerox.aero` is ported from `openap.aero` (OpenAP 2.6.0).
 
 ## Documentation
 
-See [`docs/`](docs/README.md) for the aircraft data, the drag model, the fuel model, the kinematics, the atmosphere functions, and the roadmap.
+See [`docs/`](docs/README.md) for the aircraft data, the drag model, the fuel model, the thrust model, the kinematics, the atmosphere functions, and the roadmap.
 
 ## Development
 

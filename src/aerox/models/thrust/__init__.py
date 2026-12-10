@@ -25,6 +25,7 @@ from .planning import (
     QARDemonstratedClimbThrustCapacity,
     QAREffectiveClimbThrustCeiling,
 )
+from .rating import ThrustModel, build_thrust_model
 
 __all__ = [
     "N1_ENVELOPE_FEATURE_SETS",
@@ -40,6 +41,8 @@ __all__ = [
     "QARDemonstratedClimbThrustCapacity",
     "QAREffectiveClimbThrustCeiling",
     "SpeedTrackingAutothrustController",
+    "ThrustModel",
+    "build_thrust_model",
     "fan_speed_fraction",
     "n1_envelope_features",
     "thrust_map_features",

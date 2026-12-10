@@ -81,7 +81,7 @@ engine:
   - LEAP-1B27
   - LEAP-1B28
   - LEAP-1B28B1
-  - LEAP-1B28B1J1
+  - LEAP-1B28BBJ1
 drag:
   model: aerox-geometry-drag-v2
   configuration: clean
