@@ -74,6 +74,42 @@ COLORS = {
 }
 
 
+#: Control surfaces and high-lift devices, drawn on the wing and tails.
+CONTROL_COLORS = {
+    "flap": "#7a4fc8",
+    "slat": "#d1408a",
+    "aileron": "#12a4b8",
+    "elevator": "#9a6200",
+    "rudder": "#c03a2b",
+}
+
+#: Drawing defaults for the control surfaces. Each one replaces a value that
+#: the record does not give; a surface drawn with one is marked approximate.
+#: The flap chord ratios and the slat chord ratio are the drag-model defaults
+#: (docs/drag.md); the other values are assumptions of this drawing only.
+CONTROL_DEFAULTS = {
+    # Flap chord / local wing chord, by flap type; "other" for every other type.
+    "flap_chord_ratio": {"plain": 0.25, "split": 0.25, "other": 0.30},
+    # Flap stations: the inboard end at the fuselage side; the outboard end at
+    # this fraction of the semi-span.
+    "flap_eta_outboard": 0.70,
+    # Slats: chord ratio, and stations from the fuselage side to this fraction.
+    "slat_chord_ratio": 0.17,
+    "slat_eta_outboard": 0.95,
+    # Ailerons: stations from the outboard flap end to this fraction.
+    "aileron_eta_outboard": 0.95,
+    # Chord ratio of an aileron, elevator or rudder without a chord ratio or
+    # a usable area ratio in the record.
+    "control_chord_ratio": 0.25,
+    # Elevators and rudders run along the whole drawn tail span or height.
+    "tail_span_limits": (0.0, 1.0),
+}
+
+# Chord ratios outside this range are not drawn from an area: the area
+# probably uses another definition, and the default is drawn instead.
+_CHORD_RATIO_RANGE = (0.05, 0.6)
+
+
 @dataclass(frozen=True)
 class Part:
     """One part of the aircraft as a list of flat faces, each an (n, 3) array.
@@ -90,13 +126,16 @@ class AircraftGeometry:
     """The parts of an aircraft, and the dimensions used to draw each part.
 
     ``details`` maps a part name to rows of (label, value, unit, origin), where
-    origin is "record", "estimated" (filled as in the drag model), or
-    "drawing rule" (an assumption of this drawing).
+    origin is "record", "estimated" (filled as in the drag model), "derived"
+    (calculated from record values), or "drawing rule" (an assumption of this
+    drawing). ``controls`` lists the control surfaces and high-lift devices,
+    see ``_control_surfaces``.
     """
 
     icao: str
     parts: tuple[Part, ...]
     details: dict = field(default_factory=dict)
+    controls: tuple = ()
 
     def points(self) -> np.ndarray:
         return np.vstack([face for part in self.parts for face in part.faces])
@@ -333,6 +372,298 @@ def _tail_planform(section, area, mac, default_aspect, default_taper, span_key):
         root = 2 * area / (span * (1 + default_taper))
     tip = max(2 * area / span - root, 0.15 * root)
     return root, tip, span
+
+
+def _strip(surface, eta, s, mirror=False):
+    """One control-surface panel on a trapezoidal wing or tail panel.
+
+    ``surface`` holds the leading-edge root and tip points, and the root and
+    tip chords and the thickness ratio of the panel. ``eta``
+    and ``s`` are the span and chord fractions of the panel edges. Returns the
+    four corners on the mid-plane (leading-edge root, leading-edge tip,
+    trailing-edge tip, trailing-edge root of the control surface) in viewer
+    axes, and the half thickness of the surface at each corner, both with a
+    small gap so that the panel lies just outside the surface.
+    """
+
+    le_root, le_tip = surface["le_root"], surface["le_tip"]
+    root, tip, t_c = surface["root"], surface["tip"], surface["t_c"]
+    gap = 0.005 * root
+    corners, half = [], []
+    for e, c in ((eta[0], s[0]), (eta[1], s[0]), (eta[1], s[1]), (eta[0], s[1])):
+        chord = root + e * (tip - root)
+        x, y, z = le_root + e * (le_tip - le_root) + np.array([c * chord, 0.0, 0.0])
+        if mirror:
+            y = -y
+        # The same thickness distribution as _slab: thickest at 35 % chord.
+        shape = c / 0.35 if c < 0.35 else (1 - c) / 0.65
+        corners.append([round(float(v), 3) for v in (x, z, -y)])
+        half.append(round(float(0.5 * t_c * chord * shape + gap), 3))
+    return {"c": corners, "h": half}
+
+
+def _control_surfaces(aircraft, wing, ht, fins, fuselage_width):
+    """Flaps, slats, ailerons, elevators and rudders, from the record.
+
+    ``wing``, ``ht`` and each item of ``fins`` describe the right panel as
+    drawn (see ``_strip``). A surface is drawn only when the record gives at
+    least one value for it. Values the record does not give come from
+    ``CONTROL_DEFAULTS``; such a surface is marked approximate.
+
+    Returns a list of controls, each ``{"name", "approximate", "axis",
+    "deflect", "panels"}``, and their details for the side panel.
+    """
+
+    controls, details = [], {}
+    half, root, tip = wing["half"], wing["root"], wing["tip"]
+    drawn_area = half * (root + tip)
+    eta_side = min(0.5 * fuselage_width / half, 0.5)
+
+    def served(e0, e1):
+        """Wing area of both panels between two stations, as drawn."""
+        return 2 * half * (root * (e1 - e0) + (tip - root) * (e1**2 - e0**2) / 2)
+
+    def add(name, title, rows, panels, axis, deflect=None, note=None):
+        approximate = any(row[3] == "drawing rule" for row in rows)
+        if note is None:
+            note = (
+                "Approximate: the values tagged drawing rule are not in the record."
+                if approximate
+                else "Drawn from record values."
+            )
+        controls.append(
+            {
+                "name": name,
+                "approximate": approximate,
+                "axis": axis,
+                "deflect": deflect,
+                "panels": panels,
+            }
+        )
+        details[name] = {"title": title, "rows": rows, "note": note}
+
+    def wing_panels(eta, s):
+        return [_strip(wing, eta, s, mirror) for mirror in (False, True)]
+
+    flaps = aircraft.flaps
+    settings = (flaps.settings or {}) if flaps is not None else {}
+    up = [0.0, 1.0, 0.0]
+
+    # Flaps
+    flap_e1 = None
+    flap_keys = ("type", "area", "eta_inboard", "eta_outboard")
+    flap_keys += ("flapped_area_ratio", "chord_ratio")
+    if flaps is not None and (
+        any(getattr(flaps, key) is not None for key in flap_keys) or settings
+    ):
+        rows = []
+        if flaps.type:
+            rows.append(["Type", flaps.type, "", "record"])
+        if flaps.area is not None:
+            rows.append(["Area, both sides", flaps.area, "m²", "record"])
+        e0, e1 = flaps.eta_inboard, flaps.eta_outboard
+        e0_origin = "record" if e0 is not None else "drawing rule"
+        e1_origin = "record" if e1 is not None else "drawing rule"
+        if e1 is None:
+            e1 = CONTROL_DEFAULTS["flap_eta_outboard"]
+        if e0 is None:
+            e0 = eta_side if eta_side < e1 - 0.1 else max(0.0, e1 - 0.3)
+        rows.append(["Inboard station η", e0, "", e0_origin])
+        rows.append(["Outboard station η", e1, "", e1_origin])
+        if flaps.flapped_area_ratio is not None:
+            ratio, ratio_origin = flaps.flapped_area_ratio, "record"
+            served_area = ratio * drawn_area
+        else:
+            served_area = served(e0, e1)
+            ratio = served_area / drawn_area
+            ratio_origin = (
+                "drawing rule"
+                if "drawing rule" in (e0_origin, e1_origin)
+                else "derived"
+            )
+        rows.append(["Flapped area ratio", ratio, "", ratio_origin])
+        chord = flaps.chord_ratio
+        chord_origin = "record"
+        if chord is None and flaps.area:
+            chord = flaps.area / served_area
+            chord_origin = "derived" if ratio_origin != "drawing rule" else ratio_origin
+            if not _CHORD_RATIO_RANGE[0] <= chord <= _CHORD_RATIO_RANGE[1]:
+                rows.append(["Chord ratio from the area", chord, "", "derived"])
+                chord = None
+        if chord is None:
+            table = CONTROL_DEFAULTS["flap_chord_ratio"]
+            chord, chord_origin = table.get(flaps.type, table["other"]), "drawing rule"
+        rows.append(["Chord ratio", chord, "", chord_origin])
+        rows.append(
+            [
+                "Flap area as drawn, both sides",
+                chord * served(e0, e1),
+                "m²",
+                "derived" if chord_origin != "drawing rule" else "drawing rule",
+            ]
+        )
+        for name, setting in settings.items():
+            rows.append(
+                [f"Setting {name}", f"{setting.flap_angle_deg:g}°", "", "record"]
+            )
+        flap_e1 = e1
+        add(
+            "flap",
+            "Trailing-edge flaps",
+            rows,
+            wing_panels((e0, e1), (1 - chord, 1.0)),
+            up,
+            "flap",
+        )
+
+    # Slats
+    if flaps is not None and (
+        flaps.slatted_area_ratio is not None
+        or any(
+            (s.slat_angle_deg or 0) > 0 or s.slats_extended for s in settings.values()
+        )
+    ):
+        e0, e1 = eta_side, CONTROL_DEFAULTS["slat_eta_outboard"]
+        rows = []
+        e1_origin = "drawing rule"
+        if flaps.slatted_area_ratio is not None:
+            rows.append(["Slatted area ratio", flaps.slatted_area_ratio, "", "record"])
+            grid = np.linspace(e0, 1.0, 1001)
+            fraction = np.array([served(e0, e) for e in grid]) / drawn_area
+            e1 = float(grid[np.argmin(abs(fraction - flaps.slatted_area_ratio))])
+            e1_origin = "derived"
+        chord = CONTROL_DEFAULTS["slat_chord_ratio"]
+        rows += [
+            ["Inboard station η", e0, "", "drawing rule"],
+            ["Outboard station η", e1, "", e1_origin],
+            ["Chord ratio", chord, "", "drawing rule"],
+        ]
+        for name, setting in settings.items():
+            if setting.slat_angle_deg is not None:
+                text = f"{setting.slat_angle_deg:g}°"
+            elif setting.slats_extended is not None:
+                text = "extended, no angle" if setting.slats_extended else "retracted"
+            else:
+                text = "not given"
+            rows.append([f"Setting {name}", text, "", "record"])
+        add(
+            "slat",
+            "Leading-edge slats",
+            rows,
+            wing_panels((e0, e1), (0.0, chord)),
+            up,
+            "slat",
+        )
+
+    def limits(section):
+        """Span limits of a control-surface section, when valid."""
+        value = getattr(section, "span_limits", None) if section is not None else None
+        if value and len(value) == 2 and 0 <= value[0] < value[1] <= 1:
+            return float(value[0]), float(value[1])
+        return None
+
+    # Ailerons
+    aileron = aircraft.aileron
+    if aileron is not None and (limits(aileron) or aileron.chord_ratio is not None):
+        rows = []
+        span = limits(aileron)
+        if span:
+            rows.append(
+                ["Span limits η", f"{span[0]:.3f} to {span[1]:.3f}", "", "record"]
+            )
+        else:
+            start = (
+                flap_e1
+                if flap_e1 is not None
+                else CONTROL_DEFAULTS["flap_eta_outboard"]
+            )
+            span = (start, CONTROL_DEFAULTS["aileron_eta_outboard"])
+            rows.append(
+                ["Span limits η", f"{span[0]:.3f} to {span[1]:.3f}", "", "drawing rule"]
+            )
+        chord, chord_origin = aileron.chord_ratio, "record"
+        if chord is None:
+            chord = CONTROL_DEFAULTS["control_chord_ratio"]
+            chord_origin = "drawing rule"
+        rows.append(["Chord ratio", chord, "", chord_origin])
+        if aileron.deflection_limit is not None:
+            rows.append(["Deflection limit", aileron.deflection_limit, "°", "record"])
+        add("aileron", "Ailerons", rows, wing_panels(span, (1 - chord, 1.0)), up)
+
+    def tail_control(name, title, ratio_label, ratio, section, surfaces, axis, area):
+        """Elevators or rudder: chord from the area ratio when possible."""
+        span = limits(section)
+        chord = section.chord_ratio if section is not None else None
+        if ratio is None and span is None and chord is None:
+            return
+        rows = []
+        if ratio is not None:
+            rows.append([ratio_label, ratio, "", "record"])
+        span_origin = "record" if span else "drawing rule"
+        span = span or CONTROL_DEFAULTS["tail_span_limits"]
+        whole = "whole drawn " + ("span" if name == "elevator" else "height")
+        text = f"{span[0]:.2f} to {span[1]:.2f}" if span_origin == "record" else whole
+        rows.append(["Span limits", text, "", span_origin])
+        if chord is not None:
+            chord_origin = "record"
+        elif ratio is not None:
+            # A constant chord ratio over the span limits gives the area ratio
+            # (exactly so over the whole span of a trapezoidal panel).
+            chord, chord_origin = ratio / (span[1] - span[0]), "derived"
+            if not _CHORD_RATIO_RANGE[0] <= chord <= _CHORD_RATIO_RANGE[1]:
+                rows.append(["Chord ratio from the area ratio", chord, "", "derived"])
+                chord = None
+        if chord is None:
+            chord, chord_origin = (
+                CONTROL_DEFAULTS["control_chord_ratio"],
+                "drawing rule",
+            )
+        rows.append(["Chord ratio", chord, "", chord_origin])
+        if ratio is not None:
+            rows.append(
+                [
+                    "Elevator area, both sides"
+                    if name == "elevator"
+                    else "Rudder area",
+                    ratio * area,
+                    "m²",
+                    "derived",
+                ]
+            )
+        limit = section.deflection_limit if section is not None else None
+        if limit is not None:
+            rows.append(["Deflection limit", limit, "°", "record"])
+        panels = [
+            _strip(surface, span, (1 - chord, 1.0), mirror)
+            for surface, mirror in surfaces
+        ]
+        add(name, title, rows, panels, axis)
+
+    tail_control(
+        "elevator",
+        "Elevators",
+        "Elevator area ratio",
+        aircraft.horizontal_tail.elevator_area_ratio
+        if aircraft.horizontal_tail is not None
+        else None,
+        None,
+        [(ht, False), (ht, True)],
+        up,
+        ht["area"],
+    )
+    tail_control(
+        "rudder",
+        "Rudder" + (" (each of two)" if len(fins) == 2 else ""),
+        "Rudder area ratio",
+        aircraft.vertical_tail.rudder_area_ratio
+        if aircraft.vertical_tail is not None
+        else None,
+        aircraft.rudder,
+        [(fin, False) for fin in fins],
+        [0.0, 0.0, 1.0],
+        fins[0]["area"],
+    )
+    return controls, details
 
 
 def aircraft_geometry(aircraft: Aircraft, coarse: bool = False) -> AircraftGeometry:
@@ -749,7 +1080,39 @@ def aircraft_geometry(aircraft: Aircraft, coarse: bool = False) -> AircraftGeome
         }
     del rule
 
-    return AircraftGeometry(str(aircraft.icao), tuple(parts), details)
+    # Control surfaces on the right panels as drawn.
+    def panel(x0, y0, z0, root_, tip_, half_, sweep_, dihedral_, t_c_, area_):
+        x_tip_, z_tip_ = _trapezoid(root_, tip_, half_, sweep_, dihedral_)
+        return {
+            "le_root": np.array([x0, y0, z0]),
+            "le_tip": np.array([x0 + x_tip_, y0 + half_, z0 + z_tip_]),
+            "root": root_,
+            "tip": tip_,
+            "half": half_,
+            "t_c": t_c_,
+            "area": area_,
+        }
+
+    wing_panel = panel(x_apex, 0.0, z_wing, root, tip, half, sweep, dihedral, t_c, area)
+    ht_panel = panel(
+        x_ht, ht_y_root, z_ht, ht_root, ht_tip, ht_half, ht_sweep, ht_dihedral,
+        0.11, g.horizontal_tail_area_m2,
+    )  # fmt: skip
+    fin_panels = []
+    for y in fin_y:
+        fin = panel(
+            x_vt, y, z_vt, vt_root, vt_tip, vt_height, vt_sweep, 0.0,
+            0.10, g.vertical_tail_area_m2 / fins,
+        )  # fmt: skip
+        # The fin stands up: its span runs along z and its thickness along y.
+        fin["le_tip"] = np.array([fin["le_tip"][0], y, z_vt + vt_height])
+        fin_panels.append(fin)
+    controls, control_details = _control_surfaces(
+        aircraft, wing_panel, ht_panel, fin_panels, width
+    )
+    details.update(control_details)
+
+    return AircraftGeometry(str(aircraft.icao), tuple(parts), details, tuple(controls))
 
 
 # Drawing --------------------------------------------------------------------
@@ -1099,10 +1462,20 @@ def viewer_data(aircraft_list) -> dict:
                         [label, _plain(value), unit, src]
                         for label, value, unit, src in part["rows"]
                     ],
+                    **({"note": part["note"]} if part.get("note") else {}),
                 }
                 for name, part in geometry.details.items()
             },
             "parts": {part.name: _mesh(part) for part in geometry.parts},
+            "controls": list(geometry.controls),
+            # Flap and slat angles of each setting, in degrees; None when the
+            # record gives no angle.
+            "settings": [
+                [name, s.flap_angle_deg, s.slat_angle_deg]
+                for name, s in (
+                    (aircraft.flaps.settings or {}) if aircraft.flaps else {}
+                ).items()
+            ],
         }
     return data
 
@@ -1148,7 +1521,7 @@ def write_viewer(path, aircraft=None) -> None:
                 if isinstance(color, tuple)
                 else color
             )
-            for name, color in COLORS.items()
+            for name, color in {**COLORS, **CONTROL_COLORS}.items()
         }
     )
     template = files("aerox").joinpath("viewer.html").read_text(encoding="utf-8")

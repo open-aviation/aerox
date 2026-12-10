@@ -118,6 +118,13 @@ at the end with their titles, dates, and links. A link such as
 `#A320/data` at the end of the page address opens an aircraft in a view.
 The Data view also works without an internet connection or WebGL.
 
+The 3D and 2D views draw the flaps, slats, ailerons, elevators, and rudder
+when the record gives at least one value for them, and the **Flaps** menu
+turns the flaps and slats to the angles of a recorded setting. A dashed
+outline marks a surface drawn partly with the drawing defaults in
+`CONTROL_DEFAULTS` of `src/aerox/plot.py`; select the surface to see which
+values come from the record.
+
 To change a value, edit the record and its source note, then apply the
 tools in `tools/` (`update_aircraft_geometry.py`,
 `update_aircraft_drag_models.py`, and

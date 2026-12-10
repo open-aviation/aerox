@@ -116,6 +116,9 @@
     background: var(--swatch);
     vertical-align: -1px;
   }
+  .legend span.approx::before { outline: 1px dashed var(--text); outline-offset: 1px; }
+  .legend span.note::before { display: none; }
+  label.toggle[hidden] { display: none; }
   .body { flex: 1; min-height: 0; display: flex; }
   main { position: relative; flex: 1; min-width: 0; cursor: crosshair; }
   canvas { display: block; width: 100%; height: 100%; }
@@ -124,6 +127,8 @@
   svg.overlay .bar { stroke: var(--text); stroke-width: 3; }
   svg.overlay text { fill: var(--text); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
   svg.overlay text.view { fill: var(--text-2); }
+  svg.overlay polygon.ctl { fill: none; stroke: var(--text); stroke-width: 1; stroke-linejoin: round; }
+  svg.overlay polygon.ctl.approx { stroke-dasharray: 4 3; }
   .hint {
     position: absolute;
     left: 16px;
@@ -153,6 +158,7 @@
   .tag.record { color: var(--tag-record); }
   .tag.estimated { color: var(--tag-estimated); }
   .tag.rule { color: var(--tag-rule); }
+  .tag.derived { color: var(--st-derived); }
   aside .back { margin: 0 0 10px; padding: 3px 8px; font-size: 12px; }
   aside .key { margin-top: 14px; color: var(--text-2); font-size: 12px; display: grid; gap: 4px; }
   aside h3 { font-size: 13px; margin: 14px 0 4px; color: var(--text-2); font-weight: 600; }
@@ -204,7 +210,7 @@
   details.key dd { margin: 0; }
   .tag.st { color: var(--c); }
   .tag.st.none { color: var(--text-2); border-style: dashed; }
-  .record { display: flex; gap: 20px; align-items: flex-start; }
+  .data .record { display: flex; gap: 20px; align-items: flex-start; }
   nav.index {
     position: sticky; top: 0; flex: none; width: 190px; font-size: 13px;
     display: grid; gap: 1px; padding-top: 2px;
@@ -315,6 +321,7 @@
   </div>
   <button id="reset" class="drawing" title="Reset view (R)">Reset view</button>
   <label class="toggle drawing" title="Show dimensions (D)"><input type="checkbox" id="dims" checked> Dimensions</label>
+  <label class="toggle drawing" id="settingbox" title="Deflect the flaps and slats by the angles of a setting in the record" hidden>Flaps <select id="setting" aria-label="Flap setting"></select></label>
   <div class="legend" id="legend"></div>
 </header>
 <div class="body">
@@ -968,6 +975,7 @@ const COLORS = __PART_COLORS__;
 const LABELS = {
   fuselage: "Fuselage", wing: "Wing", horizontal_tail: "Tails",
   nacelle: "Nacelles", propeller: "Propellers",
+  flap: "Flaps", slat: "Slats", aileron: "Ailerons", elevator: "Elevators", rudder: "Rudder",
 };
 const SVGNS = "http://www.w3.org/2000/svg";
 const HIGHLIGHT = new THREE.Color(0xf2c230);
@@ -1011,14 +1019,124 @@ function niceStep(x) {
 const legend = document.getElementById("legend");
 function updateLegend() {
   legend.replaceChildren();
+  const controls = DATA[shown].controls || [];
   for (const [part, label] of Object.entries(LABELS)) {
-    if (!(part in DATA[shown].parts)) continue;
+    const control = controls.find((c) => c.name === part);
+    if (!(part in DATA[shown].parts) && !control) continue;
     const span = document.createElement("span");
     span.textContent = label;
     span.style.setProperty("--swatch", COLORS[part]);
+    if (control?.approximate) {
+      span.className = "approx";
+      span.title = "Approximate: drawn partly with drawing defaults";
+    }
+    legend.appendChild(span);
+  }
+  if (controls.some((c) => c.approximate)) {
+    const span = document.createElement("span");
+    span.className = "note";
+    span.textContent = "dashed: approximate";
     legend.appendChild(span);
   }
 }
+
+// Control surfaces ---------------------------------------------------------
+// Each control comes as panels of four mid-plane corners (leading-edge root,
+// leading-edge tip, trailing-edge tip, trailing-edge root) and the half
+// thickness at each corner, in metres and viewer axes. A flap turns down about
+// its leading edge, a slat about its trailing edge; there is no Fowler motion.
+let setting = ""; // the flap setting drawn; "" is clean
+const SIDES = [[0, 1, 2, 3], [7, 6, 5, 4], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]];
+
+function settingAngles() {
+  const s = (DATA[shown].settings || []).find(([name]) => name === setting);
+  return { flap: s ? s[1] : 0, slat: s && s[2] != null ? s[2] : 0 };
+}
+
+function panelPoints(control, panel, degrees) {
+  const axis = new THREE.Vector3(...control.axis);
+  const c = panel.c.map((p) => new THREE.Vector3(...p));
+  const points = [
+    ...c.map((p, k) => p.clone().addScaledVector(axis, panel.h[k])),
+    ...c.map((p, k) => p.clone().addScaledVector(axis, -panel.h[k])),
+  ];
+  if (!control.deflect || !degrees) return points;
+  // The hinge line, and a point that must move down.
+  const [a, b, free] = control.deflect === "flap" ? [c[0], c[1], c[2]] : [c[3], c[2], c[0]];
+  const hinge = b.clone().sub(a).normalize();
+  let angle = THREE.MathUtils.degToRad(degrees);
+  const turned = free.clone().sub(a).applyAxisAngle(hinge, angle);
+  if (turned.y > free.y - a.y) angle = -angle;
+  return points.map((p) => p.sub(a).applyAxisAngle(hinge, angle).add(a));
+}
+
+function controlPoints(control) {
+  const angles = settingAngles();
+  const degrees = control.deflect ? angles[control.deflect] : 0;
+  return control.panels.map((panel) => panelPoints(control, panel, degrees));
+}
+
+function fillControl(object) {
+  const panels = controlPoints(object.userData.control);
+  object.userData.points = panels;
+  const position = [], index = [], edges = [];
+  panels.forEach((p, n) => {
+    const o = 8 * n;
+    for (const v of p) position.push(v.x, v.y, v.z);
+    for (const [i, j, k, l] of SIDES) index.push(o + i, o + j, o + k, o + i, o + k, o + l);
+    for (const ring of [[0, 1, 2, 3], [4, 5, 6, 7]]) {
+      ring.forEach((i, k) => edges.push(p[i], p[ring[(k + 1) % 4]]));
+    }
+  });
+  const geometry = object.geometry;
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingBox();
+  geometry.computeBoundingSphere();
+  const lines = object.children[0];
+  lines.geometry.setFromPoints(edges);
+  lines.geometry.computeBoundingSphere();
+  lines.computeLineDistances();
+}
+
+function buildControl(control) {
+  const color = COLORS[control.name];
+  const offset = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 };
+  const shaded = new THREE.MeshStandardMaterial({
+    color, roughness: 0.75, metalness: 0, side: THREE.DoubleSide, flatShading: true, ...offset,
+  });
+  const flat = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, ...offset });
+  const object = new THREE.Mesh(new THREE.BufferGeometry(), shaded);
+  object.userData = { part: control.name, shaded, flat, base: new THREE.Color(color), control };
+  // Outline: solid for record values, dashed when drawn with defaults.
+  const size = Math.max(...control.panels.map((p) => Math.abs(p.c[2][0] - p.c[0][0])), 0.2);
+  const line = control.approximate
+    ? new THREE.LineDashedMaterial({ color: css("--text"), dashSize: 0.12 * size, gapSize: 0.08 * size })
+    : new THREE.LineBasicMaterial({ color: css("--text") });
+  object.add(new THREE.LineSegments(new THREE.BufferGeometry(), line));
+  fillControl(object);
+  return object;
+}
+
+const settingBox = document.getElementById("settingbox");
+const settingSelect = document.getElementById("setting");
+function updateSettings() {
+  setting = "";
+  const settings = DATA[shown].settings || [];
+  const movable = (DATA[shown].controls || []).some((c) => c.deflect);
+  settingBox.hidden = !(settings.length && movable);
+  settingSelect.replaceChildren(new Option("clean", ""));
+  for (const [name, flap, slat] of settings) {
+    const text = `${name}: flap ${flap}°` + (slat != null ? `, slat ${slat}°` : "");
+    settingSelect.appendChild(new Option(text, name));
+  }
+  settingSelect.value = "";
+}
+settingSelect.addEventListener("change", () => {
+  setting = settingSelect.value;
+  group?.children.forEach((o) => { if (o.userData.control) fillControl(o); });
+});
 
 // Geometry ------------------------------------------------------------------
 function buildGroup() {
@@ -1044,6 +1162,7 @@ function buildGroup() {
     object.renderOrder = transparent ? 1 : 0;
     g.add(object);
   }
+  for (const control of DATA[shown].controls || []) g.add(buildControl(control));
   return g;
 }
 
@@ -1056,6 +1175,8 @@ function applyMaterials() {
     shaded.emissive.set(on ? 0x3a3000 : 0x000000);
     flat.color.copy(on ? HIGHLIGHT : base);
     o.material = mode === "3d" ? shaded : flat;
+    // The 2D view draws the control outlines in the overlay instead.
+    o.children.forEach((line) => { line.visible = mode === "3d"; });
   });
 }
 
@@ -1105,9 +1226,13 @@ function load(next) {
   selected = null;
   if (group) {
     scene.remove(group);
-    group.children.forEach((o) => { o.geometry.dispose(); o.userData.shaded.dispose(); o.userData.flat.dispose(); });
+    group.children.forEach((o) => {
+      o.geometry.dispose(); o.userData.shaded.dispose(); o.userData.flat.dispose();
+      o.children.forEach((line) => { line.geometry.dispose(); line.material.dispose(); });
+    });
   }
   if (helpers) scene.remove(helpers);
+  updateSettings();
   group = buildGroup();
   scene.add(group);
   box = new THREE.Box3().setFromObject(group);
@@ -1127,7 +1252,10 @@ function overall() {
 }
 
 // Side panel ----------------------------------------------------------------
-const TAG = { record: ["record", "record"], estimated: ["estimated", "estimated"], "drawing rule": ["rule", "drawing rule"] };
+const TAG = {
+  record: ["record", "record"], estimated: ["estimated", "estimated"],
+  derived: ["derived", "derived"], "drawing rule": ["rule", "drawing rule"],
+};
 
 function formatValue(value, unit) {
   if (typeof value === "string") return value;
@@ -1177,12 +1305,19 @@ function showPanel() {
     sub.className = "sub";
     sub.textContent = d.name;
     panel.appendChild(sub);
+    if (d.details[selected].note) {
+      const note = document.createElement("div");
+      note.className = "sub";
+      note.textContent = d.details[selected].note;
+      panel.appendChild(note);
+    }
     panel.appendChild(table(d.details[selected].rows, true));
     const key = document.createElement("div");
     key.className = "key";
     key.innerHTML =
       '<div><span class="tag record">record</span> from the aircraft record or engine tables</div>' +
       '<div><span class="tag estimated">estimated</span> filled in as in the drag model</div>' +
+      '<div><span class="tag derived">derived</span> calculated from record values</div>' +
       '<div><span class="tag rule">drawing rule</span> an assumption of this drawing</div>';
     panel.appendChild(key);
     return;
@@ -1355,6 +1490,17 @@ function drawOverlay(width, height) {
     for (const view of Object.values(views)) {
       svg("text", { class: "view", x: view.rect[0], y: Math.max(12, view.rect[1] + 12) }, view.label);
     }
+    // Control-surface outlines: the rudder in the side view, the others in
+    // the top view; dashed when drawn partly with drawing defaults.
+    group.children.forEach((o) => {
+      const control = o.userData.control;
+      if (!control) return;
+      const v = control.name === "rudder" ? views.side : views.top;
+      for (const p of o.userData.points) {
+        const points = p.slice(0, 4).map((q) => toScreen(q, v.cam, v.rect).slice(0, 2).join(",")).join(" ");
+        svg("polygon", { class: control.approximate ? "ctl approx" : "ctl", points });
+      }
+    });
     if (dimsBox.checked) {
       const T = views.top, F = views.front, S = views.side;
       const mid = (v) => [v.rect[0] + v.rect[2] / 2, v.rect[1] + v.rect[3] / 2];

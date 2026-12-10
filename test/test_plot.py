@@ -101,3 +101,46 @@ def test_write_viewer_keeps_each_note_text_once(tmp_path):
     text = json.loads(re.search(r"const TEXT = (.*);", html).group(1))
     assert len(text) == len(set(text))
     assert "page_or_section" in text
+
+
+def test_control_surfaces_follow_the_record():
+    geometry = aircraft_geometry(load_aircraft("A320"))
+    controls = {c["name"]: c for c in geometry.controls}
+    assert set(controls) == {"flap", "slat", "elevator", "rudder"}
+    # Flap stations, area and served area ratio are in the record.
+    assert not controls["flap"]["approximate"]
+    rows = {row[0]: row for row in geometry.details["flap"]["rows"]}
+    assert rows["Chord ratio"][1] == pytest.approx(21.1 / (0.69 * 122.0), rel=0.03)
+    assert rows["Chord ratio"][3] == "derived"
+    # No slat chord or stations in the record: drawn with defaults.
+    assert controls["slat"]["approximate"]
+    rows = {row[0]: row for row in geometry.details["elevator"]["rows"]}
+    assert rows["Chord ratio"][1] == pytest.approx(0.480561)
+    # A record without flap or slat data gets no flaps or slats.
+    names = {c["name"] for c in aircraft_geometry(load_aircraft("A359")).controls}
+    assert names == {"rudder"}
+    assert not aircraft_geometry(load_aircraft("AT72")).controls
+
+
+def test_control_surfaces_lie_on_their_surfaces():
+    host = {
+        "flap": "wing",
+        "slat": "wing",
+        "aileron": "wing",
+        "elevator": "horizontal_tail",
+        "rudder": "vertical_tail",
+    }
+    for code in get_available_aircraft():
+        geometry = aircraft_geometry(load_aircraft(code), coarse=True)
+        parts = {part.name: part for part in geometry.parts}
+        for control in geometry.controls:
+            points = np.vstack(parts[host[control["name"]]].faces)
+            lo, hi = points.min(0), points.max(0)
+            tol = 0.02 * (hi - lo).max()
+            for panel in control["panels"]:
+                # Viewer axes (x aft, y up, z to the left) back to x, y, z.
+                c = np.array(panel["c"])
+                xyz = np.column_stack([c[:, 0], -c[:, 2], c[:, 1]])
+                assert np.all(xyz >= lo - tol) and np.all(xyz <= hi + tol), code
+                # Leading-edge corners ahead of the trailing-edge corners.
+                assert np.all(c[[0, 1], 0] < c[[3, 2], 0]), code
