@@ -170,33 +170,39 @@ FIELD wing.t/c
 END FIELD
 
 FIELD wing.root_chord
-  Value: null
+  Value: 2.586855
   Unit: m
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | easa_ima188_emb120_issue02_2022_01_31
-  Search record: ANAC/FAA model scope and EASA TCDS EASA.IM.A.188 searched; certified span, area, and MAC are adopted.
+  Status: inferred-with-uncertainty
+  Source: easa_ima188_emb120_issue02_2022_01_31 | janes_all_the_worlds_aircraft_2004_2005
+  Page or section: TCDS III.2 Dimensions, p. 8; Jane's p. 32
+  Formula: 2*S/b - tip_chord (centreline chord of the reference trapezoid)
+  Inputs: S=39.43 m2 (TCDS); b=19.78 m (TCDS); tip_chord=1.40 m (Jane's)
+  Applicability: EMB-120 equivalent straight-edge reference trapezoid
+  Uncertainty: +/-0.1 m
+  Notes: Jane's gives 2.81 m at the root, probably at another root station. The MAC of this trapezoid is 2.05 m against the certified 2.000 m; the record keeps the certified MAC.
 END FIELD
 
 FIELD wing.tip_chord
-  Value: null
+  Value: 1.4
   Unit: m
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | easa_ima188_emb120_issue02_2022_01_31
-  Search record: ANAC/FAA model scope and EASA TCDS EASA.IM.A.188 searched; certified span, area, and MAC are adopted.
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Document title: Jane's All the World's Aircraft 2004-2005
+  Revision date: 2004
+  Page or section: p. 32, Embraer EMB-120 Brasilia, DIMENSIONS, EXTERNAL
+  Inputs: Wing chord at tip 1.40 m (4 ft 7 in)
+  Applicability: EMB-120ER as described by Jane's; the TCDS gives no chords
+  Uncertainty: Rounded to 0.01 m
+  Notes: Jane's gives a root chord of 2.81 m. With the 1.40 m tip chord, that trapezoid has 41.6 m2, 5.6 percent more than the certified 39.43 m2, so the record root chord is the reference-trapezoid value.
 END FIELD
 
 FIELD wing.taper_ratio
-  Value: null
+  Value: 0.541198
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | easa_ima188_emb120_issue02_2022_01_31
-  Search record: ANAC/FAA model scope and EASA TCDS EASA.IM.A.188 searched; certified span, area, and MAC are adopted.
+  Status: inferred-with-uncertainty
+  Source: janes_all_the_worlds_aircraft_2004_2005 | easa_ima188_emb120_issue02_2022_01_31
+  Formula: tip_chord / root_chord
+  Inputs: tip_chord=1.4 m; root_chord=2.586855 m
 END FIELD
 
 FIELD wing.aspect_ratio

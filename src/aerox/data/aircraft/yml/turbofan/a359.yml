@@ -36,12 +36,12 @@ fuselage:
 wing:
   area: 442
   span: 64.75
-  mac: 6.83
+  mac: 8.201159
   sweep: 32
   t/c: 0.096
-  root_chord: null
-  tip_chord: null
-  taper_ratio: null
+  root_chord: 12.13251
+  tip_chord: 1.52
+  taper_ratio: 0.125283
   aspect_ratio: 9.485436
   dihedral: null
   airfoil_class: null

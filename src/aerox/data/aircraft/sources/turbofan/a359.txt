@@ -132,10 +132,21 @@ FIELD wing.span
 END FIELD
 
 FIELD wing.mac
-  Value: 6.83
+  Value: 8.201159
   Unit: m
-  Status: legacy-unverified
-  Source: aerox_legacy_aircraft_database
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04 | airbus_a350_acap_2026_07
+  Source URL: https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/Airbus-A350-1000-Apr-2016.zip
+  Document title: Airbus A350-1000 AutoCAD 3-view aircraft drawing
+  Revision date: 2016-04
+  Page or section: A350-1000 1_TopView; ACAP 7-3-0 Figure 991-001-A01 (PDF pp. 480-484) and 7-2-0 Figure 991-001-A01 (PDF p. 472) for the check
+  Formula: (2/3)*root*(1+taper+taper^2)/(1+taper)
+  Inputs: root_chord=12.13251 m; taper=0.125283; S=442 m2; b=64.75 m
+  Applicability: A350-900 equivalent straight-edge reference trapezoid
+  Uncertainty: +/-0.3 m for the trapezoid
+  Previous value: 6.83 m
+  Correction reason: Replaced the legacy aerox value with a value inferred from the cited sources; the note gives the scope and the uncertainty.
+  Notes: MAC of the equivalent trapezoid, so that area, span, MAC and the chords agree. Airbus publishes no MAC for the A350; the centre-of-gravity reference MAC of the real wing is larger. ACAP 7-3-0 nose gear loads at the forward CG limit and main gear loads at the aft CG limit, with the ACAP 7-2-0 wheelbase, give 9.13 m with 28.665 m (14 weight variants, standard deviation 0.02 m); the same method gives 2.0 to 3.6 percent more than the certified MAC of the A319, A321 and A330-300. The previous 6.83 m equals area/span, the mean geometric chord, and made the trapezoid model solve a constant-chord wing.
 END FIELD
 
 FIELD wing.sweep
@@ -161,33 +172,44 @@ FIELD wing.t/c
 END FIELD
 
 FIELD wing.root_chord
-  Value: null
+  Value: 12.13251
   Unit: m
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a151_issue_33 | airbus_a350_acap_2026_07 | airbus_a350_common_htp_2016_02 | airbus_a350_1000_autocad_2016_04 | airbus_a350_900_autocad_2012_05 | claeys_2018_flying_v_reference_aircraft | dezoeten_varriale_vos_2023_flying_v_performance
-  Search record: Reviewed exact-model Airbus vector drawings against the 9.42 m tail-reference-plane height in the current A350 ACAP; the A350-1000 fin remains piecewise in the evidence inventory.
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Source URL: https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/Airbus-A350-1000-Apr-2016.zip
+  Document title: Airbus A350-1000 AutoCAD 3-view aircraft drawing
+  Revision date: 2016-04
+  Page or section: A350-1000 1_TopView; rows in sources/geometry/airbus-cad-geometry-measurements.csv
+  Formula: 2*S/b - tip_chord (centreline chord of the reference trapezoid)
+  Inputs: S=442 m2 (record); b=64.75 m; tip_chord=1.52 m
+  Applicability: A350-900 equivalent straight-edge reference trapezoid
+  Uncertainty: +/-0.5 m
+  Notes: Equivalent trapezoid: the outer-panel straight edges give the tip chord, and the root chord gives the reference area. The real wing has a curved winglet, a leading-edge kink inboard of the engine and an inboard trailing-edge extension. Same method as the 787 records. Not a certified value. The record area 442 m2 is not verified.
 END FIELD
 
 FIELD wing.tip_chord
-  Value: null
+  Value: 1.52
   Unit: m
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a151_issue_33 | airbus_a350_acap_2026_07 | airbus_a350_common_htp_2016_02 | airbus_a350_1000_autocad_2016_04 | airbus_a350_900_autocad_2012_05 | claeys_2018_flying_v_reference_aircraft | dezoeten_varriale_vos_2023_flying_v_performance
-  Search record: Reviewed exact-model Airbus vector drawings against the 9.42 m tail-reference-plane height in the current A350 ACAP; the A350-1000 fin remains piecewise in the evidence inventory.
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Source URL: https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/Airbus-A350-1000-Apr-2016.zip
+  Document title: Airbus A350-1000 AutoCAD 3-view aircraft drawing
+  Revision date: 2016-04
+  Page or section: A350-1000 1_TopView outer-panel LE 2893 and TE 2896; rows in sources/geometry/airbus-cad-geometry-measurements.csv
+  Formula: TE minus LE of the outer-panel straight edges at the published semispan
+  Inputs: LE 2893 (152302.7;38831.6)->(161441.0;45220.1) mm; TE 2896 (152309.7;43726.4)->(161441.0;47566.9) mm; centreline x=132035.35 mm; semispan 32.375 m from the 64.75 m ACAP span; result 1.5198 m
+  Applicability: A350-900; sister-subtype fill from the A350-1000 drawing
+  Uncertainty: +/-0.4 m: the A350-1000 trailing edge is reported 300 to 400 mm aft of the A350-900 edge, and the change at the tip is not known
+  Notes: The A350-900 drawing in the archive does not convert completely, and the ACAP top views of both models use the same wing image. Equivalent trapezoid: the outer-panel straight edges give the tip chord, and the root chord gives the reference area. The real wing has a curved winglet, a leading-edge kink inboard of the engine and an inboard trailing-edge extension. Same method as the 787 records. Not a certified value.
 END FIELD
 
 FIELD wing.taper_ratio
-  Value: null
+  Value: 0.125283
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a151_issue_33 | airbus_a350_acap_2026_07 | airbus_a350_common_htp_2016_02 | airbus_a350_1000_autocad_2016_04 | airbus_a350_900_autocad_2012_05 | claeys_2018_flying_v_reference_aircraft | dezoeten_varriale_vos_2023_flying_v_performance
-  Search record: Reviewed exact-model Airbus vector drawings against the 9.42 m tail-reference-plane height in the current A350 ACAP; the A350-1000 fin remains piecewise in the evidence inventory.
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04
+  Formula: tip_chord / root_chord
+  Inputs: tip_chord=1.52 m; root_chord=12.13251 m
 END FIELD
 
 FIELD wing.aspect_ratio
@@ -553,14 +575,14 @@ LEGACY PARAMETERS
 
 DRAG MODEL
   Active aerox physical drag model and reference-condition polar snapshot.
-  Scaled or substituted geometry fields: wing.root_chord
+  Scaled or substituted geometry fields: none
 
 FIELD drag.model
   Value: aerox-geometry-drag-v2
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Inputs: configuration=clean; tier=A-observed-core-and-tails; confidence=medium; e_span=0.9552; roughness_excrescence/computed=0.0900; nacelle_tier=A-measured-nacelle
-  Zero-lift terms at reference (drag counts): wing=51.58; fuselage=45.37; horizontal_tail=11.76; vertical_tail=7.09; nacelles=11.86; pylons=1.82; fuselage_upsweep=3.79; control_surface_gaps=0.81; nacelle_base=1.08; roughness_excrescence=12.16
+  Zero-lift terms at reference (drag counts): wing=46.79; fuselage=45.37; horizontal_tail=11.76; vertical_tail=7.09; nacelles=11.86; pylons=1.82; fuselage_upsweep=3.79; control_surface_gaps=0.81; nacelle_base=1.08; roughness_excrescence=11.73
   Applicability: Active clean model; geometry-tier uncertainty applies.
 END FIELD
 FIELD drag.configuration

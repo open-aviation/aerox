@@ -3133,6 +3133,29 @@ sources:
   licensing_redistribution: FlightGlobal copyright; link only.
   relevant_pages: wing description (25 deg sweep, 27.8 m span, 84 m2 area, Mach 0.78-0.79 cruise)
   limitations: Pre-certification design description; the sweep reference line is not stated.
+- id: flightglobal_a350_1000_diverges_2011
+  title: 'Paris: A350-1000 diverges from commonality with sisters'
+  organization: FlightGlobal (Flight International)
+  url: https://www.flightglobal.com/paris-a350-1000-diverges-from-commonality-with-sisters/100903.article
+  publication_date: null
+  access_date: 2026-12-11
+  applicable_aircraft: A350-1000 after the 2011 redesign
+  evidence_type: trade-press-secondary
+  licensing_redistribution: FlightGlobal copyright; link only.
+  relevant_pages: trailing-edge extension of around 300 mm compared with the A350-900; flap actuator
+    positions changed
+  limitations: Design-stage statement from the 2011 Paris Air Show; gives no wing area.
+- id: flightglobal_a350_1000_gains_performance_2011
+  title: A350-1000 gains performance through thrust and design rethink
+  organization: FlightGlobal (Flight International)
+  url: https://www.flightglobal.com/a350-1000-gains-performance-through-thrust-and-design-rethink/100393.article
+  publication_date: null
+  access_date: 2026-12-11
+  applicable_aircraft: A350-1000 at the 2011 redesign
+  evidence_type: trade-press-secondary
+  licensing_redistribution: FlightGlobal copyright; link only.
+  relevant_pages: trailing-edge extension of around 400 mm; wing enlarged as part of the redesign
+  limitations: Design-stage report; gives no wing area.
 - id: wikipedia_yakovlev_sj100_oldid_1387061139
   title: Yakovlev SJ-100 (formerly Sukhoi Superjet 100), Specifications table
   organization: Wikipedia
