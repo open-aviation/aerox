@@ -440,6 +440,20 @@ FIELD vertical_tail.rudder_area_ratio
   Searched source: easa_ima196_issue_19 | boeing_747_8_acap_rev_e_2026_01 | boeing_747_8_passenger_cad_3view | boeing_747_8_freighter_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
 END FIELD
 
+CONTROL SURFACES
+
+FIELD spoiler.span_limits
+  Value: [0.185, 0.58]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_747_8_acap_rev_e_2026_01
+  Page or section: PDF page 16, Figure 2.2.2, top view (raster, about 164 dpi)
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: outboard panels y=192.8 to 219.6 pt; inboard panels y=231 to 249.7 pt; centreline y=276.5 pt; tips y=132.3/420.6 pt; semi-span 144.2 pt
+  Uncertainty: +/-0.02
+  Notes: Inboard panels eta 0.185 to 0.316 and outboard panels eta 0.395 to 0.580; the limits cover all panels. The stations in metres agree with the 747-400 drawing. The chord ratio was not measured. Measured on a raster drawing; rows B748 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

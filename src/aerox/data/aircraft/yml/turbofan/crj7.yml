@@ -91,6 +91,11 @@ aileron:
   - 0.704
   - 0.858
   chord_ratio: 0.3
+spoiler:
+  span_limits:
+  - 0.16
+  - 0.584
+  chord_ratio: null
 engine:
   type: turbofan
   mount: rear fuselage

@@ -32,12 +32,12 @@ fuselage:
 wing:
   area: 427
   span: 64.8
-  mac: 8.75
+  mac: 7.936117
   sweep: 31.6
   t/c: 0.114
-  root_chord: null
-  tip_chord: null
-  taper_ratio: null
+  root_chord: 11.749012
+  tip_chord: 1.43
+  taper_ratio: 0.1217124
   aspect_ratio: 9.833817
   dihedral: null
   airfoil_class: null
@@ -76,6 +76,11 @@ aileron:
   - 0.732
   - 0.92
   chord_ratio: 0.16
+spoiler:
+  span_limits:
+  - 0.366
+  - 0.646
+  chord_ratio: null
 engine:
   type: turbofan
   mount: wing

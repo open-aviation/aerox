@@ -80,7 +80,9 @@ CF6-80E1A2,CF6-80E1,287055,normal,unspecified,30,,268683,25,EASA TCDS IM.E.007 I
 CF6-80E1A3,CF6-80E1,304848,normal,unspecified,30,,268683,25,EASA TCDS IM.E.007 Issue 03,"7, 11",
 CF6-80E1A4,CF6-80E1,297465,normal,unspecified,30,,268683,25,EASA TCDS IM.E.007 Issue 03,"7, 11",
 CF6-80E1A4/B,CF6-80E1,304848,bump,unspecified,30,,268683,25,EASA TCDS IM.E.007 Issue 03,"7, 11, 12",
+CF700-2D-2,CF700,20017,normal,unspecified,15,,18327,15,FAA TCDS E7EA Revision 13,"1, 3",
 CFE738-1-1B,CFE738,26325,normal,unspecified,30,26409,24968,30,FAA TCDS E44NE Revision 5,"1, 3-4",
+CFM56-2B,CFM56-2,97860,normal,unspecified,32.2,,95990,25,FAA TCDS E2GL Revision 13,"1, 5, 7",
 CFM56-3,CFM56-3,89410,normal,unspecified,,,84070,,EASA TCDS E.066 Issue 01,5,
 CFM56-3B,CFM56-3,98300,normal,unspecified,,,91180,,EASA TCDS E.066 Issue 01,5,
 CFM56-3C,CFM56-3,104600,normal,unspecified,,,97190,,EASA TCDS E.066 Issue 01,5,
@@ -177,7 +179,7 @@ CFM56-7B27E/B1,CFM56-7B,121430,normal,unspecified,30,,115210,25,TADS No. 647 Rev
 CFM56-7B27E/B3,CFM56-7B,121430,normal,unspecified,30,,115210,25,TADS No. 647 Rev. 3,"2, 6, 9, 13",
 FJ33-5A,FJ44/FJ33,8210,normal,unspecified,15.6,,8210,7.8,UK.TC.E.00013 Issue 1,"5; attachment 9, 19-20",
 FJ44-1A,FJ44/FJ33,8450,normal,unspecified,22.2,,8450,15,UK.TC.E.00013 Issue 1,"5; attachment 9, 19-20",
-FJ44-1AP,FJ44/FJ33,8741,normal,unspecified,22.2,,8670,15,UK.TC.E.00013 Issue 1,"5; attachment 9, 19-20",
+FJ44-1AP,FJ44/FJ33,8741,normal,unspecified,22.2,,8670,15,UK.TC.E.00013 Issue 1,"5; attachment 9, 19-20",newer of two documents
 FJ44-2A,FJ44/FJ33,10230,normal,unspecified,22.2,,10230,15,UK.TC.E.00013 Issue 1,"5; attachment 9, 19-20",
 FJ44-2C,FJ44/FJ33,10680,normal,unspecified,22.2,,10680,15,UK.TC.E.00013 Issue 1,"5; attachment 9, 19-20",
 FJ44-3A,FJ44/FJ33,12540,normal,unspecified,26.1,,12540,11.7,UK.TC.E.00013 Issue 1,"5; attachment 9, 19-20",
@@ -361,6 +363,7 @@ PW535A,PW500,15124,normal,unspecified,27.2,,15124,19.6,IM.E.048 Issue 04,"8, 11"
 PW535B,PW500,15124,normal,unspecified,27.2,,15124,19.6,IM.E.048 Issue 04,"8, 11",
 PW535E,PW500,14946,normal,unspecified,33,14946,14946,24,TADS No. 786 Revision Original,"1, 4",newer of two documents
 PW535E1,PW500,15471,normal,unspecified,33,15471,15471,24,TADS No. 786 Revision Original,"2, 4",newer of two documents
+PW545A,PW500,17579,normal,unspecified,25,,14999,35,FAA TCDS E00059EN Revision 6,"1, 2",
 PW545B,PW500,18320,normal,unspecified,25,,15000,35,IM.E.013 Issue 02,"5, 7",
 PW545C,PW500,18320,normal,unspecified,25,,15000,35,IM.E.013 Issue 02,"5, 7",
 PW617F-E,PW600,7495,normal,unspecified,,8096,7108,,IM.E.125 Issue 02,"6, 8",

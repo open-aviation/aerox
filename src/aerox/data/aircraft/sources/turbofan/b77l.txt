@@ -144,10 +144,21 @@ FIELD wing.span
 END FIELD
 
 FIELD wing.mac
-  Value: 8.75
+  Value: 7.936117
   Unit: m
-  Status: legacy-unverified
-  Source: aerox_legacy_aircraft_database
+  Status: inferred-with-uncertainty
+  Source: boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200_cad_3view
+  Source URL: https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf
+  Document title: 777-200LR/300ER/777F Airplane Characteristics for Airport Planning
+  Revision date: 2024-12
+  Page or section: ACAP Rev G p. 2-4 (PDF p. 18), 777-300ER plan view, outer-panel (pre-rake) LE and TE; 777-200.dxf outer-panel edges 1579 and 1576 for the check
+  Formula: (2/3)*root*(1+taper+taper^2)/(1+taper)
+  Inputs: root_chord=11.749012 m; taper=0.121712; S=427 m2; b=64.8 m
+  Applicability: 777-300ER/200LR equivalent straight-edge reference trapezoid
+  Uncertainty: +/-0.15 m
+  Previous value: 8.75 m
+  Correction reason: Replaced the legacy aerox value with a value inferred from the cited sources; the note gives the scope and the uncertainty.
+  Notes: MAC of the equivalent trapezoid, so that area, span, MAC and the chords agree. Not a certified value. The previous 8.75 m had no source.
 END FIELD
 
 FIELD wing.sweep
@@ -178,30 +189,45 @@ FIELD wing.t/c
 END FIELD
 
 FIELD wing.root_chord
-  Value: null
+  Value: 11.749012
   Unit: m
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Status: inferred-with-uncertainty
+  Source: boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200_cad_3view
+  Source URL: https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf
+  Document title: 777-200LR/300ER/777F Airplane Characteristics for Airport Planning
+  Revision date: 2024-12
+  Page or section: ACAP Rev G p. 2-4 (PDF p. 18), 777-300ER plan view, outer-panel (pre-rake) LE and TE; 777-200.dxf outer-panel edges 1579 and 1576 for the check
+  Formula: 2*S/b - tip_chord (centreline chord of the reference trapezoid)
+  Inputs: S=427 m2 (record); b=64.8 m; tip_chord=1.43 m
+  Applicability: 777-300ER/200LR equivalent straight-edge reference trapezoid
+  Uncertainty: +/-0.15 m and the area uncertainty
+  Notes: Equivalent trapezoid: the outer-panel straight edges give the tip chord, and the root chord gives the reference area. The real wing has a kinked trailing edge and a wider root. Same method as the 787 and A350 records. Not a certified value. The record area 427 m2 has no source for the raked-tip wing; Jane's gives 427.8 m2 for the basic 777 wing.
 END FIELD
 
 FIELD wing.tip_chord
-  Value: null
+  Value: 1.43
   Unit: m
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Status: inferred-with-uncertainty
+  Source: boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200_cad_3view
+  Source URL: https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf
+  Document title: 777-200LR/300ER/777F Airplane Characteristics for Airport Planning
+  Revision date: 2024-12
+  Page or section: ACAP Rev G p. 2-4 (PDF p. 18), 777-300ER plan view, outer-panel (pre-rake) LE and TE; 777-200.dxf outer-panel edges 1579 and 1576 for the check
+  Formula: TE minus LE of the outer-panel straight edges extended to the published semispan
+  Inputs: ACAP raster fit: LE dx/dy 0.6816, TE dx/dy 0.4009, centreline y=271.681 pt, 0.23809 m/pt, semispan 32.40 m -> 1.422 m; 777-200.dxf edges extended to 32.40 m -> 1.432 m
+  Applicability: 777-300ER/200LR equivalent straight-edge reference trapezoid; the raked tip is excluded; sister-subtype fill: the 777-200LR has the 777-300ER wing and raked tip
+  Uncertainty: +/-0.10 m
+  Notes: The raked tip begins near the 777-200 tip station; the outer-panel edges are extended to the published span, as for the 787 records. Equivalent trapezoid: the outer-panel straight edges give the tip chord, and the root chord gives the reference area. The real wing has a kinked trailing edge and a wider root. Same method as the 787 and A350 records. Not a certified value.
 END FIELD
 
 FIELD wing.taper_ratio
-  Value: null
+  Value: 0.1217124
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Status: inferred-with-uncertainty
+  Source: boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200_cad_3view
+  Formula: tip_chord / root_chord
+  Inputs: tip_chord=1.43 m; root_chord=11.749012 m
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD wing.aspect_ratio
@@ -219,7 +245,7 @@ FIELD wing.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD wing.airfoil_class
@@ -228,7 +254,7 @@ FIELD wing.airfoil_class
   Status: unresolved
   Source: -
   Reason unavailable: No source gives the airfoil generation; the wave drag model uses the default technology factor.
-  Searched source: easa_ima003_issue_20 | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200_cad_3view
 END FIELD
 
 FIELD horizontal_tail.area
@@ -341,7 +367,7 @@ FIELD horizontal_tail.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD horizontal_tail.arm
@@ -350,7 +376,7 @@ FIELD horizontal_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD horizontal_tail.elevator_area_ratio
@@ -374,7 +400,7 @@ FIELD vertical_tail.area
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD vertical_tail.height
@@ -383,7 +409,7 @@ FIELD vertical_tail.height
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD vertical_tail.mac
@@ -392,7 +418,7 @@ FIELD vertical_tail.mac
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD vertical_tail.root_chord
@@ -401,7 +427,7 @@ FIELD vertical_tail.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD vertical_tail.tip_chord
@@ -410,7 +436,7 @@ FIELD vertical_tail.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD vertical_tail.taper_ratio
@@ -419,7 +445,7 @@ FIELD vertical_tail.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD vertical_tail.sweep
@@ -428,7 +454,7 @@ FIELD vertical_tail.sweep
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD vertical_tail.arm
@@ -437,7 +463,7 @@ FIELD vertical_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 FIELD vertical_tail.rudder_area_ratio
@@ -446,7 +472,7 @@ FIELD vertical_tail.rudder_area_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
+  Searched source: easa_ima003_issue_20 | boeing_777_lr_er_f_acap_rev_g_2024_12 | boeing_777_200lr_cad_3view | boeing_777_freighter_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft | boeing_777_200_cad_3view
 END FIELD
 
 HIGH-LIFT DEVICES
@@ -469,20 +495,34 @@ FIELD flaps.eta_outboard
   Notes: Jenkinson "Flap Span/Wing Span"; CAD checks (A320, 737-800) show it equals the outboard flap station / semi-span from the centreline, not the net flapped span 777-200LR has raked tips (larger span): rescale before use Rescaled the B772 station by the ratio of the bundled wingspans.
 END FIELD
 
+CONTROL SURFACES
+
+FIELD spoiler.span_limits
+  Value: [0.366, 0.646]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_777_300er_cad_3view
+  Page or section: 777-300ER.dxf (converted) top view, spoiler outlines 7677, 7673, 7679 and 7681
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: inboard end y=2.997; outboard end y=3.7136; centreline y=2.06192; tips y=4.61744/-0.49361; semi-span 2.55553 units
+  Uncertainty: +/-0.01
+  Notes: The limits cover the outboard group of five panels only; the drawing shows no inboard panels. The chord ratio (0.13 to 0.18) is not adopted; it does not agree with the 777-200 drawing. Measured on the drawing; rows B77W in sources/geometry/control-surface-cad-measurements.csv. Sister-subtype fill from the 777-300ER drawing: the 777-200LR has the same wing.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.
 
 DRAG MODEL
   Active aerox physical drag model and reference-condition polar snapshot.
-  Scaled or substituted geometry fields: vertical_tail.area, vertical_tail.mac, wing.root_chord, vertical_tail.sweep, engine.nacelle_max_diameter, engine.nacelle_length
+  Scaled or substituted geometry fields: vertical_tail.area, vertical_tail.mac, vertical_tail.sweep, engine.nacelle_max_diameter, engine.nacelle_length
 
 FIELD drag.model
   Value: aerox-geometry-drag-v2
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9539; roughness_excrescence/computed=0.0900; nacelle_tier=B-fan-diameter-ratio
-  Zero-lift terms at reference (drag counts): wing=45.17; fuselage=45.33; horizontal_tail=14.46; vertical_tail=9.46; nacelles=12.21; pylons=1.88; fuselage_upsweep=4.24; control_surface_gaps=0.97; nacelle_base=1.22; roughness_excrescence=12.14
+  Zero-lift terms at reference (drag counts): wing=46.82; fuselage=45.33; horizontal_tail=14.46; vertical_tail=9.60; nacelles=12.21; pylons=1.88; fuselage_upsweep=4.24; control_surface_gaps=0.97; nacelle_base=1.22; roughness_excrescence=12.31
   Applicability: Active clean model; geometry-tier uncertainty applies.
 END FIELD
 FIELD drag.configuration

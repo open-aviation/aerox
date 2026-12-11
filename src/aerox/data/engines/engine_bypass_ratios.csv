@@ -9,3 +9,7 @@ FJ44-2C,2.1,published,"Business & Commercial Aviation, 2006-09-01, Williams FJ44
 FJ44-3A,2.09,published,"Cessna Citation CJ3 brochure, engine specification","One source."
 FJ44-4A,1.8,published,"Cessna Citation CJ4 brochure, engine specification","One source."
 FJ33-5A,2.1,estimate,"Median of the FJ44-1AP, -2, -3A, -3A-24 and -4A values (2.58, 2.1, 2.09, 2.2, 1.8)","No published value found. Williams International and the EASA data sheet give none."
+FJ44-1AP,2.58,published,"Cessna Citation M2 Specification and Description, units 525-0900 and on, Revision A, October 2015, p. 14","'This engine is a 2.58:1 bypass, twin-spool design' (FJ44-1AP-21). One source."
+PW545A,4.1,estimate,"Wikipedia, Pratt & Whitney Canada PW500, specification table (read 2026-12-11)","Secondary only; no primary value found. Flight International gives about 4:1 for the PW500 family; Aviation Week gives 3.8:1 for the PW545B/C. EASA IM.E.013 says only 'medium bypass'."
+CF700-2D-2,2.0,estimate,"Wikipedia, General Electric CF700 (read 2026-12-11)","Secondary only; engine family value, no variant value found. FAA TCDS E7EA gives none."
+CFM56-2B,6.0,published,"ICAO Engine Emissions Databank Issue 32, entry 1CM002 CFM56-2B-1 (engines.csv)","The type-certificate model CFM56-2B has no databank entry of the same name; the databank lists the CFM56-2B-1 sub-model."

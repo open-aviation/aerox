@@ -114,6 +114,30 @@ FIELD ceiling
   Notes: Copy of FAA TCDS A58NM Rev 11 (FAA DRS, search TCDS A58NM); value unchanged from Rev 6 (p. 3).
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_mach
+  Value: 0.85
+  Unit: Mach
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 234, Airbus A380, PERFORMANCE (estimated)
+  Inputs: Econ cruising Mach No. 0.85; initial cruising altitude 35,000 ft
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 488
+  Unit: kt
+  Status: calculated-from-published-inputs
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 234, Airbus A380, PERFORMANCE (estimated)
+  Formula: Mach x ISA speed of sound at the stated altitude
+  Inputs: M0.85 at FL350 to FL370, speed of sound 576.4 to 573.6 kt -> 490 to 488 kt
+  Previous value: 520 kt
+  Notes: The previous 520 kt is M0.90 at FL350.
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area

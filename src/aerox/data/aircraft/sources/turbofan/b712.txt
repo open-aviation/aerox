@@ -355,18 +355,20 @@ FIELD horizontal_tail.arm
 END FIELD
 
 FIELD horizontal_tail.elevator_area_ratio
-  Value: 0.408313
+  Value: 0.346
   Unit: nondimensional
   Status: inferred-with-uncertainty
   Source: boeing_717_cad_3view
   Source URL: https://www.boeing.com/content/dam/boeing/v2/airports/dwgs/717.zip
   Document title: Boeing 717 3-view CAD drawing
-  Page or section: CAD hinge handles E68/E4F/E49/E5F/E60 and E50/E40/E5B/E48/E73
-  Formula: projected elevator trapezoid area / projected horizontal-tail trapezoid area
-  Inputs: reviewed tail edges and segmented elevator hinge fit
-  Applicability: 717-200 visible projected elevator geometry
-  Uncertainty: +/-0.04
-  Notes: Physical geometry only; not aerodynamic effectiveness or control-law authority.
+  Page or section: 717_3v.dxf top view, right tail: LE E62, TE E3C, hinge segments E50/E40/E5B/E48/E73; centreline y=1522.3 in
+  Formula: elevator area / gross horizontal-tail trapezoid area
+  Inputs: elevator from the hinge line to the TE over its span, y=1504.5 (eta 0.08) to y=1316.75 (eta 0.93): 8.85 m2 both sides; gross trapezoid 25.57 m2
+  Applicability: 717-200 physical surface geometry; not control effectiveness
+  Uncertainty: +/-0.02
+  Previous value: 0.408313 nondimensional
+  Correction reason: Replaced the legacy aerox value with a value inferred from the cited sources; the note gives the scope and the uncertainty.
+  Notes: The local elevator chord ratio is 0.407 to 0.412 at every station; the previous 0.408 was the chord ratio, not the area ratio. Jenkinson Data A gives 25.6 m2 for the DC-9-30 tailplane, which agrees with the drawn gross area.
 END FIELD
 
 FIELD vertical_tail.area

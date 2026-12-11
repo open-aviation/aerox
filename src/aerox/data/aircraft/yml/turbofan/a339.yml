@@ -36,9 +36,9 @@ wing:
   mac: 7.27
   sweep: 29.7
   t/c: 0.118
-  root_chord: null
-  tip_chord: null
-  taper_ratio: null
+  root_chord: 9.45375
+  tip_chord: 1.89
+  taper_ratio: 0.199921
   aspect_ratio: 11.283747
   dihedral: null
   airfoil_class: supercritical

@@ -557,6 +557,18 @@ FIELD aileron.chord_ratio
   Notes: The measured aileron area of 2 x 2.21 m2 agrees with Jane's 'Ailerons (total) 4.46 m2'. Measured on the drawing; rows B752 in sources/geometry/control-surface-cad-measurements.csv.
 END FIELD
 
+FIELD spoiler.span_limits
+  Value: [0.399, 0.741]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_757_200_cad_3view
+  Page or section: 757-200.dxf top view, spoiler outlines B5F, B1C, B19 and B51
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: inboard end y=-816.66; outboard end y=-1072.6; centreline y=-517.8; semi-span 749.0 units
+  Uncertainty: +/-0.01
+  Notes: The limits cover the outboard group of four panels only; the inboard spoilers were not identified on the drawing. The chord ratio (0.13 to 0.15) is not adopted. Measured on the drawing; rows B752 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

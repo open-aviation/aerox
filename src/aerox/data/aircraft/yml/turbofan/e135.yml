@@ -32,7 +32,7 @@ fuselage:
 wing:
   area: 51.18
   span: 20.04
-  mac: 2.7
+  mac: 2.86512
   sweep: 22.73
   t/c: 0.11
   root_chord: null
@@ -118,7 +118,7 @@ kinematic:
   mach_climb_vs: 1500
   cruise_mach: 0.76
   cruise_range_nm: 1200
-  cruise_tas: 320
+  cruise_tas: 438
   descent_to_fl240_mach: 0.76
   descent_to_fl240_vs: 1500
   descent_to_fl100_ias: 250

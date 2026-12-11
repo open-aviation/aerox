@@ -117,6 +117,30 @@ FIELD ceiling
   Notes: 12,800 m (42,000 ft) pressure altitude.
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_mach
+  Value: 0.8
+  Unit: Mach
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 608, Boeing 757-300, PERFORMANCE
+  Inputs: Cruising speed M0.80
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 461
+  Unit: kt
+  Status: calculated-from-published-inputs
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 608, Boeing 757-300, PERFORMANCE
+  Formula: Mach x ISA speed of sound at the stated altitude
+  Inputs: M0.80 at FL350, speed of sound 576.4 kt
+  Previous value: 490 kt
+  Notes: The previous 490 kt is M0.85 at FL350.
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area
@@ -462,6 +486,20 @@ FIELD flaps.eta_outboard
   Source: jenkinson_simpkin_rhodes_1999_data_a_table_3_xls
   Page or section: Data A Table 3B, column 757-300, rows "Trailing Edge Flaps Type", "Flap Span/Wing Span", "Area (m2)"
   Notes: Jenkinson "Flap Span/Wing Span"; CAD checks (A320, 737-800) show it equals the outboard flap station / semi-span from the centreline, not the net flapped span Outboard station interpretation checked on A320 and B738 drawings.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD spoiler.span_limits
+  Value: [0.399, 0.741]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_757_200_cad_3view
+  Page or section: 757-200.dxf top view, spoiler outlines B5F, B1C, B19 and B51
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: inboard end y=-816.66; outboard end y=-1072.6; centreline y=-517.8; semi-span 749.0 units
+  Uncertainty: +/-0.01
+  Notes: The limits cover the outboard group of four panels only; the inboard spoilers were not identified on the drawing. The chord ratio (0.13 to 0.15) is not adopted. Measured on the drawing; rows B752 in sources/geometry/control-surface-cad-measurements.csv. Sister-subtype fill from the 757-200 drawing: the 757-300 has the same wing.
 END FIELD
 
 LEGACY PARAMETERS

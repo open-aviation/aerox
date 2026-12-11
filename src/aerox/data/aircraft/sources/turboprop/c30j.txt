@@ -100,6 +100,29 @@ FIELD ceiling
   Source: aerox_legacy_aircraft_database
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_mach
+  Value: 0.58
+  Unit: Mach
+  Status: manufacturer-published
+  Source: usaf_c130_fact_sheet
+  Page or section: General characteristics, Speed
+  Inputs: C-130J-30: 410 mph/356 ktas (Mach 0.58) at 22,000 feet
+  Notes: C-130J-30 values. The fact sheet gives 362 ktas (Mach 0.59) for the C-130J.
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 356
+  Unit: kt
+  Status: manufacturer-published
+  Source: usaf_c130_fact_sheet
+  Page or section: General characteristics, Speed
+  Inputs: C-130J-30: 356 ktas at 22,000 feet
+  Previous value: 330 kt
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area

@@ -113,6 +113,31 @@ FIELD ceiling
   Notes: 13,716 m (45,000 ft). The previous 41,000 ft value has no basis in the TCDS.
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_mach
+  Value: 0.7
+  Unit: Mach
+  Status: calculated-from-published-inputs
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 633, Cessna 525A Citation CJ2, PERFORMANCE (estimated)
+  Formula: TAS / speed of sound (ISA)
+  Inputs: max cruising speed at FL330 410 kt -> M0.705
+  Previous value: 0.64 Mach
+  Notes: Maximum cruise: Jane's gives no long-range cruise. The econ cruising speed at FL410 is 332 kt (M0.58). The previous pair 0.64 and 418 kt did not agree (418 kt is M0.725 at FL350).
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 410
+  Unit: kt
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 633, Cessna 525A Citation CJ2, PERFORMANCE (estimated)
+  Inputs: max cruising speed at FL330 410 kt
+  Previous value: 418 kt
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area
@@ -449,7 +474,7 @@ FIELD drag.model
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9526; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
-  Zero-lift terms at reference (drag counts): wing=69.21; fuselage=60.49; horizontal_tail=21.86; vertical_tail=13.88; nacelles=7.13; pylons=0.95; fuselage_upsweep=4.32; control_surface_gaps=1.40; nacelle_base=2.86; roughness_excrescence=16.39
+  Zero-lift terms at reference (drag counts): wing=67.71; fuselage=59.28; horizontal_tail=21.38; vertical_tail=13.58; nacelles=6.97; pylons=0.93; fuselage_upsweep=4.32; control_surface_gaps=1.40; nacelle_base=2.86; roughness_excrescence=16.06
   Applicability: Active clean model; geometry-tier uncertainty applies.
 END FIELD
 FIELD drag.configuration
@@ -477,16 +502,16 @@ FIELD drag.reference_altitude_ft
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_mach
-  Value: 0.64
+  Value: 0.7
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_reynolds_per_m
-  Value: 3149224.9
+  Value: 3444464.8
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
-  Inputs: altitude=45000.0 ft; Mach=0.640000; ISA temperature and density
+  Inputs: altitude=45000.0 ft; Mach=0.700000; ISA temperature and density
 END FIELD
 FIELD drag.span_efficiency_factor
   Value: 0.952597

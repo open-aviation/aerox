@@ -99,6 +99,30 @@ FIELD ceiling
   Source: aerox_legacy_aircraft_database
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_mach
+  Value: 0.74
+  Unit: Mach
+  Status: manufacturer-published
+  Source: usaf_c17_fact_sheet
+  Page or section: General characteristics, Speed
+  Inputs: 450 knots at 28,000 feet (Mach .74)
+  Previous value: 0.76 Mach
+  Notes: Jane's p. 589 gives a normal cruising speed at 28,000 ft of M0.74 to 0.77.
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 450
+  Unit: kt
+  Status: manufacturer-published
+  Source: usaf_c17_fact_sheet
+  Page or section: General characteristics, Speed
+  Inputs: 450 knots at 28,000 feet
+  Previous value: 460 kt
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area
@@ -410,7 +434,7 @@ FIELD drag.model
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Inputs: configuration=clean; tier=X-special-scaled; confidence=low; e_span=0.9500; roughness_excrescence/computed=0.0900; nacelle_tier=B-fan-diameter-ratio
-  Zero-lift terms at reference (drag counts): wing=51.22; fuselage=54.33; horizontal_tail=15.67; vertical_tail=10.01; nacelles=12.34; pylons=1.90; fuselage_upsweep=6.41; control_surface_gaps=1.15; nacelle_base=1.82; roughness_excrescence=13.94
+  Zero-lift terms at reference (drag counts): wing=51.55; fuselage=54.66; horizontal_tail=15.77; vertical_tail=10.07; nacelles=12.43; pylons=1.91; fuselage_upsweep=6.41; control_surface_gaps=1.15; nacelle_base=1.82; roughness_excrescence=14.02
   Applicability: Active clean model; geometry-tier uncertainty applies.
 END FIELD
 FIELD drag.configuration
@@ -438,16 +462,16 @@ FIELD drag.reference_altitude_ft
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_mach
-  Value: 0.76
+  Value: 0.74
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_reynolds_per_m
-  Value: 5966436.5
+  Value: 5809425.0
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
-  Inputs: altitude=35000.0 ft; Mach=0.760000; ISA temperature and density
+  Inputs: altitude=35000.0 ft; Mach=0.740000; ISA temperature and density
 END FIELD
 FIELD drag.span_efficiency_factor
   Value: 0.95

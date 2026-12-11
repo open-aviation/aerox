@@ -100,7 +100,9 @@ each value in its CONTROL SURFACES section.
 
 `spoiler` is an optional group with the same fields. `span_limits` gives the
 inboard end of the innermost spoiler panel and the outboard end of the
-outermost panel, so the limits include the gap at the engine pylon.
+outermost panel, so the limits include the gap at the engine pylon. For
+the 757 and 777 records the drawings show only the outboard panels, and the
+limits cover that group; the source note says so.
 `chord_ratio` is the spoiler panel chord divided by the local wing chord.
 Most spoiler stations come from the ground clearance figures of the airport
 planning documents, which mark the panel ends in a rear view. These stations
@@ -120,7 +122,7 @@ only and have no entry in the table.
 ## Sources
 
 Every record has a source note in `src/aerox/data/aircraft/sources/`. The note
-lists the source of each value, except the kinematic values, which have no
+lists the source of each value, except most kinematic values, which have no
 source notes yet (see [Kinematics](kinematics.md)). The cited documents are listed in
 `sources/sources.yml` at the root of the repository. The CAD drawings and the
 measurement tables behind the geometry values are in the same `sources/`

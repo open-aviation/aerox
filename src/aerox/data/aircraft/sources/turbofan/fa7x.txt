@@ -118,6 +118,32 @@ FIELD ceiling
   Notes: 15,544 m (51,000 ft).
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_mach
+  Value: 0.8
+  Unit: Mach
+  Status: manufacturer-published
+  Source: dassault_falcon_family_at_a_glance_2013
+  Page or section: Falcon 7X block
+  Inputs: Range @ .80 Mach cruise; MMO Mach 0.90
+  Previous value: 0.9 Mach
+  Notes: Long-range cruise condition of the manufacturer range figure. The previous 0.90 equals the MMO.
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 459
+  Unit: kt
+  Status: calculated-from-published-inputs
+  Source: dassault_falcon_family_at_a_glance_2013
+  Page or section: Falcon 7X block
+  Formula: Mach x ISA speed of sound at the stated altitude
+  Inputs: M0.80 at FL370 and above, speed of sound 573.6 kt
+  Previous value: 580 kt
+  Notes: The previous 580 kt is M1.01 at FL350.
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area
@@ -450,7 +476,7 @@ FIELD drag.model
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9560; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
-  Zero-lift terms at reference (drag counts): wing=57.06; fuselage=42.07; horizontal_tail=18.88; vertical_tail=12.01; nacelles=11.84; pylons=1.58; fuselage_upsweep=2.94; control_surface_gaps=1.05; nacelle_base=2.88; roughness_excrescence=13.53
+  Zero-lift terms at reference (drag counts): wing=56.82; fuselage=41.98; horizontal_tail=18.79; vertical_tail=11.96; nacelles=11.78; pylons=1.57; fuselage_upsweep=2.94; control_surface_gaps=1.05; nacelle_base=2.88; roughness_excrescence=13.48
   Applicability: Active clean model; geometry-tier uncertainty applies.
 END FIELD
 FIELD drag.configuration
@@ -472,22 +498,22 @@ FIELD drag.confidence
   Applicability: Model metadata; not a measured aircraft coefficient.
 END FIELD
 FIELD drag.reference_altitude_ft
-  Value: 50767.7
+  Value: 45866.6
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_mach
-  Value: 0.9
+  Value: 0.8
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_reynolds_per_m
-  Value: 3356385.1
+  Value: 3775942.1
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
-  Inputs: altitude=50767.7 ft; Mach=0.900000; ISA temperature and density
+  Inputs: altitude=45866.6 ft; Mach=0.800000; ISA temperature and density
 END FIELD
 FIELD drag.span_efficiency_factor
   Value: 0.955952

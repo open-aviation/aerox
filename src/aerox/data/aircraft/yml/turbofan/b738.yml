@@ -76,6 +76,11 @@ aileron:
   - 0.617
   - 0.823
   chord_ratio: 0.19
+spoiler:
+  span_limits:
+  - 0.128
+  - 0.609
+  chord_ratio: null
 engine:
   type: turbofan
   mount: wing

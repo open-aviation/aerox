@@ -45,6 +45,10 @@ RATING_PAIRS = {
     "Trent 884": "RB211 Trent 884-17",
     "Trent 892": "RB211 Trent 892-17",
     "Trent7000-72": "Trent 7000-72",
+    "RB211-535E4": "RB211-535E4-37",
+    "RB211-535E4B": "RB211-535E4-B-37",
+    "FJ44-1AP-21": "FJ44-1AP",
+    "F108-CF-100": "CFM56-2B",
 }
 # Record engine names that use an ICAO databank entry of another spelling.
 ICAO_PAIRS = {
@@ -59,18 +63,14 @@ ICAO_PAIRS = {
 # Record engine names without a type-certificate row and without an ICAO entry.
 UNMATCHED = {
     "ATF3-6A-4C",
-    "CF700-2D-2",
     "D-18T",
     "F100-PW-100",
     "F100-PW-200",
-    "F108-CF-100",
     "F405-RR-401",
-    "FJ44-1AP-21",
     "GE90-75B",
     "GEnx-1B74",
     "J85-GE-5",
     "PW1919G-RC",
-    "PW545A",
 }
 
 
@@ -123,7 +123,7 @@ def test_coverage_of_the_aircraft_records():
             sources[build_thrust_model(code).rating_source] += 1
         except ValueError:
             sources["error"] += 1
-    assert sources == {"tcds": 92, "icao": 1, "error": 9}
+    assert sources == {"tcds": 97, "icao": 0, "error": 5}
 
 
 def test_static_thrust_equals_the_table_value():
@@ -255,8 +255,10 @@ def test_engine_selection_and_errors():
     assert (v2500.engine, v2500.rating_source) == ("V2527-A5", "tcds")
     assert v2500.n_engines == 2 and build_thrust_model("B744").n_engines == 4
     assert v2500.bypass_ratio == pytest.approx(4.8)
-    icao = build_thrust_model("B752")
+    icao = build_thrust_model("B744", engine="RB211-524G")
     assert icao.rating_source == "icao" and "max_continuous_thrust" in icao.defaults
+    rb211 = build_thrust_model("B752")
+    assert (rb211.rating_source, rb211.document) == ("tcds", "EASA TCDS E.061 Issue 05")
     xwb = build_thrust_model("A359")
     assert "takeoff_flat_rating" in xwb.defaults
     assert xwb.thrust_definition == "net"
@@ -303,7 +305,7 @@ def test_rating_table_is_generated_and_sourced():
     assert result.returncode == 0, result.stdout + result.stderr
     rows = _ratings()
     names = [row["engine"] for row in rows]
-    assert len(names) == len(set(names)) == 528
+    assert len(names) == len(set(names)) == 531
     assert {row["takeoff_rating_type"] for row in rows} <= {"normal", "bump"}
     ledger = yaml.safe_load(Path("sources/sources.yml").read_text())["sources"]
     documents = {str(s.get("document_number")) for s in ledger}

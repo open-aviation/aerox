@@ -51,7 +51,7 @@ horizontal_tail:
   sweep: 31.718006
   dihedral: null
   arm: null
-  elevator_area_ratio: 0.408313
+  elevator_area_ratio: 0.346
 vertical_tail:
   area: null
   height: null

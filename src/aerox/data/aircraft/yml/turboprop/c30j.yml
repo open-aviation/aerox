@@ -106,7 +106,7 @@ kinematic:
   mach_climb_vs: null
   cruise_mach: 0.58
   cruise_range_nm: 2835
-  cruise_tas: 330
+  cruise_tas: 356
   descent_to_fl240_mach: null
   descent_to_fl240_vs: null
   descent_to_fl100_ias: 250

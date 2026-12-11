@@ -128,6 +128,30 @@ FIELD ceiling
   Notes: Model 400 and 400T: 41,000 ft. Copy of FAA TCDS A16SW Rev 28; later revisions may differ.
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_mach
+  Value: 0.73
+  Unit: Mach
+  Status: calculated-from-published-inputs
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 670, Raytheon Hawker 400XP, PERFORMANCE
+  Formula: TAS / speed of sound (ISA)
+  Inputs: intermediate cruising speed at FL410 420 kt -> M0.732
+  Previous value: 0.8 Mach
+  Notes: Jane's covers the Hawker 400XP; the record covers the Beechjet 400/400A. Jane's gives a long-range cruising speed of 414 kt at FL430 (M0.722) and a max limiting Mach of 0.78. The previous 0.80 was above the MMO of 0.78.
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 420
+  Unit: kt
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 670, Raytheon Hawker 400XP, PERFORMANCE
+  Inputs: intermediate cruising speed at FL410 420 kt
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area
@@ -446,7 +470,7 @@ FIELD drag.model
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9446; roughness_excrescence/computed=0.0900; nacelle_tier=B-fan-diameter-ratio
-  Zero-lift terms at reference (drag counts): wing=66.64; fuselage=69.64; horizontal_tail=21.02; vertical_tail=13.35; nacelles=17.19; pylons=2.29; fuselage_upsweep=5.48; control_surface_gaps=1.23; nacelle_base=5.01; roughness_excrescence=18.17
+  Zero-lift terms at reference (drag counts): wing=67.81; fuselage=70.78; horizontal_tail=21.39; vertical_tail=13.59; nacelles=17.50; pylons=2.33; fuselage_upsweep=5.48; control_surface_gaps=1.23; nacelle_base=5.01; roughness_excrescence=18.46
   Applicability: Active clean model; geometry-tier uncertainty applies.
 END FIELD
 FIELD drag.configuration
@@ -474,16 +498,16 @@ FIELD drag.reference_altitude_ft
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_mach
-  Value: 0.78
+  Value: 0.73
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_reynolds_per_m
-  Value: 3838117.9
+  Value: 3592084.7
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
-  Inputs: altitude=45000.0 ft; Mach=0.780000; ISA temperature and density
+  Inputs: altitude=45000.0 ft; Mach=0.730000; ISA temperature and density
 END FIELD
 FIELD drag.span_efficiency_factor
   Value: 0.944568

@@ -30,15 +30,15 @@ fuselage:
   height: 6.2
   width: 6.2
 wing:
-  area: 427
+  area: 427.8
   span: 60.93
-  mac: 8.75
+  mac: 8.232477
   sweep: 31.6
   t/c: 0.114
-  root_chord: null
-  tip_chord: null
-  taper_ratio: null
-  aspect_ratio: 8.694297
+  root_chord: 12.072344
+  tip_chord: 1.97
+  taper_ratio: 0.163183
+  aspect_ratio: 8.678039
   dihedral: null
   airfoil_class: null
 horizontal_tail:
@@ -71,6 +71,11 @@ flaps:
   chord_ratio: null
   slatted_area_ratio: null
   settings: null
+spoiler:
+  span_limits:
+  - 0.395
+  - 0.696
+  chord_ratio: null
 engine:
   type: turbofan
   mount: wing
@@ -85,9 +90,9 @@ drag:
   configuration: clean
   geometry_tier: B-observed-core-scaled-tails
   confidence: medium-low
-  reference_altitude_ft: 38629.5
+  reference_altitude_ft: 38668.5
   reference_mach: 0.84
-  reference_reynolds_per_m: 5614097.5
+  reference_reynolds_per_m: 5603598.9
   span_efficiency_factor: 0.951739
   unresolved_fraction_of_resolved_drag: null
   roughness_excrescence_fraction: 0.09

@@ -71,7 +71,10 @@ RATINGS = ("takeoff", "max_continuous", "max_climb", "max_cruise", "idle")
 # Note 11 defines the nameplate form TFE731-2-XY as the basic TFE731-2 model
 # with an installation rating code X and an equipment code Y. The ICAO
 # databank names the HTF7000 models with their certified AS907 model, for
-# example "HTF7250G (AS907-2-1G)".
+# example "HTF7250G (AS907-2-1G)". EASA TCDS E.061 lists the RB211-535E4
+# models only with the -37 suffix. FAA TCDS E3GL Note 15 gives the FJ44-1AP-21
+# as a part number of the FJ44-1AP. The F108-CF-100 is the military CFM56-2B-1
+# (secondary sources; the FAA sheet E2GL does not name it).
 RATING_ALIASES = {
     "CFM56-3-B1": "CFM56-3",
     "CFM56-3B-2": "CFM56-3B",
@@ -81,6 +84,10 @@ RATING_ALIASES = {
     "HTF7000": "AS907-1-1A",
     "HTF7250G": "AS907-2-1G",
     "HTF7350": "AS907-2-1A",
+    "RB211-535E4": "RB211-535E4-37",
+    "RB211-535E4B": "RB211-535E4-B-37",
+    "FJ44-1AP-21": "FJ44-1AP",
+    "F108-CF-100": "CFM56-2B",
 }
 # Sub-model and installation suffixes tried in this order when a name has no
 # exact entry, for example CFM56-5B8 -> CFM56-5B8/P and Trent 772 -> Trent 772-60.

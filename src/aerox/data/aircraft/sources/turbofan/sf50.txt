@@ -110,6 +110,29 @@ FIELD ceiling
   Notes: 8,534 m (28,000 ft) MSL.
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_mach
+  Value: 0.52
+  Unit: Mach
+  Status: calculated-from-published-inputs
+  Source: cirrus_vision_jet_specifications_2023
+  Page or section: Specifications table, page 4
+  Formula: TAS / speed of sound (ISA)
+  Inputs: Max Cruise Speed at FL280 311 KTAS -> M0.523
+  Notes: Maximum cruise; no long-range cruise speed was found. The maximum cruise is limited by the MMO of 0.53. The 2024 price list of the same distributor gives 311 KTAS at FL310 (M0.530).
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 311
+  Unit: kt
+  Status: manufacturer-published
+  Source: cirrus_vision_jet_specifications_2023
+  Page or section: Specifications table, page 4
+  Inputs: Max Cruise Speed at FL280 311 KTAS
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area
@@ -145,10 +168,14 @@ FIELD wing.span
 END FIELD
 
 FIELD wing.mac
-  Value: 1.5
+  Value: null
   Unit: m
-  Status: legacy-unverified
-  Source: aerox_legacy_aircraft_database
+  Status: unresolved
+  Source: -
+  Previous value: 1.5 m
+  Correction reason: The previous value had no source and is below the mean geometric chord S/b = 18.18/11.67 = 1.558 m, which is a lower bound of the MAC of a straight-tapered wing.
+  Reason unavailable: No public source gives the SF50 mean aerodynamic chord; the TCDS refers the centre of gravity to the flight manual. The drag model uses its default MAC.
+  Searched source: easa_sf50_a615 | cirrus_vision_jet_specifications_2023
 END FIELD
 
 FIELD wing.sweep
@@ -428,14 +455,14 @@ LEGACY PARAMETERS
 
 DRAG MODEL
   Active aerox physical drag model and reference-condition polar snapshot.
-  Scaled or substituted geometry fields: horizontal_tail.area, horizontal_tail.mac, vertical_tail.area, vertical_tail.mac, wing.root_chord, horizontal_tail.sweep, vertical_tail.sweep, engine.fan_diameter, engine.nacelle_max_diameter, engine.nacelle_length
+  Scaled or substituted geometry fields: wing.mac, horizontal_tail.area, horizontal_tail.mac, vertical_tail.area, vertical_tail.mac, wing.root_chord, horizontal_tail.sweep, vertical_tail.sweep, engine.fan_diameter, engine.nacelle_max_diameter, engine.nacelle_length
 
 FIELD drag.model
   Value: aerox-geometry-drag-v2
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
-  Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9399; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
-  Zero-lift terms at reference (drag counts): wing=72.94; fuselage=49.78; horizontal_tail=20.93; vertical_tail=13.30; nacelles=4.29; pylons=0.57; fuselage_upsweep=4.89; control_surface_gaps=1.40; nacelle_base=1.89; roughness_excrescence=15.30
+  Inputs: configuration=clean; tier=C-partially-scaled; confidence=low; e_span=0.9399; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
+  Zero-lift terms at reference (drag counts): wing=65.75; fuselage=49.96; horizontal_tail=20.48; vertical_tail=13.03; nacelles=4.31; pylons=0.57; fuselage_upsweep=4.89; control_surface_gaps=1.40; nacelle_base=1.89; roughness_excrescence=14.60
   Applicability: Active clean model; geometry-tier uncertainty applies.
 END FIELD
 FIELD drag.configuration
@@ -445,13 +472,13 @@ FIELD drag.configuration
   Applicability: Model metadata; not a measured aircraft coefficient.
 END FIELD
 FIELD drag.geometry_tier
-  Value: B-observed-core-scaled-tails
+  Value: C-partially-scaled
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Applicability: Model metadata; not a measured aircraft coefficient.
 END FIELD
 FIELD drag.confidence
-  Value: medium-low
+  Value: low
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Applicability: Model metadata; not a measured aircraft coefficient.
@@ -463,16 +490,16 @@ FIELD drag.reference_altitude_ft
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_mach
-  Value: 0.53
+  Value: 0.52
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_reynolds_per_m
-  Value: 5296881.2
+  Value: 5196940.0
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
-  Inputs: altitude=28000.0 ft; Mach=0.530000; ISA temperature and density
+  Inputs: altitude=28000.0 ft; Mach=0.520000; ISA temperature and density
 END FIELD
 FIELD drag.span_efficiency_factor
   Value: 0.939912

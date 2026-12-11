@@ -463,6 +463,56 @@ FIELD flaps.settings.flap 35.flap_angle_deg
   Applicability: DHC-8 Series 400
 END FIELD
 
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.757, 0.956]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_dhc8_400_apm_r4
+  Page or section: PDF page 27, Figure 2-2, top view (rotated -31.92 deg), aileron paths 221 and 224
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: v=363.67 and 333.36 pt; spanwise v; centreline v=478.90 pt; tips v=326.59/631.20 pt; semi-span 152.31 pt
+  Uncertainty: +/-0.01
+  Notes: The trim tab spans v=340.1 to 363.5 pt. Measured on the vector drawing; rows DH8D in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.17
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_dhc8_400_apm_r4
+  Page or section: PDF page 27, Figure 2-2, top view (rotated -31.92 deg), aileron path 221
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.173, 0.170, 0.169
+  Uncertainty: +/-0.03
+  Notes: Visible part aft of the shroud line; the true aileron chord can be larger. Measured on the vector drawing; rows DH8D in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.485, 0.757]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_dhc8_400_apm_r4
+  Page or section: PDF page 27, Figure 2-2, top view (rotated -31.92 deg), spoiler path 224
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: v=404.97 and 363.67 pt; spanwise v; centreline v=478.90 pt; tips v=326.59/631.20 pt; semi-span 152.31 pt
+  Uncertainty: +/-0.01
+  Notes: One panel per wing outboard of the nacelle; no inboard panel is drawn. Measured on the vector drawing; rows DH8D in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.14
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_dhc8_400_apm_r4
+  Page or section: PDF page 27, Figure 2-2, top view (rotated -31.92 deg)
+  Formula: (spoiler trailing edge - spoiler leading edge) / local wing chord, in the stream direction
+  Inputs: 0.149, 0.139, 0.135
+  Uncertainty: +/-0.03
+  Notes: Measured on the vector drawing; rows DH8D in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

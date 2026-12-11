@@ -83,6 +83,16 @@ flaps:
     flap 35:
       flap_angle_deg: 35.0
       slat_angle_deg: null
+aileron:
+  span_limits:
+  - 0.757
+  - 0.956
+  chord_ratio: 0.17
+spoiler:
+  span_limits:
+  - 0.485
+  - 0.757
+  chord_ratio: 0.14
 engine:
   type: turboprop
   mount: front wing leading mounted

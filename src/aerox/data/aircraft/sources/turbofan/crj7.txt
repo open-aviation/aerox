@@ -517,6 +517,18 @@ FIELD aileron.chord_ratio
   Notes: Measured on the vector drawing; rows CRJ7 in sources/geometry/control-surface-cad-measurements.csv.
 END FIELD
 
+FIELD spoiler.span_limits
+  Value: [0.16, 0.584]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_crj700_apm_csp_b020_r15
+  Page or section: PDF page 32, Figure 1 (Sheet 2 of 2), top view, spoiler paths 364, 369, 374 and 377
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: ground spoilers y=267.4 to 297.9 pt (eta 0.160 to 0.388); flight spoilers y=305.9 to 324.3 pt (eta 0.448 to 0.584); centreline y=246.06 pt; semi-span 133.57 pt
+  Uncertainty: +/-0.02
+  Notes: The limits cover the ground and flight spoilers. The panels are drawn ahead of the flap and their shapes look symbolic, so no chord ratio is given. Measured on the vector drawing; rows CRJ7 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

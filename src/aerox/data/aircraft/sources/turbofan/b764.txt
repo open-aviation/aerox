@@ -120,10 +120,19 @@ END FIELD
 WING AND TAIL GEOMETRY
 
 FIELD wing.area
-  Value: 283
+  Value: 290.7
   Unit: m2
-  Status: legacy-unverified
-  Source: aerox_legacy_aircraft_database
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Document title: Jane's All the World's Aircraft 2004-2005
+  Revision date: 2004
+  Page or section: p. 610, Boeing 767, AREAS: Wings, gross: except 400ER 283.3 m2; 400ER 290.70 m2 (3,129.0 sq ft)
+  Inputs: Wings, gross, 400ER 290.70 m2
+  Applicability: 767-400ER wing with the raked tip
+  Uncertainty: rounding
+  Previous value: 283 m2
+  Correction reason: Replaced the legacy aerox value with the cited exact-scope value.
+  Notes: The previous 283 m2 is the 767-200/300 value.
 END FIELD
 
 FIELD wing.span
@@ -144,10 +153,20 @@ FIELD wing.span
 END FIELD
 
 FIELD wing.mac
-  Value: 6.98
+  Value: 6.522718
   Unit: m
-  Status: legacy-unverified
-  Source: aerox_legacy_aircraft_database
+  Status: inferred-with-uncertainty
+  Source: boeing_767_400_cad_3view
+  Source URL: https://www.boeing.com/content/dam/boeing/v2/airports/dwgs/7674.zip
+  Document title: Boeing 767-400ER 3-view CAD drawing
+  Page or section: 767-400.dxf top view, lower wing: LE 437 (993.38,-388.36)->(1548.67,430.10), outer TE before the raked tip 455 (1540.49,197.92)->(1632.58,421.12) inch
+  Formula: (2/3)*root*(1+taper+taper^2)/(1+taper)
+  Inputs: root_chord=9.537997 m; taper=0.174041; S=290.7 m2; b=51.92 m
+  Applicability: 767-400ER equivalent straight-edge reference trapezoid
+  Uncertainty: +/-0.15 m
+  Previous value: 6.98 m
+  Correction reason: Replaced the legacy aerox value with a value inferred from the cited sources; the note gives the scope and the uncertainty.
+  Notes: MAC of the equivalent trapezoid, so that area, span, MAC and the chords agree. The certified centre-of-gravity reference MAC of all 767 models is 237.5 in = 6.0325 m (FAA TCDS A1NM p. 10); it is close to S/b and is not a planform MAC. The previous 6.98 m had no source.
 END FIELD
 
 FIELD wing.sweep
@@ -165,39 +184,54 @@ FIELD wing.t/c
 END FIELD
 
 FIELD wing.root_chord
-  Value: null
+  Value: 9.537997
   Unit: m
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Status: inferred-with-uncertainty
+  Source: boeing_767_400_cad_3view
+  Source URL: https://www.boeing.com/content/dam/boeing/v2/airports/dwgs/7674.zip
+  Document title: Boeing 767-400ER 3-view CAD drawing
+  Page or section: 767-400.dxf top view, lower wing: LE 437 (993.38,-388.36)->(1548.67,430.10), outer TE before the raked tip 455 (1540.49,197.92)->(1632.58,421.12) inch
+  Formula: 2*S/b - tip_chord (centreline chord of the reference trapezoid)
+  Inputs: S=290.7 m2; b=51.92 m; tip_chord=1.66 m
+  Applicability: 767-400ER equivalent straight-edge reference trapezoid
+  Uncertainty: +/-0.15 m
+  Notes: Equivalent trapezoid: the outer-panel straight edges give the tip chord, and the root chord gives the reference area. The real wing has a kinked trailing edge and a wider root. Same method as the 787 and A350 records. Not a certified value.
 END FIELD
 
 FIELD wing.tip_chord
-  Value: null
+  Value: 1.66
   Unit: m
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Status: inferred-with-uncertainty
+  Source: boeing_767_400_cad_3view
+  Source URL: https://www.boeing.com/content/dam/boeing/v2/airports/dwgs/7674.zip
+  Document title: Boeing 767-400ER 3-view CAD drawing
+  Page or section: 767-400.dxf top view, lower wing: LE 437 (993.38,-388.36)->(1548.67,430.10), outer TE before the raked tip 455 (1540.49,197.92)->(1632.58,421.12) inch
+  Formula: TE minus LE of the outer-panel straight edges at the published semispan
+  Inputs: centreline y=-508.88 in; station y=-508.88+1022.0 in (51.92 m span); result 1.664 m
+  Applicability: 767-400ER equivalent straight-edge reference trapezoid; the raked tip is excluded
+  Uncertainty: +/-0.12 m
+  Notes: Check: the same edges at the 47.57 m span of the 767-200/300 give 2.243 m, against the Jane's 767 tip chord of 2.29 m (-2 percent). Equivalent trapezoid: the outer-panel straight edges give the tip chord, and the root chord gives the reference area. The real wing has a kinked trailing edge and a wider root. Same method as the 787 and A350 records. Not a certified value.
 END FIELD
 
 FIELD wing.taper_ratio
-  Value: null
+  Value: 0.174041
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Status: inferred-with-uncertainty
+  Source: boeing_767_400_cad_3view
+  Formula: tip_chord / root_chord
+  Inputs: tip_chord=1.66 m; root_chord=9.537997 m
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD wing.aspect_ratio
-  Value: 9.525394
+  Value: 9.273087
   Unit: nondimensional
-  Status: legacy-unverified
-  Source: boeing_767_acap_rev_k_2024_12 | aerox_legacy_aircraft_database
+  Status: secondary-compilation
+  Source: boeing_767_acap_rev_k_2024_12 | janes_all_the_worlds_aircraft_2004_2005
   Formula: span^2 / area
-  Inputs: span=51.92 m; area=283 m2
+  Inputs: span=51.92 m; area=290.7 m2
+  Previous value: 9.525394 nondimensional
+  Correction reason: Recalculated after a cited wing span or area correction.
 END FIELD
 
 FIELD wing.dihedral
@@ -206,7 +240,7 @@ FIELD wing.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD wing.airfoil_class
@@ -324,7 +358,7 @@ FIELD horizontal_tail.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD horizontal_tail.arm
@@ -333,7 +367,7 @@ FIELD horizontal_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD horizontal_tail.elevator_area_ratio
@@ -342,7 +376,7 @@ FIELD horizontal_tail.elevator_area_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD vertical_tail.area
@@ -351,7 +385,7 @@ FIELD vertical_tail.area
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD vertical_tail.height
@@ -360,7 +394,7 @@ FIELD vertical_tail.height
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD vertical_tail.mac
@@ -369,7 +403,7 @@ FIELD vertical_tail.mac
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD vertical_tail.root_chord
@@ -378,7 +412,7 @@ FIELD vertical_tail.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD vertical_tail.tip_chord
@@ -387,7 +421,7 @@ FIELD vertical_tail.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD vertical_tail.taper_ratio
@@ -396,7 +430,7 @@ FIELD vertical_tail.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD vertical_tail.sweep
@@ -405,7 +439,7 @@ FIELD vertical_tail.sweep
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD vertical_tail.arm
@@ -414,7 +448,7 @@ FIELD vertical_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 FIELD vertical_tail.rudder_area_ratio
@@ -423,7 +457,7 @@ FIELD vertical_tail.rudder_area_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view
+  Searched source: easa_ima035_issue_11 | boeing_767_acap_rev_k_2024_12 | boeing_767_400_cad_3view | janes_all_the_worlds_aircraft_2004_2005
 END FIELD
 
 HIGH-LIFT DEVICES
@@ -461,14 +495,14 @@ LEGACY PARAMETERS
 
 DRAG MODEL
   Active aerox physical drag model and reference-condition polar snapshot.
-  Scaled or substituted geometry fields: vertical_tail.area, vertical_tail.mac, wing.root_chord, vertical_tail.sweep, engine.nacelle_max_diameter, engine.nacelle_length
+  Scaled or substituted geometry fields: vertical_tail.area, vertical_tail.mac, vertical_tail.sweep, engine.nacelle_max_diameter, engine.nacelle_length
 
 FIELD drag.model
   Value: aerox-geometry-drag-v2
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9535; roughness_excrescence/computed=0.0900; nacelle_tier=B-fan-diameter-ratio
-  Zero-lift terms at reference (drag counts): wing=47.76; fuselage=54.82; horizontal_tail=16.92; vertical_tail=9.93; nacelles=10.57; pylons=1.63; fuselage_upsweep=4.21; control_surface_gaps=1.04; nacelle_base=1.35; roughness_excrescence=13.34
+  Zero-lift terms at reference (drag counts): wing=49.52; fuselage=53.54; horizontal_tail=16.53; vertical_tail=10.07; nacelles=10.33; pylons=1.59; fuselage_upsweep=4.10; control_surface_gaps=1.03; nacelle_base=1.31; roughness_excrescence=13.32
   Applicability: Active clean model; geometry-tier uncertainty applies.
 END FIELD
 FIELD drag.configuration
@@ -490,7 +524,7 @@ FIELD drag.confidence
   Applicability: Model metadata; not a measured aircraft coefficient.
 END FIELD
 FIELD drag.reference_altitude_ft
-  Value: 36011.4
+  Value: 36568.1
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Applicability: Representative clean reference condition.
@@ -502,10 +536,10 @@ FIELD drag.reference_mach
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_reynolds_per_m
-  Value: 6057977.8
+  Value: 5903659.4
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
-  Inputs: altitude=36011.4 ft; Mach=0.800000; ISA temperature and density
+  Inputs: altitude=36568.1 ft; Mach=0.800000; ISA temperature and density
 END FIELD
 FIELD drag.span_efficiency_factor
   Value: 0.953497

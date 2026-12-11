@@ -121,6 +121,21 @@ FIELD ceiling
   Notes: EMB-135BJ (Legacy): 39,000 ft before S/N 145863, 41,000 ft from S/N 145863 or with SB 145LEG-00-0007. Copy of FAA TCDS T00011AT Rev 38; later revisions may differ.
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_tas
+  Value: 438
+  Unit: kt
+  Status: calculated-from-published-inputs
+  Source: eurocontrol_apd_e135
+  Page or section: cruise block
+  Formula: Mach x ISA speed of sound at the stated altitude
+  Inputs: Mach 0.76 (record and database value) at FL350, speed of sound 576.4 kt
+  Previous value: 320 kt
+  Notes: The database TAS of 320 kt does not agree with its Mach 0.76; the E145 page gives 0.76 and 440 kt. Jane's p. 27 gives a max cruising speed of M0.78 (450 kt) for the ERJ-135.
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area
@@ -157,10 +172,21 @@ FIELD wing.span
 END FIELD
 
 FIELD wing.mac
-  Value: 2.7
+  Value: 2.86512
   Unit: m
-  Status: legacy-unverified
-  Source: aerox_legacy_aircraft_database
+  Status: certified-published
+  Source: faa_t00011at_rev_38
+  Source URL: https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/e44ea5dbb7cb644c862587d4004e7a3f/$FILE/T00011AT_Rev38.pdf
+  Document title: FAA Type Certificate Data Sheet T00011AT, Embraer EMB-135 and EMB-145, Revision 38
+  Revision date: 2022-01-21
+  Page or section: pp. 29, 30, 32 and 37: Mean Aerodynamic Chord 112.8 inches (p. 36: 2865 mm)
+  Formula: 112.8 in x 0.0254 m/in
+  Inputs: 112.8 in
+  Applicability: EMB-135 and EMB-145 models; the same wing
+  Uncertainty: 0.1 in
+  Previous value: 2.7 m
+  Correction reason: Replaced the legacy aerox value with the cited exact-scope value.
+  Notes: The previous value had no source and does not fit the ERJ-135/145 wing (3.19 m equals the E170 MAC).
 END FIELD
 
 FIELD wing.sweep
@@ -194,7 +220,7 @@ FIELD wing.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -204,7 +230,7 @@ FIELD wing.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -214,7 +240,7 @@ FIELD wing.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -235,7 +261,7 @@ FIELD wing.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -255,7 +281,7 @@ FIELD horizontal_tail.area
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -265,7 +291,7 @@ FIELD horizontal_tail.span
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -275,7 +301,7 @@ FIELD horizontal_tail.mac
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -285,7 +311,7 @@ FIELD horizontal_tail.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -295,7 +321,7 @@ FIELD horizontal_tail.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -305,7 +331,7 @@ FIELD horizontal_tail.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -315,7 +341,7 @@ FIELD horizontal_tail.sweep
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -325,7 +351,7 @@ FIELD horizontal_tail.dihedral
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -335,7 +361,7 @@ FIELD horizontal_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -345,7 +371,7 @@ FIELD horizontal_tail.elevator_area_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -355,7 +381,7 @@ FIELD vertical_tail.area
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -365,7 +391,7 @@ FIELD vertical_tail.height
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -375,7 +401,7 @@ FIELD vertical_tail.mac
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -385,7 +411,7 @@ FIELD vertical_tail.root_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -395,7 +421,7 @@ FIELD vertical_tail.tip_chord
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -405,7 +431,7 @@ FIELD vertical_tail.taper_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -415,7 +441,7 @@ FIELD vertical_tail.sweep
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -425,7 +451,7 @@ FIELD vertical_tail.arm
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -435,7 +461,7 @@ FIELD vertical_tail.rudder_area_ratio
   Status: unresolved
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
-  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005
+  Searched source: anac_ct_transfer_portaria_7380_2022 | jenkinson_simpkin_rhodes_1999_data_a_table_8 | janes_all_the_worlds_aircraft_2004_2005 | faa_t00011at_rev_38
   Search record: reviewed Embraer ERJ product pages and legacy APM locations. The previously indexed ERJ145 APM URL now returns 404, so no row from that unvalidated URL is adopted; the ERJ135 APM was likewise not retrievable at its historical direct URL.
 END FIELD
 
@@ -521,7 +547,7 @@ FIELD drag.model
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9469; roughness_excrescence/computed=0.0900; nacelle_tier=B-fan-diameter-ratio
-  Zero-lift terms at reference (drag counts): wing=57.09; fuselage=67.26; horizontal_tail=18.41; vertical_tail=11.72; nacelles=16.60; pylons=2.21; fuselage_upsweep=4.83; control_surface_gaps=1.19; nacelle_base=3.45; roughness_excrescence=16.45
+  Zero-lift terms at reference (drag counts): wing=55.27; fuselage=67.26; horizontal_tail=18.23; vertical_tail=11.61; nacelles=16.60; pylons=2.21; fuselage_upsweep=4.83; control_surface_gaps=1.19; nacelle_base=3.45; roughness_excrescence=16.26
   Applicability: Active clean model; geometry-tier uncertainty applies.
 END FIELD
 FIELD drag.configuration

@@ -310,7 +310,9 @@ def test_a320_control_surface_values():
     assert aircraft.spoiler.span_limits == [0.154, 0.797]
     assert aircraft.spoiler.chord_ratio == pytest.approx(0.23)
     assert load_aircraft("A333").aileron.span_limits == [0.662, 0.924]
-    assert load_aircraft("B738").spoiler is None
+    b738 = load_aircraft("B738").spoiler
+    assert (b738.span_limits, b738.chord_ratio) == ([0.128, 0.609], None)
+    assert load_aircraft("B788").spoiler is None
 
 
 @pytest.mark.parametrize("section", ["aileron", "spoiler"])

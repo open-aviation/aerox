@@ -5332,3 +5332,121 @@ sources:
   notes:
   - Table 12.1 gives the elevator area ratio SE/Sh and chord ratio CE/Ch of 21 aircraft, including the A320 (0.31, 0.32).
   - The aileron and rudder sections of the same chapter (same folder) were checked; their transport-aircraft rows were not used.
+- id: embraer_e170_apm_1346_rev27
+  title: Embraer 170 Airport Planning Manual
+  organization: Embraer
+  url: https://www.embraer.com/media/l2knyey2/e170-apm_apm_170-1.pdf
+  document_number: APM 1346
+  issue_revision: Revision 27
+  publication_date: 2024-11-29
+  access_date: 2026-12-11
+  applicable_aircraft: EMBRAER 170
+  evidence_type: manufacturer-airport-planning-manual
+  licensing_redistribution: Embraer copyright; link only, no document redistribution intended.
+  relevant_pages: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view (aileron, spoiler and slat panels)
+  limitations: Planning drawing; panel stations are measured on the drawing and are not published values.
+- id: embraer_e175_apm_2259_rev22
+  title: Embraer 175 Airport Planning Manual
+  organization: Embraer
+  url: null
+  document_number: APM 2259
+  issue_revision: Revision 22
+  publication_date: 2024-11-29
+  access_date: 2026-12-11
+  applicable_aircraft: EMBRAER 175
+  evidence_type: manufacturer-airport-planning-manual
+  licensing_redistribution: Embraer copyright; link only, no document redistribution intended.
+  relevant_pages: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view
+  limitations: The download address was not recorded. The wing drawing is the same as in the Embraer 170 APM 1346 Revision 27, page 18.
+- id: dassault_falcon_family_at_a_glance_2013
+  title: Falcon Family of Business Jets at a glance
+  organization: Dassault Aviation
+  url: https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2013/05/Falcon_Family_of_Business_Jets_-_at_a_glance.pdf
+  publication_date: 2013-05
+  access_date: 2026-12-11
+  applicable_aircraft: Falcon 7X and the other Falcon models of 2013
+  evidence_type: manufacturer-brochure
+  licensing_redistribution: Dassault Aviation copyright; link only.
+  relevant_pages: Falcon 7X block, "Range @ .80 Mach cruise", MMO Mach 0.90
+  limitations: Marketing summary; the cruise altitude of the range condition is not stated.
+- id: cirrus_vision_jet_specifications_2023
+  title: Cirrus Vision Jet price list and specifications 2023
+  organization: Cirrus Aircraft (copy published by the Czech distributor)
+  url: https://cirrus.cz/files/Cenik_Vision_Jet_2023_0e5820555c.pdf
+  publication_date: 2023
+  access_date: 2026-12-11
+  applicable_aircraft: Cirrus SF50 Vision Jet, 2023 production
+  evidence_type: manufacturer-brochure
+  licensing_redistribution: Cirrus Aircraft copyright; link only.
+  relevant_pages: Specifications table, page 4, Max Cruise Speed at FL280 311 KTAS and at FL310 305 KTAS
+  limitations: Maximum cruise speed, not a long-range cruise speed. The 2024 price list of the same distributor gives 311 KTAS at FL310.
+- id: flightglobal_tbm850_flight_test
+  title: 'Flight test: EADS TBM850 - propelled to success'
+  organization: FlightGlobal (Flight International)
+  url: https://www.flightglobal.com/flight-test-eads-tbm850-propelled-to-success/68323.article
+  publication_date: null
+  access_date: 2026-12-11
+  applicable_aircraft: Socata TBM 850
+  evidence_type: trade-press-secondary
+  licensing_redistribution: FlightGlobal copyright; link only.
+  relevant_pages: maximum cruise 320 kt true at 26,000 ft; long-range cruise around 250 kt (no altitude)
+  limitations: Flight test article; not a manufacturer document.
+- id: eurocontrol_apd_e135
+  title: Aircraft Performance Database, E135 (Embraer ERJ-135)
+  organization: EUROCONTROL
+  url: https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=E135
+  publication_date: null
+  access_date: 2026-12-11
+  applicable_aircraft: Embraer ERJ-135 (ICAO E135)
+  evidence_type: authority-performance-database
+  licensing_redistribution: EUROCONTROL copyright; link only.
+  relevant_pages: cruise block, Mach 0.76 and TAS 320 kt
+  limitations: Nominal values for a typical flight; not certified limits. The page has no revision date. The cruise TAS of 320 kt does not agree with Mach 0.76.
+- id: engine_tcds_faa_tcds_e00059en_revision_6
+  title: 'Type Certificate Data Sheet FAA TCDS E00059EN Revision 6, PW545A, PW545B, PW545C engines'
+  organization: Federal Aviation Administration
+  url: 'https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID170763942020240724131938.0001'
+  document_number: 'FAA TCDS E00059EN Revision 6'
+  publication_date: '2024-07-10'
+  accessed: '2026-12-11'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Take-off, maximum continuous and flat-rating values for PW545A in sources/engines/engine-ratings.tsv.
+- id: engine_tcds_faa_tcds_e3gl_revision_26
+  title: 'Type Certificate Data Sheet FAA TCDS E3GL Revision 26, Williams FJ44 and FJ33 engines'
+  organization: Federal Aviation Administration
+  url: 'https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID103829386320260615211306.0001'
+  document_number: 'FAA TCDS E3GL Revision 26'
+  publication_date: '2021-04-21'
+  accessed: '2026-12-11'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Confirms the FJ44-1AP rating in sources/engines/engine-ratings.tsv; Note 15 lists the FJ44-1AP part number 72100-201.
+- id: engine_tcds_faa_tcds_e2gl_revision_13
+  title: 'Type Certificate Data Sheet FAA TCDS E2GL Revision 13, CFM56-2 and CFM56-3 engines'
+  organization: Federal Aviation Administration
+  url: 'https://drs.faa.gov/browse/excelExternalWindow/2FF6CFFB2BB81B15862587F30056256C.0001'
+  document_number: 'FAA TCDS E2GL Revision 13'
+  publication_date: '2022-02-17'
+  accessed: '2026-12-11'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Take-off, maximum continuous and flat-rating values for CFM56-2B in sources/engines/engine-ratings.tsv.
+- id: engine_tcds_faa_tcds_e7ea_revision_13
+  title: 'Type Certificate Data Sheet FAA TCDS E7EA Revision 13, GE CF700 engines'
+  organization: Federal Aviation Administration
+  url: 'https://drs.faa.gov/browse/excelExternalWindow/94C937CF399AAC0D862576E9005F9196.0001'
+  document_number: 'FAA TCDS E7EA Revision 13'
+  publication_date: '2008-08-21'
+  accessed: '2026-12-11'
+  evidence_type: certification-authority-tcds
+  license: authority publication; copyright notice of the issuing authority applies
+  redistribution: link-only
+  notes:
+  - Take-off and maximum continuous values for CF700-2D-2 in sources/engines/engine-ratings.tsv; the flat-rating temperatures are an interpretation of Note 5.

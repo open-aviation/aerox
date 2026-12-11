@@ -119,6 +119,28 @@ FIELD ceiling
   Notes: The TCDS states that the aircraft is certified for a maximum altitude of 41,000 ft.
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_mach
+  Value: 0.74
+  Unit: Mach
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 45, Bombardier CRJ200, PERFORMANCE
+  Inputs: normal cruising speed CRJ200 at FL370 M0.74 or 424 kt
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 424
+  Unit: kt
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 45, Bombardier CRJ200, PERFORMANCE
+  Inputs: normal cruising speed CRJ200 at FL370 M0.74 or 424 kt
+  Previous value: 420 kt
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area
@@ -486,6 +508,44 @@ FIELD flaps.settings.flaps 45.flap_angle_deg
   Page or section: Section IV, Vfe table
   Applicability: CL-600-2B19 (CRJ100/200/440)
   Notes: setting label is the flap angle in degrees
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.679, 0.849]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_crj200_apm_csp_a020_r8
+  Page or section: PDF page 25, Figure 2, metric top view (raster, about 372 dpi), aileron inboard end and full-chord tip line
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: y=267.4 and 246.1 pt from dark-pixel scans; centreline y=352.6 pt; tips y=227.2/478.0 pt; semi-span 125.4 pt
+  Uncertainty: +/-0.015
+  Notes: Measured on a raster drawing; the 9.30 m dimension measures 9.26 m. Rows CRJ2 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.33
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_crj200_apm_csp_a020_r8
+  Page or section: PDF page 25, Figure 2, metric top view (raster, about 372 dpi)
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.330 to 0.339
+  Uncertainty: +/-0.03
+  Notes: Measured on a raster drawing. With these values the aileron area is 8 percent above the Jane's total of 1.93 m2. Rows CRJ2 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.143, 0.672]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_crj200_apm_csp_a020_r8
+  Page or section: PDF page 25, Figure 2, metric top view (raster, about 372 dpi), ground and flight spoiler panels
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: ground spoilers y=334.7 to 309.8 pt (eta 0.143 to 0.343); flight spoilers y=305.2 to 268.3 pt (eta 0.378 to 0.672); centreline y=352.6 pt; semi-span 125.4 pt
+  Uncertainty: +/-0.02
+  Notes: The limits cover the ground and flight spoilers. The drawn panel shapes look symbolic, so no chord ratio is given. Rows CRJ2 in sources/geometry/control-surface-cad-measurements.csv.
 END FIELD
 
 LEGACY PARAMETERS

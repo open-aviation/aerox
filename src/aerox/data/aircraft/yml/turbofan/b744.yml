@@ -76,6 +76,11 @@ aileron:
   - 0.66
   - 0.868
   chord_ratio: 0.22
+spoiler:
+  span_limits:
+  - 0.188
+  - 0.613
+  chord_ratio: null
 engine:
   type: turbofan
   mount: wing
@@ -113,7 +118,7 @@ kinematic:
   mach_climb_vs: 1500
   cruise_mach: 0.85
   cruise_range_nm: 7260
-  cruise_tas: 510
+  cruise_tas: 490
   descent_to_fl240_mach: 0.85
   descent_to_fl240_vs: 1000
   descent_to_fl100_ias: 300

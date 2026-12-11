@@ -150,6 +150,30 @@ FIELD ceiling
   Notes: En route 41,000 ft; takeoff and landing 10,000 ft. Copy of FAA TCDS A21EA Rev 52 (FAA DRS, search TCDS A21EA); values unchanged from Rev 47.
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_mach
+  Value: 0.74
+  Unit: Mach
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 51, Bombardier CL-600 Challenger 604, PERFORMANCE
+  Inputs: long-range cruising speed M0.74 (425 kt); normal cruising speed M0.80 (459 kt)
+  Previous value: 0.75 Mach
+  Notes: Long-range cruise. The previous pair 0.75 and 460 kt mixed a long-range Mach with the normal-cruise TAS.
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 425
+  Unit: kt
+  Status: secondary-compilation
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 51, Bombardier CL-600 Challenger 604, PERFORMANCE
+  Inputs: long-range cruising speed 425 kt
+  Previous value: 460 kt
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area
@@ -480,7 +504,7 @@ FIELD drag.model
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9414; roughness_excrescence/computed=0.0900; nacelle_tier=B-fan-diameter-ratio
-  Zero-lift terms at reference (drag counts): wing=57.78; fuselage=60.28; horizontal_tail=19.29; vertical_tail=12.28; nacelles=24.33; pylons=3.24; fuselage_upsweep=4.82; control_surface_gaps=1.15; nacelle_base=4.42; roughness_excrescence=16.88
+  Zero-lift terms at reference (drag counts): wing=57.97; fuselage=60.47; horizontal_tail=19.36; vertical_tail=12.32; nacelles=24.42; pylons=3.26; fuselage_upsweep=4.82; control_surface_gaps=1.15; nacelle_base=4.42; roughness_excrescence=16.94
   Applicability: Active clean model; geometry-tier uncertainty applies.
 END FIELD
 FIELD drag.configuration
@@ -508,16 +532,16 @@ FIELD drag.reference_altitude_ft
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_mach
-  Value: 0.75
+  Value: 0.74
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
   Applicability: Representative clean reference condition.
 END FIELD
 FIELD drag.reference_reynolds_per_m
-  Value: 4472811.4
+  Value: 4413173.9
   Status: project-derived-active-model
   Source: aerox_geometry_drag_model_2026_08_08
-  Inputs: altitude=41000.0 ft; Mach=0.750000; ISA temperature and density
+  Inputs: altitude=41000.0 ft; Mach=0.740000; ISA temperature and density
 END FIELD
 FIELD drag.span_efficiency_factor
   Value: 0.941373

@@ -83,6 +83,16 @@ flaps:
     flaps 45:
       flap_angle_deg: 45.0
       slat_angle_deg: null
+aileron:
+  span_limits:
+  - 0.679
+  - 0.849
+  chord_ratio: 0.33
+spoiler:
+  span_limits:
+  - 0.143
+  - 0.672
+  chord_ratio: null
 engine:
   type: turbofan
   mount: rear fuselage
@@ -118,7 +128,7 @@ kinematic:
   mach_climb_vs: 1000
   cruise_mach: 0.74
   cruise_range_nm: 1000
-  cruise_tas: 420
+  cruise_tas: 424
   descent_to_fl240_mach: 0.7
   descent_to_fl240_vs: 1000
   descent_to_fl100_ias: 250

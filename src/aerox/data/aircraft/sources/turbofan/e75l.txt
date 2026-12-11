@@ -534,6 +534,56 @@ FIELD flaps.settings.FULL.slat_angle_deg
   Notes: deflections in streamwise planes; aft relative to main Selected the outboard slat angle from 20/25 (slat 1 / slats 2-4).
 END FIELD
 
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.755, 0.933]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e170_apm_1346_rev27
+  Page or section: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view, aileron hinge-line end and outboard end (vector paths 2040, 2039, 2037)
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: y=328.03 and 304.54 pt; centreline y=427.716 pt; tips y=295.635/559.797 pt; semi-span 132.08 pt
+  Uncertainty: +/-0.015
+  Notes: The trailing-edge corner gives 0.743 for the inboard end. Measured on the vector drawing; rows E170 in sources/geometry/control-surface-cad-measurements.csv. The E175 APM 2259 Revision 22 (embraer_e175_apm_2259_rev22) page 18 has the same wing drawing; sister-subtype fill from the E170 drawing.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.27
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e170_apm_1346_rev27
+  Page or section: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view, aileron path 2040
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.269, 0.268, 0.267 at y=307, 317 and 327 pt
+  Uncertainty: +/-0.03
+  Notes: Visible panel aft of the hinge line. Measured on the vector drawing; rows E170 in sources/geometry/control-surface-cad-measurements.csv. The E175 APM 2259 Revision 22 (embraer_e175_apm_2259_rev22) page 18 has the same wing drawing; sister-subtype fill from the E170 drawing.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.116, 0.621]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e170_apm_1346_rev27
+  Page or section: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view, inboard end of the innermost spoiler (1957, at the fuselage side) and outboard end of the outermost spoiler (2051)
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: y=412.38 and 345.74 pt; centreline y=427.716 pt; tips y=295.635/559.797 pt; semi-span 132.08 pt
+  Uncertainty: +/-0.01
+  Notes: Five panels per wing; the limits cover all panels. Measured on the vector drawing; rows E170 in sources/geometry/control-surface-cad-measurements.csv. The E175 APM 2259 Revision 22 (embraer_e175_apm_2259_rev22) page 18 has the same wing drawing; sister-subtype fill from the E170 drawing.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.19
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e170_apm_1346_rev27
+  Page or section: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view
+  Formula: (spoiler trailing edge - spoiler leading edge) / local wing chord, in the stream direction
+  Inputs: 0.191, 0.187, 0.183 on the outboard panels
+  Uncertainty: +/-0.03
+  Notes: Outboard panels. The inboard panel has a chord ratio of about 0.10. Measured on the vector drawing; rows E170 in sources/geometry/control-surface-cad-measurements.csv. The E175 APM 2259 Revision 22 (embraer_e175_apm_2259_rev22) page 18 has the same wing drawing; sister-subtype fill from the E170 drawing.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

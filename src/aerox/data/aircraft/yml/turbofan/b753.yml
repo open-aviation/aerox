@@ -71,6 +71,11 @@ flaps:
   chord_ratio: null
   slatted_area_ratio: null
   settings: null
+spoiler:
+  span_limits:
+  - 0.399
+  - 0.741
+  chord_ratio: null
 engine:
   type: turbofan
   mount: underwing
@@ -108,7 +113,7 @@ kinematic:
   mach_climb_vs: 1000
   cruise_mach: 0.8
   cruise_range_nm: 3395
-  cruise_tas: 490
+  cruise_tas: 461
   descent_to_fl240_mach: 0.8
   descent_to_fl240_vs: 1000
   descent_to_fl100_ias: 270

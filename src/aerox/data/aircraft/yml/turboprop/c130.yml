@@ -85,8 +85,8 @@ drag:
   geometry_tier: D-class-scaled
   confidence: low
   reference_altitude_ft: 24000.0
-  reference_mach: 0.57
-  reference_reynolds_per_m: 6499939.4
+  reference_mach: 0.52
+  reference_reynolds_per_m: 5929769.2
   span_efficiency_factor: 0.95
   unresolved_fraction_of_resolved_drag: 0.28
   roughness_excrescence_fraction: null
@@ -105,9 +105,9 @@ kinematic:
   climb_to_fl240_vs: 1000
   mach_climb_mach: null
   mach_climb_vs: null
-  cruise_mach: 0.57
+  cruise_mach: 0.52
   cruise_range_nm: 2700
-  cruise_tas: 290
+  cruise_tas: 318
   descent_to_fl240_mach: null
   descent_to_fl240_vs: null
   descent_to_fl100_ias: 250

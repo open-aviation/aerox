@@ -89,6 +89,16 @@ flaps:
     FULL:
       flap_angle_deg: 34.5
       slat_angle_deg: 25.0
+aileron:
+  span_limits:
+  - 0.755
+  - 0.933
+  chord_ratio: 0.27
+spoiler:
+  span_limits:
+  - 0.116
+  - 0.621
+  chord_ratio: 0.19
 engine:
   type: turbofan
   mount: wing

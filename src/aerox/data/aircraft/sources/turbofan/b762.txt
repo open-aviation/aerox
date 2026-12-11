@@ -456,6 +456,20 @@ FIELD flaps.eta_outboard
   Notes: Jenkinson "Flap Span/Wing Span"; CAD checks (A320, 737-800) show it equals the outboard flap station / semi-span from the centreline, not the net flapped span Outboard station interpretation checked on A320 and B738 drawings.
 END FIELD
 
+CONTROL SURFACES
+
+FIELD spoiler.span_limits
+  Value: [0.163, 0.764]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_767_300_cad_3view
+  Page or section: 767-300.dxf top view, spoiler outlines 154, 14F, 156 and 157
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: inboard end y=-152.9; outboard end y=-715.7; centreline y=0; drawn tip y=-935; semi-span 936.4 units
+  Uncertainty: +/-0.01
+  Notes: Inboard panels eta 0.163 to 0.313 and outboard panels eta 0.397 to 0.764; the limits cover all panels. The role of line 15C is not clear. The chord ratio (about 0.12) is not adopted because the aft line is uncertain. Measured on the drawing; rows B763 in sources/geometry/control-surface-cad-measurements.csv. Sister-subtype fill from the 767-300 drawing: the 767-200 has the same wing.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

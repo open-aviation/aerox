@@ -32,7 +32,7 @@ fuselage:
 wing:
   area: 18.18
   span: 11.67
-  mac: 1.5
+  mac: null
   sweep: 0
   t/c: 0.15
   root_chord: null
@@ -81,11 +81,11 @@ engine:
 drag:
   model: aerox-geometry-drag-v2
   configuration: clean
-  geometry_tier: B-observed-core-scaled-tails
-  confidence: medium-low
+  geometry_tier: C-partially-scaled
+  confidence: low
   reference_altitude_ft: 28000.0
-  reference_mach: 0.53
-  reference_reynolds_per_m: 5296881.2
+  reference_mach: 0.52
+  reference_reynolds_per_m: 5196940.0
   span_efficiency_factor: 0.939912
   unresolved_fraction_of_resolved_drag: null
   roughness_excrescence_fraction: 0.09
@@ -104,9 +104,9 @@ kinematic:
   climb_to_fl240_vs: null
   mach_climb_mach: null
   mach_climb_vs: null
-  cruise_mach: null
+  cruise_mach: 0.52
   cruise_range_nm: null
-  cruise_tas: null
+  cruise_tas: 311
   descent_to_fl240_mach: null
   descent_to_fl240_vs: null
   descent_to_fl100_ias: null

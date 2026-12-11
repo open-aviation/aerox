@@ -125,6 +125,21 @@ FIELD ceiling
   Notes: 15,545 m (51,000 ft).
 END FIELD
 
+KINEMATICS
+  Cruise values checked against a source. The record uses the long-range or typical cruise where a source gives it.
+
+FIELD kinematic.cruise_tas
+  Value: 519
+  Unit: kt
+  Status: inferred-with-uncertainty
+  Source: janes_all_the_worlds_aircraft_2004_2005
+  Page or section: p. 642, Cessna 750 Citation X, PERFORMANCE
+  Formula: Mach x ISA speed of sound at the stated altitude
+  Inputs: record Mach 0.90 at FL350, speed of sound 576.4 kt
+  Previous value: 550 kt
+  Notes: Jane's gives a max cruising speed of 525 kt at FL350 and M0.91 at FL370, and the VFR range at M0.82 at FL490. The record Mach 0.90 is near the maximum cruise; it keeps the original aerox value. The previous 550 kt is M0.95 at FL350.
+END FIELD
+
 WING AND TAIL GEOMETRY
 
 FIELD wing.area

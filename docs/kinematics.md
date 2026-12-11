@@ -65,7 +65,13 @@ temperature, or wind. For those, use the drag and thrust models.
 
 ## Sources and accuracy
 
-The kinematic values come from the original aerox database. They are typical
-values, given as round numbers, and are not yet traced to a document. Unlike
-the geometry and mass fields, they have no source notes yet, so treat them as
-nominal values for a typical flight.
+Most kinematic values come from the original aerox database. They are typical
+values, given as round numbers, and are not yet traced to a document. Treat
+them as nominal values for a typical flight.
+
+The cruise Mach number and TAS of some records were checked against a source.
+The KINEMATICS section of the source note lists these values with their
+source. `cruise_mach` is the long-range or typical cruise Mach number where a
+source gives one, otherwise the maximum cruise Mach number; the note says
+which. The drag model uses `cruise_mach` as its reference Mach number and as
+the onset of the drag-rise term (see [Drag](drag.md)).
