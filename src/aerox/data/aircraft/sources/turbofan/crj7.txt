@@ -491,6 +491,32 @@ FIELD flaps.settings.flaps 45.flap_angle_deg
   Notes: setting label is the flap angle in degrees
 END FIELD
 
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.704, 0.858]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_crj700_apm_csp_b020_r15
+  Page or section: PDF page 32, Aircraft Dimensions, Figure 1 (Sheet 2 of 2), top view, aileron end lines (outboard vector path 547), hinge line 551
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: y=152.69 and 132.28 pt; centreline y=246.06 pt (fuselage sides 230.56/261.56); drawn tip y=113.37 pt; semi-span 132.69 pt
+  Uncertainty: +/-0.01
+  Notes: Measured on the vector drawing; rows CRJ7 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.3
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_crj700_apm_csp_b020_r15
+  Page or section: PDF page 32, top view, hinge line 551, trailing edge 505, leading edge 504
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.302, 0.300, 0.299, 0.297 at y=135, 140, 145 and 150 pt
+  Uncertainty: +/-0.02
+  Notes: Measured on the vector drawing; rows CRJ7 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

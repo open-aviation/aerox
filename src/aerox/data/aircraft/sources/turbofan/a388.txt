@@ -495,6 +495,32 @@ FIELD vertical_tail.rudder_area_ratio
   Notes: Physical area ratio only; not control effectiveness.
 END FIELD
 
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.652, 0.884]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a380_acap_2025_12
+  Page or section: PDF page 41, Ground Clearances - Ailerons - Down (FIGURE-2-3-0-991-007-A01), rear view, innermost and outermost aileron arrows, which lie on the drawn panel end lines
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the rear view
+  Inputs: arrows x=227.50 and 141.81 pt; centreline x=468.73 pt (gear symmetry 444.31/493.14); drawn tip x=98.80 pt; the wing-gear track checks the scale
+  Uncertainty: +/-0.01
+  Notes: Three ailerons with breaks at eta 0.695 and 0.781; the limits cover all three. The Ailerons - Up sheet (page 42) gives the same stations. No source gives the chord ratio. Measured on the vector drawing; rows A388 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.104, 0.805]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a380_acap_2025_12
+  Page or section: PDF page 40, Ground Clearances - Spoilers Extended, rear view, arrow SPOILER 1 INBD and the outermost arrow
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the rear view
+  Inputs: arrows x=430.33 and 171.12 pt; centreline x=468.73 pt; drawn tip x=98.80 pt; drawn panels x=425.00 to 175.15 pt (eta 0.118 to 0.794)
+  Uncertainty: +/-0.02
+  Notes: The limits cover all spoiler panels. The clearance arrows mark the spoiler ends; on the A380 sheet the arrows lie about 0.01 outside the drawn panel ends, and the A320 family stations differ from the CAD top view by up to 0.03, so the uncertainty is +/-0.03. Measured on the vector drawing; rows A388 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

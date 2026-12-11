@@ -400,6 +400,7 @@ class Aircraft:
         horizontal_tail: Horizontal-tail geometry
         vertical_tail: Vertical-tail geometry
         aileron: Aileron geometry and limits
+        spoiler: Spoiler span limits and chord ratio
         rudder: Rudder geometry and limits
         mass_properties: CG and inertia data for higher-order simulation
         data_provenance: Per-field source and confidence metadata
@@ -448,6 +449,7 @@ class Aircraft:
     horizontal_tail: Optional[Tail] = None
     vertical_tail: Optional[Tail] = None
     aileron: Optional[ControlSurface] = None
+    spoiler: Optional[ControlSurface] = None
     rudder: Optional[ControlSurface] = None
     mass_properties: Optional[MassProperties] = None
     flaps: Optional[Flaps] = None
@@ -650,6 +652,7 @@ def load_aircraft_from_dict(
     horizontal_tail = _load_nested_dataclass(data.get("horizontal_tail"), Tail)
     vertical_tail = _load_nested_dataclass(data.get("vertical_tail"), Tail)
     aileron = _load_nested_dataclass(data.get("aileron"), ControlSurface)
+    spoiler = _load_nested_dataclass(data.get("spoiler"), ControlSurface)
     rudder = _load_nested_dataclass(data.get("rudder"), ControlSurface)
     mass_properties = _load_nested_dataclass(
         data.get("mass_properties"), MassProperties
@@ -702,6 +705,7 @@ def load_aircraft_from_dict(
         horizontal_tail=horizontal_tail,
         vertical_tail=vertical_tail,
         aileron=aileron,
+        spoiler=spoiler,
         rudder=rudder,
         mass_properties=mass_properties,
         flaps=flaps,

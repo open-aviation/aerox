@@ -502,15 +502,27 @@ END FIELD
 CONTROL SURFACES
 
 FIELD aileron.span_limits
-  Value: [0.702, 0.972]
+  Value: [0.662, 0.924]
   Unit: -
   Status: inferred-with-uncertainty
-  Source: airbus_a330_300_autocad_2012_05
-  Page or section: Airbus_A330_300.dxf top view, entities 5017/5218 (inboard end), 50B5/523A (break), 4FBD/51C4 (outboard end)
-  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
-  Inputs: x=20703.4 and 28440.1 mm; centreline x=594.5 mm; drawn semi-span 28649.6 mm
+  Source: airbus_a330_acap_2025_12 | airbus_a330_300_autocad_2012_05
+  Page or section: ACAP PDF page 80, Ground Clearances - Ailerons - Up (FIGURE-2-3-0-991-015-A01), A330-200/-200F/-300 rear view, drawn aileron panel (vector path 141)
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the rear view
+  Inputs: panel ends x=237.81 and 147.99 pt; centreline x=464.81 pt (fin line, main-gear symmetry); drawn tip x=121.75 pt
+  Uncertainty: +/-0.015
+  Notes: The ACAP sheet applies to the A330-200, -200F and -300. Two ailerons; the limits cover both. Replaces [0.702, 0.972] of the CAD top view: the converted A330-300 drawing is about 5 % short in span, and its stations divided by the record semi-span give [0.667, 0.924]. The A340 ACAP sheet gives [0.659, 0.927] and the record flap end is 0.665. Measured on the vector drawing; rows A333 (same sheet) in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.128, 0.662]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Page or section: PDF page 84, Ground Clearances - Spoilers Extended, A330-200/-200F/-300 rear view, arrows SPOILER 1 INBD and SPOILER 6 OUTBD
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the rear view
+  Inputs: arrows x=412.35 and 229.25 pt; centreline x=456.28 pt (fin line); drawn tip x=113.24 pt
   Uncertainty: +/-0.03
-  Notes: Sister value from the A330-300 drawing; the A330-200 has the same wing. Two ailerons with a break at eta 0.827; the limits cover both. The drawn semi-span is 28.65 m, 5 % less than the record semi-span, so the stations are fractions of the drawn semi-span. The drawing has no aileron hinge line, so the chord ratio is not given. Measured on the drawing; rows A333 in sources/geometry/control-surface-cad-measurements.csv.
+  Notes: The ACAP sheet applies to the A330-200, -200F and -300. All spoiler panels of one wing, including the gap at the engine pylon. The clearance arrows mark the spoiler ends; on the A380 sheet the arrows lie about 0.01 outside the drawn panel ends, and the A320 family stations differ from the CAD top view by up to 0.03, so the uncertainty is +/-0.03. Measured on the vector drawing; rows A333 (same sheet) in sources/geometry/control-surface-cad-measurements.csv.
 END FIELD
 
 LEGACY PARAMETERS

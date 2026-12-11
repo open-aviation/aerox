@@ -528,6 +528,32 @@ FIELD vertical_tail.rudder_area_ratio
   Searched source: easa_ima115_issue_30 | boeing_787_acap_rev_q_2025_10 | boeing_787_10_cad_3view | lissys_2005_b787_8_piano_sample | lissys_2005_b787_8_piano_plane_file | lissys_piano_user_guide_ch03
 END FIELD
 
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.71, 0.831]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_787_8_cad_3view
+  Page or section: 7878.dxf top view, aileron end chords 7F7F (inboard) and 7CEA (outboard), hinge line 7CEB
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: y=816.7 and 959.5 units; centreline y=-23.74 (fuselage sides 7C8B/7C8D); semi-span 1183.6 units (drawn tip y=1159.9 matches the record semi-span)
+  Uncertainty: +/-0.01
+  Notes: Sister value from the 787-8 drawing: the record gives the same span and wing area, and the converted 787-9 and 787-10 drawings have no top view. Outboard aileron. The flaperon between the inboard and outboard flaps (eta 0.34 to 0.40) is not in the record. Measured on the drawing; rows B788 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.23
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_787_8_cad_3view
+  Page or section: 7878.dxf top view, hinge 7CEB, trailing edge 7FEE, leading edge 7FED
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.253, 0.231, 0.202 at y=822, 890 and 958 units
+  Uncertainty: +/-0.03
+  Notes: Sister value from the 787-8 drawing: the record gives the same span and wing area, and the converted 787-9 and 787-10 drawings have no top view. Measured on the drawing; rows B788 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

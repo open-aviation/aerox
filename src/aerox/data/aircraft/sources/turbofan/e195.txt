@@ -530,6 +530,56 @@ FIELD flaps.settings.FULL.slat_angle_deg
   Notes: deflections in streamwise planes; aft relative to main Selected the outboard slat angle from 20/25 (slat 1 / slats 2-4).
 END FIELD
 
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.751, 0.938]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e190_apm_1901_r24
+  Page or section: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view, aileron hinge line (vector path 1312) and the aileron end lines
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: y=323.33 and 299.41 pt; centreline y=419.62 pt (fuselage sides 406.18/433.06); drawn tip y=291.47 pt; semi-span 128.15 pt = 14.35 m at the fuselage-width scale (record semi-span 14.36 m)
+  Uncertainty: +/-0.01
+  Notes: Sister value from the E190 drawing; the E195 has the same wing (same span and area in the record). Measured on the vector drawing; rows E190 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.26
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e190_apm_1901_r24
+  Page or section: PDF page 18, Figure 2.1, top view, hinge line 1312, trailing edge 1310, leading edge 1417
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.262 to 0.263 at y=305, 312 and 318 pt
+  Uncertainty: +/-0.02
+  Notes: Sister value from the E190 drawing; the E195 has the same wing (same span and area in the record). Measured on the vector drawing; rows E190 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.146, 0.619]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e190_apm_1901_r24
+  Page or section: PDF page 18, Figure 2.1, top view, inboard end of the innermost spoiler and outboard end of the outermost spoiler
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: y=400.82 and 340.29 pt; centreline y=419.62 pt; semi-span 128.15 pt
+  Uncertainty: +/-0.01
+  Notes: Sister value from the E190 drawing; the E195 has the same wing (same span and area in the record). The limits cover the panels inboard and outboard of the engine. Measured on the vector drawing; rows E190 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.2
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e190_apm_1901_r24
+  Page or section: PDF page 18, Figure 2.1, top view, spoiler leading edge 1304, spoiler trailing edge 1306, wing leading edge 1417, trailing edge 1310
+  Formula: (spoiler trailing edge - spoiler leading edge) / local wing chord, in the stream direction
+  Inputs: 0.202, 0.197, 0.193, 0.192 at y=345, 355, 365 and 370 pt (outboard panels)
+  Uncertainty: +/-0.02
+  Notes: Sister value from the E190 drawing; the E195 has the same wing (same span and area in the record). Outboard panels. The two inboard panels have a chord ratio of about 0.12. Measured on the vector drawing; rows E190 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

@@ -578,6 +578,18 @@ FIELD aileron.chord_ratio
   Notes: Sister value from the A320 drawing: A321 and A320 share the wing planform and the span of 34.1 m.
 END FIELD
 
+FIELD spoiler.span_limits
+  Value: [0.154, 0.797]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a321_acap_2026_07
+  Page or section: PDF page 93 (FIGURE-2-3-0-991-025-A01), Ground Clearances - Spoilers Extended, rear view, arrows SPOILER 1 INBD and SPOILER 5 OUTBD
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the rear view
+  Inputs: arrows x=380.43 and 176.72 pt; centreline x=429.15 pt (main gear struts 360.15/498.15); drawn tip x=112.42 pt
+  Uncertainty: +/-0.03
+  Notes: All spoiler panels of one wing, including the gap at the engine pylon. The clearance arrows mark the spoiler ends; on the A380 sheet the arrows lie about 0.01 outside the drawn panel ends, and the A320 family stations differ from the CAD top view by up to 0.03, so the uncertainty is +/-0.03. Measured on the vector drawing; rows A321 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

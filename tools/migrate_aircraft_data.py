@@ -102,6 +102,7 @@ SIMPLE_TEMPLATE: dict[str, Any] = {
         "settings": None,
     },
     "aileron": {"span_limits": None, "chord_ratio": None},
+    "spoiler": {"span_limits": None, "chord_ratio": None},
     "engine": {
         "type": None,
         "mount": None,
@@ -151,7 +152,7 @@ SIMPLE_TEMPLATE: dict[str, Any] = {
 }
 
 #: Sections that a record has only when it gives a value for them.
-OPTIONAL_SECTIONS = frozenset({"aileron"})
+OPTIONAL_SECTIONS = frozenset({"aileron", "spoiler"})
 
 CANONICAL_PATHS = {
     "certification.model": "identification.represented_model",
@@ -588,9 +589,11 @@ def validate_simple(document: Any) -> list[str]:
                 else:
                     issues.append(f"{item_path}: expected an engine string or list")
 
-    aileron = document.get("aileron")
-    if isinstance(aileron, Mapping):
-        limits = aileron.get("span_limits")
+    for name in ("aileron", "spoiler"):
+        surface = document.get(name)
+        if not isinstance(surface, Mapping):
+            continue
+        limits = surface.get("span_limits")
         if limits is not None and not (
             isinstance(limits, list)
             and len(limits) == 2
@@ -599,14 +602,14 @@ def validate_simple(document: Any) -> list[str]:
             )
             and 0 <= limits[0] < limits[1] <= 1
         ):
-            issues.append("aileron.span_limits: expected [inboard, outboard] in 0..1")
-        chord = aileron.get("chord_ratio")
+            issues.append(f"{name}.span_limits: expected [inboard, outboard] in 0..1")
+        chord = surface.get("chord_ratio")
         if chord is not None and (
             isinstance(chord, bool)
             or not isinstance(chord, (int, float))
             or not 0 < chord < 1
         ):
-            issues.append("aileron.chord_ratio: expected a number between 0 and 1")
+            issues.append(f"{name}.chord_ratio: expected a number between 0 and 1")
 
     geometry_fields = {
         "wing": SIMPLE_TEMPLATE["wing"],

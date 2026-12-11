@@ -278,43 +278,54 @@ def test_high_lift_fields_have_source_notes_and_registered_documents(records):
     assert setting_count > 100
 
 
-def test_aileron_fields_have_source_notes_and_registered_documents(records):
+@pytest.mark.parametrize("section, minimum", [("aileron", 30), ("spoiler", 15)])
+def test_control_surface_fields_have_source_notes_and_registered_documents(
+    records, section, minimum
+):
     ledger = yaml.safe_load(Path("sources/sources.yml").read_text())["sources"]
     source_ids = {record["id"] for record in ledger}
     count = 0
     for path, document in records:
         sidecar = SOURCE_ROOT / path.parent.name / f"{path.stem}.txt"
         note = parse_source_notes(sidecar.read_text())["fields"]
-        aileron = document.get("aileron") or {}
+        surface = document.get(section) or {}
         fields = {
-            f"aileron.{key}": value
-            for key, value in aileron.items()
+            f"{section}.{key}": value
+            for key, value in surface.items()
             if value is not None
         }
-        assert {key for key in note if key.startswith("aileron.")} == fields.keys()
+        assert {key for key in note if key.startswith(f"{section}.")} == fields.keys()
         for key, value in fields.items():
             assert note[key]["value"] == str(value), (path, key)
             assert note[key]["status"] == "inferred-with-uncertainty"
             assert set(note[key]["source"].split(" | ")) <= source_ids
         count += bool(fields)
-    assert count >= 20
+    assert count >= minimum
+
+
+def test_a320_control_surface_values():
     aircraft = load_aircraft("A320")
     assert aircraft.aileron.span_limits == [0.784, 0.954]
     assert aircraft.aileron.chord_ratio == pytest.approx(0.26)
+    assert aircraft.spoiler.span_limits == [0.154, 0.797]
+    assert aircraft.spoiler.chord_ratio == pytest.approx(0.23)
+    assert load_aircraft("A333").aileron.span_limits == [0.662, 0.924]
+    assert load_aircraft("B738").spoiler is None
 
 
+@pytest.mark.parametrize("section", ["aileron", "spoiler"])
 @pytest.mark.parametrize(
-    "aileron",
+    "surface",
     [
         {"span_limits": [0.9, 0.8], "chord_ratio": 0.2},
         {"span_limits": [0.8], "chord_ratio": 0.2},
         {"span_limits": None, "chord_ratio": 1.2},
     ],
 )
-def test_aileron_section_rejects_invalid_values(aileron):
+def test_control_surface_section_rejects_invalid_values(section, surface):
     document = yaml.safe_load((ROOT / "turbofan/a320.yml").read_text())
-    document["aileron"] = aileron
-    assert any(issue.startswith("aileron.") for issue in validate_simple(document))
+    document[section] = surface
+    assert any(issue.startswith(f"{section}.") for issue in validate_simple(document))
 
 
 def test_high_lift_named_settings_preserve_variant_and_missing_angles():

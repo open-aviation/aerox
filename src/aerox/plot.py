@@ -79,6 +79,7 @@ CONTROL_COLORS = {
     "flap": "#7a4fc8",
     "slat": "#d1408a",
     "aileron": "#12a4b8",
+    "spoiler": "#5f7d1e",
     "elevator": "#9a6200",
     "rudder": "#c03a2b",
 }
@@ -99,6 +100,9 @@ CONTROL_DEFAULTS = {
     "slat_eta_outboard": 0.95,
     # Ailerons: stations from the outboard flap end to this fraction.
     "aileron_eta_outboard": 0.95,
+    # Spoilers: chord ratio; without span limits they run from the fuselage
+    # side to the outboard flap end. They end at the flap leading edge.
+    "spoiler_chord_ratio": 0.15,
     # Chord ratio of an aileron, elevator or rudder without a chord ratio or
     # a usable area ratio in the record.
     "control_chord_ratio": 0.25,
@@ -404,7 +408,7 @@ def _strip(surface, eta, s, mirror=False):
 
 
 def _control_surfaces(aircraft, wing, ht, fins, fuselage_width):
-    """Flaps, slats, ailerons, elevators and rudders, from the record.
+    """Flaps, slats, ailerons, spoilers, elevators and rudders, from the record.
 
     ``wing``, ``ht`` and each item of ``fins`` describe the right panel as
     drawn (see ``_strip``). A surface is drawn only when the record gives at
@@ -458,7 +462,7 @@ def _control_surfaces(aircraft, wing, ht, fins, fuselage_width):
         return None
 
     # Flaps
-    flap_e1 = None
+    flap_e1 = flap_chord = None
     flap_keys = ("type", "area", "eta_inboard", "eta_outboard")
     flap_keys += ("flapped_area_ratio", "chord_ratio")
     if flaps is not None and (
@@ -517,7 +521,7 @@ def _control_surfaces(aircraft, wing, ht, fins, fuselage_width):
             rows.append(
                 [f"Setting {name}", f"{setting.flap_angle_deg:g}°", "", "record"]
             )
-        flap_e1 = e1
+        flap_e1, flap_chord = e1, chord
         add(
             "flap",
             "Trailing-edge flaps",
@@ -593,6 +597,35 @@ def _control_surfaces(aircraft, wing, ht, fins, fuselage_width):
         if aileron.deflection_limit is not None:
             rows.append(["Deflection limit", aileron.deflection_limit, "°", "record"])
         add("aileron", "Ailerons", rows, wing_panels(span, (1 - chord, 1.0)), up)
+
+    # Spoilers: thin panels on the upper surface, ending at the flap leading
+    # edge as drawn.
+    spoiler = aircraft.spoiler
+    if spoiler is not None and (limits(spoiler) or spoiler.chord_ratio is not None):
+        rows = []
+        span = limits(spoiler)
+        if span:
+            rows.append(
+                ["Span limits η", f"{span[0]:.3f} to {span[1]:.3f}", "", "record"]
+            )
+        else:
+            span = (eta_side, flap_e1 or CONTROL_DEFAULTS["flap_eta_outboard"])
+            rows.append(
+                ["Span limits η", f"{span[0]:.3f} to {span[1]:.3f}", "", "drawing rule"]
+            )
+        chord, chord_origin = spoiler.chord_ratio, "record"
+        if chord is None:
+            chord = CONTROL_DEFAULTS["spoiler_chord_ratio"]
+            chord_origin = "drawing rule"
+        rows.append(["Chord ratio", chord, "", chord_origin])
+        aft = 1 - (flap_chord or CONTROL_DEFAULTS["flap_chord_ratio"]["other"])
+        panels = wing_panels(span, (aft - chord, aft))
+        for panel in panels:
+            # Lift the mid-plane panel onto the upper surface (viewer y is up).
+            for corner, h in zip(panel["c"], panel["h"]):
+                corner[1] = round(corner[1] + h, 3)
+            panel["h"] = [round(0.25 * h, 3) for h in panel["h"]]
+        add("spoiler", "Spoilers", rows, panels, up)
 
     def tail_control(name, title, ratio_label, ratio, section, surfaces, axis, area):
         """Elevators or rudder: chord from the area ratio when possible."""

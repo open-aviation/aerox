@@ -86,6 +86,11 @@ flaps:
     flaps 45:
       flap_angle_deg: 45.0
       slat_angle_deg: null
+aileron:
+  span_limits:
+  - 0.704
+  - 0.858
+  chord_ratio: 0.3
 engine:
   type: turbofan
   mount: rear fuselage

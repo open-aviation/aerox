@@ -41,6 +41,7 @@ The main groups of a record, with their units:
 | Tails | `horizontal_tail`, `vertical_tail`: area, span or height, chords, sweep, arm, control-surface area ratio | m², m, deg |
 | Flaps and slats | `flaps`: type, area, stations, area and chord ratios, named settings | m², deg |
 | Ailerons | `aileron` (optional): `span_limits`, `chord_ratio` | - |
+| Spoilers | `spoiler` (optional): `span_limits`, `chord_ratio` | - |
 | Engines | `engine`: `type`, `mount`, `number`, `default`, `options` | |
 | Drag | `drag`: the drag model and its reference condition, see [Drag](drag.md) | |
 | Kinematics | `kinematic`: takeoff distance and V2, climb speeds and vertical rates | m, kt, ft/min |
@@ -97,6 +98,20 @@ divided by the local wing chord. Inboard ailerons and flaperons are not
 recorded. The source note lists the drawing and the measurement method of
 each value in its CONTROL SURFACES section.
 
+`spoiler` is an optional group with the same fields. `span_limits` gives the
+inboard end of the innermost spoiler panel and the outboard end of the
+outermost panel, so the limits include the gap at the engine pylon.
+`chord_ratio` is the spoiler panel chord divided by the local wing chord.
+Most spoiler stations come from the ground clearance figures of the airport
+planning documents, which mark the panel ends in a rear view. These stations
+have an uncertainty of about 0.03. The `aileron` and `spoiler` groups are
+drawing and reference data only. The drag models do not use them.
+
+`sources/geometry/control-surface-cad-measurements.csv` lists the measured
+coordinates of each value. It also lists measured flap stations and published
+slat chord ratios that are not in the records, because the flap stations and
+the slatted area change the deployed drag.
+
 `src/aerox/data/engines/engines.csv` is a table of turbofan engines. Most
 turbofan names in `engine.options` match the `name` column of this table, but
 not all. The engine names of turboprop and piston aircraft are descriptions
@@ -133,14 +148,16 @@ at the end with their titles, dates, and links. A link such as
 `#A320/data` at the end of the page address opens an aircraft in a view.
 The Data view also works without an internet connection or WebGL.
 
-The 3D and 2D views draw the flaps, slats, ailerons, elevators, and rudder
+The 3D and 2D views draw the flaps, slats, ailerons, spoilers, elevators, and rudder
 when the record gives at least one value for them, and the **Flaps** menu
 turns the flaps and slats to the angles of a recorded setting. A dashed
 outline marks a surface drawn partly with the drawing defaults in
 `CONTROL_DEFAULTS` of `src/aerox/plot.py`; select the surface to see which
 values come from the record. When the record gives no outboard flap
 station, the drawn flaps end at the drawing default or at the inboard end of
-the recorded aileron, whichever is nearer to the fuselage.
+the recorded aileron, whichever is nearer to the fuselage. The spoilers are
+drawn as thin panels on the upper wing surface that end at the flap leading
+edge.
 
 To change a value, edit the record and its source note, then apply the
 tools in `tools/` (`update_aircraft_geometry.py`,

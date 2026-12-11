@@ -535,6 +535,18 @@ FIELD aileron.chord_ratio
   Notes: Sister value from the A350-1000 drawing; the A350-900 has the same span and outer wing. The A350-1000 trailing-edge extension is inboard, on the flaps.
 END FIELD
 
+FIELD spoiler.span_limits
+  Value: [0.161, 0.633]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_acap_2026_07
+  Page or section: PDF page 60, Ground Clearances - Spoilers Extended (A350-900), rear view, arrow SPOILER 1 INBD and the outermost arrow
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the rear view
+  Inputs: arrows x=412.21 and 235.66 pt (vector); centreline x=472.59 pt (fin of the raster image, 400 dpi render); drawn tip x=98.46 pt (raster)
+  Uncertainty: +/-0.03
+  Notes: The aircraft is a raster image under vector arrows; the fuselage width in the image matches 5.96 m at the span scale. The aileron arrows of the Ailerons - Down sheet (page 61) give [0.626, 0.887], against [0.633, 0.899] from the A350-1000 CAD top view. All spoiler panels of one wing, including the gap at the engine pylon. Measured on the drawing; rows A359 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
 LEGACY PARAMETERS
   Parameters not listed above retain the original aerox database values.
   Unless a source is named above, those values remain legacy-unverified.

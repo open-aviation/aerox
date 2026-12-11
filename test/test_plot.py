@@ -106,7 +106,7 @@ def test_write_viewer_keeps_each_note_text_once(tmp_path):
 def test_control_surfaces_follow_the_record():
     geometry = aircraft_geometry(load_aircraft("A320"))
     controls = {c["name"]: c for c in geometry.controls}
-    assert set(controls) == {"flap", "slat", "aileron", "elevator", "rudder"}
+    assert set(controls) == {"flap", "slat", "aileron", "spoiler", "elevator", "rudder"}
     # Flap stations, area and served area ratio are in the record.
     assert not controls["flap"]["approximate"]
     rows = {row[0]: row for row in geometry.details["flap"]["rows"]}
@@ -116,11 +116,19 @@ def test_control_surfaces_follow_the_record():
     assert controls["slat"]["approximate"]
     # Aileron stations and chord ratio are in the record.
     assert not controls["aileron"]["approximate"]
+    # Spoiler stations and chord ratio are in the record.
+    assert not controls["spoiler"]["approximate"]
     rows = {row[0]: row for row in geometry.details["elevator"]["rows"]}
     assert rows["Chord ratio"][1] == pytest.approx(0.31)
     # A record without flap or slat data gets no flaps or slats.
-    names = {c["name"] for c in aircraft_geometry(load_aircraft("A388")).controls}
-    assert names == {"rudder"}
+    geometry = aircraft_geometry(load_aircraft("A388"))
+    controls = {c["name"]: c for c in geometry.controls}
+    assert set(controls) == {"aileron", "spoiler", "rudder"}
+    # Spoiler stations from the record, chord ratio from the drawing rule.
+    rows = {row[0]: row for row in geometry.details["spoiler"]["rows"]}
+    assert rows["Span limits η"][3] == "record"
+    assert rows["Chord ratio"][3] == "drawing rule"
+    assert controls["spoiler"]["approximate"]
     # Without flap stations, the drawn flaps end at the recorded aileron.
     aircraft = load_aircraft("B738")
     aircraft.flaps.eta_outboard = None
@@ -134,6 +142,7 @@ def test_control_surfaces_lie_on_their_surfaces():
         "flap": "wing",
         "slat": "wing",
         "aileron": "wing",
+        "spoiler": "wing",
         "elevator": "horizontal_tail",
         "rudder": "vertical_tail",
     }

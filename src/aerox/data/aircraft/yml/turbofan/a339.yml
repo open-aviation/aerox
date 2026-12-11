@@ -72,6 +72,16 @@ flaps:
   chord_ratio: null
   slatted_area_ratio: null
   settings: null
+aileron:
+  span_limits:
+  - 0.623
+  - 0.87
+  chord_ratio: null
+spoiler:
+  span_limits:
+  - 0.121
+  - 0.623
+  chord_ratio: null
 engine:
   type: turbofan
   mount: wing

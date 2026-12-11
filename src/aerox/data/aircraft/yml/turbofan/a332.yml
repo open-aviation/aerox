@@ -85,8 +85,13 @@ flaps:
   settings: null
 aileron:
   span_limits:
-  - 0.702
-  - 0.972
+  - 0.662
+  - 0.924
+  chord_ratio: null
+spoiler:
+  span_limits:
+  - 0.128
+  - 0.662
   chord_ratio: null
 engine:
   type: turbofan
