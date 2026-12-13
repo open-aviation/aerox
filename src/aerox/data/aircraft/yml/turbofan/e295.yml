@@ -1,0 +1,148 @@
+aircraft: Embraer E195-E2
+icao: E295
+iata: null
+subtypes: null
+certification:
+  model: ERJ 190-400
+  authority: EASA
+  type_certificate: EASA.IM.A.071
+  issue: Issue 29
+  issue_date: '2026-11-05'
+mtow: 62500
+mlw: 54000
+mzfw: 51850
+minimum_weight: null
+oew: null
+mfc: 17060
+vmo: 320
+mmo: 0.82
+ceiling: 41000
+icao_wtc: null
+eu_wtc: null
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: 146
+  high: null
+  low: null
+fuselage:
+  length: 41.603
+  height: null
+  width: null
+wing:
+  area: 103.0
+  span: 35.124
+  mac: 3.665
+  sweep: null
+  t/c: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  aspect_ratio: 11.977625
+  dihedral: null
+  airfoil_class: null
+horizontal_tail:
+  area: 23.25
+  span: 9.84
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  dihedral: null
+  arm: null
+  elevator_area_ratio: 0.28
+vertical_tail:
+  area: 16.2
+  height: 5.27
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  arm: null
+  rudder_area_ratio: 0.34
+flaps:
+  type: single-slotted
+  area: null
+  eta_inboard: null
+  eta_outboard: null
+  flapped_area_ratio: null
+  chord_ratio: null
+  slatted_area_ratio: null
+  settings:
+    '1':
+      flap_angle_deg: 11.2
+      slat_angle_deg: 8.0
+    '2':
+      flap_angle_deg: 11.2
+      slat_angle_deg: 20.0
+    '3':
+      flap_angle_deg: 21.5
+      slat_angle_deg: 20.0
+    '4':
+      flap_angle_deg: 25.9
+      slat_angle_deg: 25.0
+    '5':
+      flap_angle_deg: 25.9
+      slat_angle_deg: 25.0
+    FULL:
+      flap_angle_deg: 33.0
+      slat_angle_deg: 25.0
+aileron:
+  span_limits:
+  - 0.712
+  - 0.88
+  chord_ratio: 0.27
+spoiler:
+  span_limits:
+  - 0.105
+  - 0.594
+  chord_ratio: 0.17
+engine:
+  type: turbofan
+  mount: wing
+  number: 2
+  default: PW1921G
+  options:
+  - PW1921G
+  - PW1921G-RC
+  - PW1923G
+  - PW1923G-A
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: D-class-scaled
+  confidence: low
+  reference_altitude_ft: 38551.3
+  reference_mach: 0.78
+  reference_reynolds_per_m: 5232714.5
+  span_efficiency_factor: 0.946429
+  unresolved_fraction_of_resolved_drag: null
+  roughness_excrescence_fraction: 0.09
+  wave_drag_model: aerox-korn-lock-wave-v1
+  wave_drag_source_tier: D-class-scaled
+  wave_drag_confidence: low
+  wave_drag_technology_factor: 0.95
+kinematic:
+  takeoff_distance_m: null
+  takeoff_v2: null
+  climb_to_fl50_ias: null
+  climb_to_fl50_vs: null
+  climb_to_fl150_ias: null
+  climb_to_fl150_vs: null
+  climb_to_fl240_ias: null
+  climb_to_fl240_vs: null
+  mach_climb_mach: null
+  mach_climb_vs: null
+  cruise_mach: null
+  cruise_range_nm: null
+  cruise_tas: null
+  descent_to_fl240_mach: null
+  descent_to_fl240_vs: null
+  descent_to_fl100_ias: null
+  descent_to_fl100_vs: null
+  approach_ias: null
+  approach_vs: null
+  landing_distance_m: null
+  landing_ias: null

@@ -13,3 +13,4 @@ FJ44-1AP,2.58,published,"Cessna Citation M2 Specification and Description, units
 PW545A,4.1,estimate,"Wikipedia, Pratt & Whitney Canada PW500, specification table (read 2026-12-11)","Secondary only; no primary value found. Flight International gives about 4:1 for the PW500 family; Aviation Week gives 3.8:1 for the PW545B/C. EASA IM.E.013 says only 'medium bypass'."
 CF700-2D-2,2.0,estimate,"Wikipedia, General Electric CF700 (read 2026-12-11)","Secondary only; engine family value, no variant value found. FAA TCDS E7EA gives none."
 CFM56-2B,6.0,published,"ICAO Engine Emissions Databank Issue 32, entry 1CM002 CFM56-2B-1 (engines.csv)","The type-certificate model CFM56-2B has no databank entry of the same name; the databank lists the CFM56-2B-1 sub-model."
+GE9X-105B1A,9.9,published,"FAA TCDS E00095EN Revision 3, section I, Type","Certified engine description. No ICAO emissions row."

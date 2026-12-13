@@ -1,0 +1,787 @@
+AEROX AIRCRAFT SOURCE NOTES
+Aircraft: COMAC C909 (ARJ21-700)
+ICAO: AJ27
+Last reviewed: 2026-12-13
+Source ledger: sources/sources.yml
+
+CERTIFICATION SCOPE
+  Model or family: ARJ21-700
+  Authority: Civil Aviation Administration of China
+  Type certificate: TC0023A
+  Applicability: ARJ21-700 STD passenger configuration. Masses use the manufacturer's planning basis. Extended-range weights are excluded.
+
+TYPE-CERTIFICATE AND LIMIT PARAMETERS
+
+FIELD certification.model
+  Value: ARJ21-700
+  Status: certified-published
+  Source: caac_approved_products_2022
+  Source URL: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/202304/P020230410309902956521.pdf
+  Document title: Catalogue of approved civil aviation products and parts through 2022, 2022-12-31
+  Page or section: PDF p. 3, item 24
+END FIELD
+FIELD certification.authority
+  Value: Civil Aviation Administration of China
+  Status: certified-published
+  Source: caac_approved_products_2022
+  Source URL: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/202304/P020230410309902956521.pdf
+  Document title: Catalogue of approved civil aviation products and parts through 2022, 2022-12-31
+  Page or section: PDF p. 3, item 24
+END FIELD
+FIELD certification.type_certificate
+  Value: TC0023A
+  Status: certified-published
+  Source: caac_approved_products_2022
+  Source URL: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/202304/P020230410309902956521.pdf
+  Document title: Catalogue of approved civil aviation products and parts through 2022, 2022-12-31
+  Page or section: PDF p. 3, item 24
+END FIELD
+FIELD icao
+  Value: AJ27
+  Status: research-report
+  Source: faa_jo_7360_1f
+  Source URL: https://www.faa.gov/documentLibrary/media/Order/2021-10-07_Order_JO_7360.1F_Aircraft_Type_Designators.pdf
+  Document title: FAA Order JO 7360.1F, Aircraft Type Designators, 2021-10-07
+  Page or section: PDF p. 179, COMAC
+END FIELD
+FIELD icao_wtc
+  Value: medium
+  Status: research-report
+  Source: faa_jo_7360_1f
+  Source URL: https://www.faa.gov/documentLibrary/media/Order/2021-10-07_Order_JO_7360.1F_Aircraft_Type_Designators.pdf
+  Document title: FAA Order JO 7360.1F, Aircraft Type Designators, 2021-10-07
+  Page or section: PDF p. 179, COMAC, ICAO wake column
+END FIELD
+FIELD mtow
+  Value: 40500
+  Unit: kg
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-01, General Characteristics, STD column, PDF pp. 27-28
+END FIELD
+FIELD mlw
+  Value: 37665
+  Unit: kg
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-01, General Characteristics, STD column, PDF pp. 27-28
+END FIELD
+FIELD mzfw
+  Value: 34163
+  Notes: Adopt the current MZFW row directly. The printed payload appears stale since MZFW minus OEW is 9208 kg, not 8935 kg.
+  Unit: kg
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-01, General Characteristics, STD column, PDF pp. 27-28
+END FIELD
+FIELD oew
+  Value: 24955
+  Unit: kg
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-01, General Characteristics, STD column, PDF pp. 27-28
+  Notes: Reference operating empty weight varies with fit and operator.
+END FIELD
+FIELD mfc
+  Value: 12838
+  Unit: L
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-01, General Characteristics, STD column, PDF pp. 27-28
+  Notes: Usable fuel volume.
+END FIELD
+FIELD vmo
+  Value: 293
+  Unit: kt
+  Status: research-report
+  Source: caac_ac_396_09r1
+  Source URL: https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202410/P020241031496514579589.pdf
+  Document title: Flight quality monitoring information management, AC-396-09R1, 2024-10-24
+  Page or section: Appendix 1, PDF p. 69, items 15 and 16, remarks
+  Notes: The remarks identify Vmo and Mmo separately from event durations.
+END FIELD
+FIELD mmo
+  Value: 0.82
+  Unit: Mach
+  Status: research-report
+  Source: caac_ac_396_09r1
+  Source URL: https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202410/P020241031496514579589.pdf
+  Document title: Flight quality monitoring information management, AC-396-09R1, 2024-10-24
+  Page or section: Appendix 1, PDF p. 69, items 15 and 16, remarks
+  Notes: The remarks identify Vmo and Mmo separately from event durations.
+END FIELD
+FIELD ceiling
+  Value: 39000
+  Unit: ft
+  Status: research-report
+  Source: caac_aer_050a_r3
+  Source URL: https://aeg.caac.gov.cn/aeg/site/projectFileById/57e601730aea4c4a9995571aa2712afb
+  Document title: Aircraft Evaluation Report for C909 (ARJ21) Series, AER.050A Rev. 3
+  Page or section: p. 11, item 1.6
+  Notes: Maximum operating altitude.
+END FIELD
+FIELD pax.max
+  Value: 97
+  Unit: seats
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-01, General Characteristics, STD column, PDF pp. 27-28
+  Notes: Maximum seating capacity in the planning table.
+END FIELD
+FIELD pax.high
+  Value: 90
+  Unit: seats
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 01-03, PDF p. 23
+  Notes: Basic all-economy layout. The maximum in Table 1 is higher.
+END FIELD
+FIELD pax.low
+  Value: 68
+  Unit: seats
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 01-03, PDF p. 23
+  Notes: Premium economy layout.
+END FIELD
+
+PROPULSION AND CRUISE
+
+FIELD engine.type
+  Value: turbofan
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 01-03, PDF p. 23
+END FIELD
+FIELD engine.mount
+  Value: rear fuselage
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 01-03, PDF p. 23
+END FIELD
+FIELD engine.number
+  Value: 2
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 01-03, PDF p. 23
+END FIELD
+FIELD engine.default
+  Value: CF34-10A16
+  Status: research-report
+  Source: caac_aer_050a_r3 | icao_eedb_issue_32
+  Source URL: https://aeg.caac.gov.cn/aeg/site/projectFileById/57e601730aea4c4a9995571aa2712afb
+  Document title: Aircraft Evaluation Report for C909 (ARJ21) Series, AER.050A Rev. 3
+  Page or section: p. 11, item 1.3
+  Notes: ICAO EEDB 07P27GE229 pools CF34-10A16/B/C/D. The passenger aircraft uses CF34-10A16, -C or -D. The -B applies to special variants only.
+END FIELD
+FIELD engine.options
+  Value: ['CF34-10A16', 'CF34-10A16-C', 'CF34-10A16-D']
+  Status: research-report
+  Source: caac_aer_050a_r3 | icao_eedb_issue_32
+  Source URL: https://aeg.caac.gov.cn/aeg/site/projectFileById/57e601730aea4c4a9995571aa2712afb
+  Document title: Aircraft Evaluation Report for C909 (ARJ21) Series, AER.050A Rev. 3
+  Page or section: p. 11, item 1.3
+  Notes: ICAO EEDB 07P27GE229 pools CF34-10A16/B/C/D. The passenger aircraft uses CF34-10A16, -C or -D. The -B applies to special variants only.
+END FIELD
+FIELD kinematic.cruise_mach
+  Value: 0.78
+  Unit: Mach
+  Status: manufacturer-published
+  Source: comac_icas_arj21_2010
+  Source URL: https://icas.org/media/pdf/ICAS%20Congress%20General%20Lectures/2010/ICAS-2010-0.5_ARJ21-700_en.pdf
+  Document title: Advanced Regional Jet for the 21 Century, ARJ21-700 Aircraft, ICAS 2010
+  Page or section: PDF p. 11, normal cruise speed
+  Notes: Manufacturer design reference. Actual flown Mach varies.
+END FIELD
+FIELD kinematic.cruise_range_nm
+  Value: 1200
+  Unit: NM
+  Status: manufacturer-published
+  Source: comac_icas_arj21_2010
+  Source URL: https://icas.org/media/pdf/ICAS%20Congress%20General%20Lectures/2010/ICAS-2010-0.5_ARJ21-700_en.pdf
+  Document title: Advanced Regional Jet for the 21 Century, ARJ21-700 Aircraft, ICAS 2010
+  Page or section: PDF p. 11, range with 90 passengers
+  Notes: STD column with 90 passengers.
+END FIELD
+
+FUSELAGE GEOMETRY
+
+FIELD fuselage.length
+  Value: 33.464
+  Unit: m
+  Status: research-report
+  Source: caac_aer_050a_r3
+  Source URL: https://aeg.caac.gov.cn/aeg/site/projectFileById/57e601730aea4c4a9995571aa2712afb
+  Document title: Aircraft Evaluation Report for C909 (ARJ21) Series, AER.050A Rev. 3
+  Page or section: p. 11, item 1.2
+  Notes: Overall length.
+END FIELD
+FIELD fuselage.width
+  Value: 3.34
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29
+  Notes: External width, plan view.
+END FIELD
+FIELD fuselage.height
+  Value: 3.61
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29
+  Notes: Fuselage barrel height, side view.
+END FIELD
+
+WING AND TAIL GEOMETRY
+
+FIELD wing.area
+  Value: 79.86
+  Unit: m2
+  Status: manufacturer-published
+  Source: comac_icas_arj21_2010
+  Source URL: https://icas.org/media/pdf/ICAS%20Congress%20General%20Lectures/2010/ICAS-2010-0.5_ARJ21-700_en.pdf
+  Document title: Advanced Regional Jet for the 21 Century, ARJ21-700 Aircraft, ICAS 2010
+  Page or section: PDF p. 10, Aircraft Dimensions
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: Design-stage dimensions.
+END FIELD
+
+FIELD wing.span
+  Value: 27.287
+  Unit: m
+  Status: research-report
+  Source: caac_aer_050a_r3
+  Source URL: https://aeg.caac.gov.cn/aeg/site/projectFileById/57e601730aea4c4a9995571aa2712afb
+  Document title: Aircraft Evaluation Report for C909 (ARJ21) Series, AER.050A Rev. 3
+  Page or section: p. 11, item 1.2
+  Applicability: ARJ21-700 STD passenger configuration
+  Notes: Overall span including winglets.
+END FIELD
+
+FIELD wing.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.sweep
+  Value: 25
+  Unit: deg
+  Status: manufacturer-published
+  Source: comac_icas_arj21_2010
+  Source URL: https://icas.org/media/pdf/ICAS%20Congress%20General%20Lectures/2010/ICAS-2010-0.5_ARJ21-700_en.pdf
+  Document title: Advanced Regional Jet for the 21 Century, ARJ21-700 Aircraft, ICAS 2010
+  Page or section: PDF p. 10, Aircraft Dimensions
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: Design-stage dimensions. Sweep reference line unspecified, treated as quarter chord.
+END FIELD
+
+FIELD wing.t/c
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.aspect_ratio
+  Value: 9.323571
+  Unit: nondimensional
+  Status: calculated-from-published-inputs
+  Source: caac_aer_050a_r3 | comac_icas_arj21_2010
+  Formula: span^2 / area
+  Inputs: span=27.287 m; area=79.86 m2
+END FIELD
+
+FIELD wing.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.airfoil_class
+  Value: supercritical
+  Unit: class
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 01-03, PDF p. 23
+  Applicability: ARJ21-700 STD passenger configuration
+END FIELD
+
+FIELD horizontal_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.span
+  Value: 10.5
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29
+  Applicability: ARJ21-700 STD passenger configuration
+END FIELD
+
+FIELD horizontal_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.elevator_area_ratio
+  Value: 0.33
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29, top view
+  Formula: Projected elevator polygon / gross stabilizer polygon, both by shoelace sum
+  Inputs: 14908 / 44865 px²
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: Estimated ±0.04 absolute from line thickness, hinge identification and root convention.
+  Notes: One half of the symmetric tail. Extend the stabilizer edges to the centreline through the obscured root. Stop the elevator at the visible body boundary. Vertices in sources/geometry/comac-tail-and-high-lift.csv, Poppler page height 6900 px.
+END FIELD
+
+FIELD vertical_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.height
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.rudder_area_ratio
+  Value: 0.42
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29, side view
+  Formula: Projected rudder polygon / gross fin polygon, both by shoelace sum
+  Inputs: 23462.5 / 55295 px²
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: Estimated ±0.04 absolute from line thickness, hinge identification and root convention.
+  Notes: Use the gross fin silhouette above the fuselage including its dorsal fillet. Exclude the T-tail cap above the fin and the thin strip below the rudder. Vertices in sources/geometry/comac-tail-and-high-lift.csv, Poppler page height 6900 px.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: double-slotted
+  Unit: -
+  Status: secondary-compilation
+  Source: baike_c909_wing
+  Source URL: https://wapbaike.baidu.com/item/%E4%B8%AD%E5%9B%BD%E5%95%86%E9%A3%9EC909/65010317?fromid=1263784&fromtitle=ARJ21-700
+  Document title: 中国商飞C909 (COMAC C909)
+  Page or section: 机翼 (Wing), paragraph on ARJ21 movable surfaces
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: Secondary account describes double-slotted trailing-edge flaps (双缝后缘襟翼). Slot count is not distinguishable on the planning drawing.
+  Notes: CAAC AC-396-09R1 (caac_ac_396_09r1), ARJ21, Appendix 2, p. 89 (PDF p. 92), lists flaps 15, 25 and 41.5 for speed monitoring. These labels do not establish deflection angles or the physical lever detents.
+END FIELD
+
+FIELD flaps.eta_inboard
+  Value: 0.124
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29, top view
+  Formula: (centreline - station) / (centreline - tip)
+  Inputs: Centreline 924, tip 74, station 819 px in crop.
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: About +/-0.015 in semi-span fraction.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv.
+END FIELD
+
+FIELD flaps.eta_outboard
+  Value: 0.78
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29, top view
+  Formula: (centreline - station) / (centreline - tip)
+  Inputs: Centreline 924, tip 74, station 261 px in crop.
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: About +/-0.015 in semi-span fraction.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv.
+END FIELD
+
+FIELD flaps.flapped_area_ratio
+  Value: 0.69
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c909_acap_r13 | comac_icas_arj21_2010 | caac_aer_050a_r3
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29, top view
+  Formula: 2 × single-wing served polygon area × (span / (2 × semi-span pixels))² / reference wing area
+  Inputs: 106865 px² over y=261–819 px, semi-span 850 px, span 27.287 m, reference area 79.86 m² (see wing.area).
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: Estimated ±0.05 absolute from panel ends, line thickness and reference area.
+  Notes: Full local wing chords across the indicated strips, excluding the fuselage and wingtip. Interpolate the clean outline behind fairings. Vertices in sources/geometry/comac-tail-and-high-lift.csv, Poppler page height 6900 px.
+END FIELD
+
+FIELD flaps.slatted_area_ratio
+  Value: 0.76
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c909_acap_r13 | comac_icas_arj21_2010 | caac_aer_050a_r3
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29, top view
+  Formula: 2 × single-wing served polygon area × (span / (2 × semi-span pixels))² / reference wing area
+  Inputs: 117892 px² over y=124–809, covering the three leading-edge panels px, semi-span 850 px, span 27.287 m, reference area 79.86 m² (see wing.area).
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: Estimated ±0.05 absolute from panel ends, line thickness and reference area.
+  Notes: Full local wing chords across the indicated strips, excluding the fuselage and wingtip. Interpolate the clean outline behind fairings. Vertices in sources/geometry/comac-tail-and-high-lift.csv, Poppler page height 6900 px.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.78, 0.929]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29, top view
+  Formula: (centreline - station) / (centreline - tip)
+  Inputs: Centreline 924, tip 74, station (261, 134) px in crop.
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: About +/-0.015 in semi-span fraction.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.29
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29, top view
+  Formula: (x_aft - x_forward) / (x_TE - x_LE)
+  Inputs: Wing x=402 to 506 px, panel x=476 to 506 px.
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: About +/-0.05 from panel identification and line thickness.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.244, 0.705]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29, top view
+  Formula: (centreline - station) / (centreline - tip)
+  Inputs: Centreline 924, tip 74, station (717, 325) px in crop.
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: About +/-0.015 in semi-span fraction.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv. Envelope includes gaps between panels.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.15
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c909_acap_r13
+  Source URL: https://www.comac.cc/fujian/c909acap_en.pdf
+  Document title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051, R13, 2025-12-24
+  Page or section: 02-02, Fig. 1, PDF p. 29, top view
+  Formula: (x_aft - x_forward) / (x_TE - x_LE)
+  Inputs: Wing x=245 to 414 px, panel x=358 to 384 px.
+  Applicability: ARJ21-700 STD passenger configuration
+  Uncertainty: About +/-0.05 from panel identification and line thickness.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv. Envelope includes gaps between panels.
+END FIELD
+
+DRAG MODEL
+  Active aerox physical drag model and reference-condition polar snapshot.
+  Scaled or substituted geometry fields: wing.mac, wing.t/c, horizontal_tail.area, horizontal_tail.mac, vertical_tail.area, vertical_tail.mac, wing.root_chord, horizontal_tail.sweep, vertical_tail.sweep, engine.fan_diameter, engine.nacelle_max_diameter, engine.nacelle_length
+
+FIELD drag.model
+  Value: aerox-geometry-drag-v2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: configuration=clean; tier=C-partially-scaled; confidence=low; e_span=0.9434; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
+  Zero-lift terms at reference (drag counts): wing=53.72; fuselage=80.77; horizontal_tail=17.99; vertical_tail=11.46; nacelles=12.05; pylons=1.61; fuselage_upsweep=7.11; control_surface_gaps=1.15; nacelle_base=2.35; roughness_excrescence=16.94
+  Applicability: Active clean model; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.configuration
+  Value: clean
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.geometry_tier
+  Value: C-partially-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.reference_altitude_ft
+  Value: 39000.0
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_mach
+  Value: 0.78
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_reynolds_per_m
+  Value: 5121082.1
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: altitude=39000.0 ft; Mach=0.780000; ISA temperature and density
+END FIELD
+FIELD drag.span_efficiency_factor
+  Value: 0.943428
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.unresolved_fraction_of_resolved_drag
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.roughness_excrescence_fraction
+  Value: 0.09
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.wave_drag_model
+  Value: aerox-korn-lock-wave-v1
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_source_tier
+  Value: C-airfoil-class
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_technology_factor
+  Value: 0.95
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+  Inputs: wing.airfoil_class=supercritical; Korn factor 0.95 of the class from mason_2019_configuration_aerodynamics_drag (eq. 7-3) | torenbeek_2013_advanced_aircraft_design (section 10.6.4) | gur_mason_schetz_full_configuration_drag_2010
+END FIELD
+END DRAG MODEL

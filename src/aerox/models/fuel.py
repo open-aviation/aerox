@@ -17,6 +17,7 @@ import numpy as np
 from aerox import aero
 from aerox.aircraft import Aircraft, load_aircraft
 from .drag import DragExpression, build_drag_model
+from .thrust.rating import ICAO_COMBINED
 from .drag.expression import _reynolds_from_isa, isa_reynolds_per_m
 
 _ENGINE_DATA = Path(__file__).resolve().parents[1] / "data" / "engines"
@@ -73,7 +74,12 @@ def _calibrations() -> dict[tuple[str, str], dict[str, float]]:
 @cache
 def _engine_table() -> dict[str, dict[str, str]]:
     with (_ENGINE_DATA / "engines.csv").open(encoding="utf8", newline="") as f:
-        return {row["name"].upper(): row for row in csv.DictReader(f)}
+        table = {row["name"].upper(): row for row in csv.DictReader(f)}
+        for combined, variants in ICAO_COMBINED.items():
+            if combined.upper() in table:
+                for variant in variants:
+                    table.setdefault(variant.upper(), table[combined.upper()])
+        return table
 
 
 def _engine_family(engine: str) -> str | None:

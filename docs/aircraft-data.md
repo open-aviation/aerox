@@ -1,6 +1,6 @@
 # Aircraft data
 
-aerox has one YAML record per aircraft type, 150+ in total, grouped into
+aerox has one YAML record per aircraft type, 170+ in total, grouped into
 turbofan, turboprop, and piston aircraft.
 
 ## Load an aircraft
@@ -21,7 +21,26 @@ print(ac.engine.default)          # "CFM56-5B4"
 unknown code. To load a record from your own folder, pass `data_dir`. To build
 an aircraft from a dictionary, use `load_aircraft_from_dict`.
 
-A field that has no value in the record is `None`.
+A field that has no value in the record is `None`. The source notes distinguish
+certified limits from planning values and estimates. In particular,
+
+- `C919` and `AJ27` (COMAC C909, formerly ARJ21-700) represent standard-range
+  passenger aircraft. The drawings provide approximate tail control areas,
+  aileron and spoiler dimensions, and wing areas served by flaps and slats.
+  Flap and slat deflections remain unknown.
+- `E75S` represents the original E175 wing. The existing `E75L` record still
+  uses the short span, so comparisons of the two wingtip configurations
+  should wait for updated long-wing geometry.
+- `B778` and `B779` use preliminary 777X passenger planning data with the
+  wingtips extended. Only the outer spoiler group is measured. The drawings
+  leave the elevator area and slat extent unresolved. The GE9X engine
+  ratings come from a separate certificate.
+- The MD-80 series and MD-90 use representative Boeing planning weights.
+  Their root and tip chords describe equivalent trapezoids derived from area,
+  span and taper. The zero-flap setting with slats extended is distinct
+  from clean flight. The records give slat state without an assumed angle.
+- The Fokker 70 and 100 include 8°, 15°, 25° and 42° flap settings.
+  The F70 uses the F100 schedule as a family estimate.
 
 ## Record content
 
@@ -118,10 +137,14 @@ planning documents, which mark the panel ends in a rear view. These stations
 have an uncertainty of about 0.03. The `aileron` and `spoiler` groups are
 drawing and reference data only. The drag models do not use them.
 
-`sources/geometry/control-surface-cad-measurements.csv` lists the measured
-coordinates of each value. It also lists measured flap stations and published
-slat chord ratios that are not in the records, because the flap stations and
-the slatted area change the deployed drag.
+The measurement tables in `sources/geometry/` preserve the coordinates and
+drawing references. For example, `md-control-surfaces.csv` gives the CAD
+stations, hinge lines and projected tail polygons for the MD-80 and MD-90.
+The tail ratios include tabs and approximate small cutouts. The MD spoiler
+limits include the inboard ground spoiler and both flight spoilers.
+The field notes identify which observations enter the model. In particular,
+flap stations and the wing area served by each device can affect deployed
+drag even when clean drag stays the same.
 
 `src/aerox/data/engines/engines.csv` is a table of turbofan engines. Most
 turbofan names in `engine.options` match the `name` column of this table, but

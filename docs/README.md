@@ -1,7 +1,7 @@
 # aerox documentation
 
 aerox is an open aircraft performance library. It gives you aircraft data and
-performance models for 150+ aircraft types, built from open sources.
+performance models for 170+ aircraft types, built from open sources.
 
 ## Pages
 

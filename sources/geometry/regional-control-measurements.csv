@@ -1,0 +1,56 @@
+icao,source,figure,surface,measurement,"crop origin x,y in full page px","vertices x:y relative to crop or absolute readings (pdftoppm -scale-to 4080, x right y down)",value,unit
+E75S,embraer_e175_apm_2259_rev22,PDF p. 142 Fig. 9.1,elevator,gross,"(1160, 1680)",260:61 225:89 80:187 71:203 70:244 260:194,16996.5,px2
+E75S,embraer_e175_apm_2259_rev22,PDF p. 142 Fig. 9.1,elevator,moving,"(1160, 1680)",238:163 79:226 71:230 70:244 243:198,4344.0,px2
+E75S,embraer_e175_apm_2259_rev22,PDF p. 18 Fig. 2.1,rudder,gross,"(1720, 630)",144:342 177:294 361:83 384:69 449:69 382:353,45431.0,px2
+E75S,embraer_e175_apm_2259_rev22,PDF p. 18 Fig. 2.1,rudder,moving,"(1720, 630)",424:69 449:69 382:353 328:349 304:338,15190.0,px2
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,elevator,gross,"(2240, 1750)",38:261 154:83 164:78 209:72 159:261,15774.0,px2
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,elevator,moving,"(2240, 1750)",128:240 194:73 209:72 164:243,4365.0,px2
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,rudder,gross,"(2190, 660)",35:258 53:239 201:66 216:59 262:59 213:265,23790.5,px2
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,rudder,moving,"(2190, 660)",243:59 262:59 213:265 176:263 156:255,8106.0,px2
+CRJX,bombardier_crj1000_apm_csp_d020_r8,PDF p. 32 Fig. 1 sheet 2,elevator,gross,"(2120, 1080)",68:252 202:48 216:44 264:39 197:252,19520.5,px2
+CRJX,bombardier_crj1000_apm_csp_d020_r8,PDF p. 32 Fig. 1 sheet 2,elevator,moving,"(2120, 1080)",158:244 240:53 260:53 200:245,5972.0,px2
+CRJX,bombardier_crj1000_apm_csp_d020_r8,PDF p. 31 Fig. 1 sheet 1,rudder,gross,"(2160, 1920)",99:219 191:106 255:95 306:93 232:228,15426.5,px2
+CRJX,bombardier_crj1000_apm_csp_d020_r8,PDF p. 31 Fig. 1 sheet 1,rudder,moving,"(2160, 1920)",190:218 262:104 300:103 232:228 199:224,5176.0,px2
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,elevator,gross,"(2180, 1080)",51:294 84:86 96:78 185:82 181:294,24598.0,px2
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,elevator,moving,"(2180, 1080)",99:86 185:86 181:285 128:285 128:169 139:169 139:104 102:104,10725.0,px2
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,rudder,gross,"(1980, 2010)",52:303 220:31 239:23 339:43 400:66 301:317,60955.0,px2
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,rudder,moving,"(1980, 2010)",336:42 400:66 301:317 268:309 233:308,18604.0,px2
+DH8C,bombardier_q300_apm_psm_1_83_13,PDF p. 24 Fig. 2-3,elevator,gross,"(1250, 2630)",266:24 45:54 42:71 43:142 266:140,22743.0,px2
+DH8C,bombardier_q300_apm_psm_1_83_13,PDF p. 24 Fig. 2-3,elevator,moving,"(1250, 2630)",48:65 65:70 65:104 123:104 123:94 260:94 260:141 48:142,9940.5,px2
+DH8C,bombardier_q300_apm_psm_1_83_13,PDF p. 24 Fig. 2-3,rudder,gross,"(1850, 2830)",40:275 180:50 202:43 281:55 335:76 254:286,43507.0,px2
+DH8C,bombardier_q300_apm_psm_1_83_13,PDF p. 24 Fig. 2-3,rudder,moving,"(1850, 2830)",282:55 335:76 254:286 196:278,13226.5,px2
+F100,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,elevator,gross,"(800, 2610)",518:585 370:675 362:702 362:718 518:683,10530.0,px2
+F100,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,elevator,moving,"(800, 2610)",383:699 505:658 505:686 383:713,2562.0,px2
+F100,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,rudder,gross,"(1880, 3290)",82:145 185:32 202:26 238:47 276:56 221:149,13191.0,px2
+F100,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,rudder,moving,"(1880, 3290)",240:58 276:56 221:147 188:142,3099.0,px2
+F70,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,elevator,gross,"(800, 2610)",518:585 370:675 362:702 362:718 518:683,10530.0,px2
+F70,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,elevator,moving,"(800, 2610)",383:699 505:658 505:686 383:713,2562.0,px2
+F70,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,rudder,gross,"(1880, 3290)",82:145 185:32 202:26 238:47 276:56 221:149,13191.0,px2
+F70,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,rudder,moving,"(1880, 3290)",240:58 276:56 221:147 188:142,3099.0,px2
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,aileron,"y centre,semispan,inboard,outboard","(0, 0)","(2012, 667, 1537, 1425)","[0.712, 0.88]",eta
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,aileron,"y cut,LE,panel front,TE","(0, 0)","(1440, 1756, 1800, 1815)",0.2542,chord ratio
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,aileron,"y cut,LE,panel front,TE","(0, 0)","(1470, 1740, 1787, 1804)",0.2656,chord ratio
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,aileron,"y cut,LE,panel front,TE","(0, 0)","(1510, 1718, 1770, 1792)",0.2973,chord ratio
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,spoiler,"y centre,semispan,inboard,outboard","(0, 0)","(2012, 667, 1942, 1616)","[0.105, 0.594]",eta
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,spoiler,"y cut,LE,panel front,panel back,TE","(0, 0)","(1660, 1636, 1708, 1723, 1740)",0.1442,chord ratio
+E295,embraer_ejets_e2_apm_5824_r25,PDF p. 21 Fig. 2.2,spoiler,"y cut,LE,panel front,panel back,TE","(0, 0)","(1720, 1602, 1680, 1702, 1720)",0.1864,chord ratio
+CRJX,bombardier_crj1000_apm_csp_d020_r8,PDF p. 32 Fig. 1 sheet 2,aileron,"y centre,semispan,inboard,outboard","(0, 0)","(1331, 653, 929, 841)","[0.616, 0.75]",eta
+CRJX,bombardier_crj1000_apm_csp_d020_r8,PDF p. 32 Fig. 1 sheet 2,aileron,"y cut,LE,panel front,TE","(0, 0)","(860, 1530, 1594, 1627)",0.3402,chord ratio
+CRJX,bombardier_crj1000_apm_csp_d020_r8,PDF p. 32 Fig. 1 sheet 2,aileron,"y cut,LE,panel front,TE","(0, 0)","(880, 1518, 1586, 1621)",0.3398,chord ratio
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,aileron,"y centre,semispan,inboard,outboard","(0, 0)","(1374, 844, 702, 532)","[0.796, 0.998]",eta
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,aileron,"y cut,LE,panel front,TE","(0, 0)","(610, 1526, 1594, 1622)",0.2917,chord ratio
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,aileron,"y cut,LE,panel front,TE","(0, 0)","(650, 1523, 1594, 1624)",0.297,chord ratio
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,aileron,"y cut,LE,panel front,TE","(0, 0)","(685, 1518, 1593, 1626)",0.3056,chord ratio
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,spoiler,"y centre,semispan,inboard,outboard","(0, 0)","(1374, 844, 954, 702)","[0.498, 0.796]",eta
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,spoiler,"y cut,LE,panel front,panel back,TE","(0, 0)","(760, 1512, 1594, 1613, 1630)",0.161,chord ratio
+DH8B,bombardier_q200_apm_psm_1_82_13,PDF p. 16 Fig. 2-3,spoiler,"y cut,LE,panel front,panel back,TE","(0, 0)","(860, 1504, 1598, 1616, 1635)",0.1374,chord ratio
+DH8C,bombardier_q300_apm_psm_1_83_13,PDF p. 24 Fig. 2-3,aileron,"x centre,semispan,inboard,outboard","(0, 0)","(1521.5, 711.5, 2043, 2232)","[0.733, 0.999]",eta
+DH8C,bombardier_q300_apm_psm_1_83_13,PDF p. 24 Fig. 2-3,aileron,"x cut,LE,panel front,TE","(0, 0)","(2110, 2035, 2086, 2108)",0.3014,chord ratio
+DH8C,bombardier_q300_apm_psm_1_83_13,PDF p. 24 Fig. 2-3,aileron,"x cut,LE,panel front,TE","(0, 0)","(2160, 2040, 2086, 2106)",0.303,chord ratio
+DH8C,bombardier_q300_apm_psm_1_83_13,PDF p. 24 Fig. 2-3,spoiler,"x centre,semispan,inboard,outboard","(0, 0)","(1521.5, 711.5, 1848, 2043)","[0.459, 0.733]",eta
+DH8C,bombardier_q300_apm_psm_1_83_13,PDF p. 24 Fig. 2-3,spoiler,"x cut,LE,panel front,panel back,TE","(0, 0)","(1970, 2022, 2088, 2102, 2116)",0.1489,chord ratio
+DH8C,bombardier_q300_apm_psm_1_83_13,PDF p. 24 Fig. 2-3,spoiler,"x cut,LE,panel front,panel back,TE","(0, 0)","(2010, 2026, 2086, 2100, 2114)",0.1591,chord ratio
+F100,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,aileron,"x centre,semispan,inboard,outboard","(0, 0)","(1314, 432, 1050, 915)","[0.611, 0.924]",eta
+F100,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,spoiler,"x centre,semispan,inboard,outboard","(0, 0)","(1314, 432, 1252, 1115)","[0.144, 0.461]",eta
+F70,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,aileron,"x centre,semispan,inboard,outboard","(0, 0)","(1314, 432, 1050, 915)","[0.611, 0.924]",eta
+F70,shk_rl_2017_03e_fig2,PDF p. 14 Fig. 2,spoiler,"x centre,semispan,inboard,outboard","(0, 0)","(1314, 432, 1252, 1115)","[0.144, 0.461]",eta

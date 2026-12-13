@@ -1,0 +1,791 @@
+AEROX AIRCRAFT SOURCE NOTES
+Aircraft: Embraer E175 short wing
+ICAO: E75S
+Last reviewed: 2026-12-13
+Source ledger: sources/sources.yml
+
+TYPE-CERTIFICATE AND LIMIT PARAMETERS
+
+FIELD certification.model
+  Value: ERJ 170-200 STD
+  Unit: -
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+END FIELD
+
+FIELD certification.authority
+  Value: FAA
+  Unit: -
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+END FIELD
+
+FIELD certification.type_certificate
+  Value: FAA A56NM
+  Unit: -
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+END FIELD
+
+FIELD certification.issue
+  Value: Revision 10
+  Unit: -
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+END FIELD
+
+FIELD certification.issue_date
+  Value: 2015-06-26
+  Unit: -
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+END FIELD
+
+FIELD mtow
+  Value: 37500
+  Unit: kg
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Basic STD weight schedule before optional weight modifications.
+END FIELD
+
+FIELD mlw
+  Value: 34000
+  Unit: kg
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Basic STD weight schedule before optional weight modifications.
+END FIELD
+
+FIELD mzfw
+  Value: 31700
+  Unit: kg
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Basic STD weight schedule before optional weight modifications.
+END FIELD
+
+FIELD ceiling
+  Value: 41000
+  Unit: ft
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Maximum operating pressure altitude.
+END FIELD
+
+FIELD pax.max
+  Value: 88
+  Unit: passengers
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Maximum certified seating, subject to exit arrangement and approved layout.
+END FIELD
+
+FIELD engine.type
+  Value: turbofan
+  Unit: -
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.mount
+  Value: wing
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.number
+  Value: 2
+  Unit: -
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.default
+  Value: CF34-8E5
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.options
+  Value: ['CF34-8E5', 'CF34-8E5A1']
+  Unit: -
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD fuselage.length
+  Value: 31.68
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: embraer_e175_apm_2259_rev22
+  Document title: Embraer 175 Airport Planning Manual
+  Page or section: Sections 2.2.1 and 2.2.3, pre-mod SB 170-57-0058
+  Applicability: ERJ 170-200 STD
+END FIELD
+
+FIELD vmo
+  Value: 320
+  Unit: kt
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Inherited from -100 via sections II and V. MAC 3194 mm / 1000. VMO 320 KIAS from 10,000 to 28,887 ft.
+END FIELD
+
+FIELD mmo
+  Value: 0.82
+  Unit: Mach
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Inherited from -100 via sections II and V. MAC 3194 mm / 1000. VMO 320 KIAS from 10,000 to 28,887 ft.
+END FIELD
+
+FIELD mfc
+  Value: 11625
+  Unit: L
+  Status: manufacturer-published-planning
+  Source: embraer_e175_apm_2259_rev22
+  Document title: Embraer 175 Airport Planning Manual
+  Page or section: Section 2, pp. 2–3
+  Applicability: ERJ 170-200 STD
+  Notes: Original winglet aircraft, usable fuel for standard configuration.
+END FIELD
+
+WING AND TAIL GEOMETRY
+
+FIELD wing.area
+  Value: 72.72
+  Unit: m2
+  Status: manufacturer-published-planning
+  Source: embraer_e175_apm_2259_rev22
+  Document title: Embraer 175 Airport Planning Manual
+  Page or section: Sections 2.2.1 and 2.2.3, pre-mod SB 170-57-0058
+  Applicability: ERJ 170-200 STD
+END FIELD
+
+FIELD wing.span
+  Value: 26.0
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: embraer_e175_apm_2259_rev22
+  Document title: Embraer 175 Airport Planning Manual
+  Page or section: Sections 2.2.1 and 2.2.3, pre-mod SB 170-57-0058
+  Applicability: ERJ 170-200 STD
+END FIELD
+
+FIELD wing.mac
+  Value: 3.194
+  Unit: m
+  Status: certified-published
+  Source: faa_a56nm_rev_10
+  Source URL: https://web.archive.org/web/20161115140823/http://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/a9b8ba4752766df286257e70006898ff/$FILE/A56NM_Rev_10.pdf
+  Document title: FAA Type Certificate Data Sheet A56NM, Embraer ERJ 170, Revision 10
+  Page or section: Sections I, II and V, pp. 1–5, ERJ 170-200 STD
+  Applicability: ERJ 170-200 STD
+  Notes: Inherited from -100 via sections II and V. MAC 3194 mm / 1000. VMO 320 KIAS from 10,000 to 28,887 ft.
+END FIELD
+
+FIELD wing.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD wing.t/c
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD wing.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD wing.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD wing.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD wing.aspect_ratio
+  Value: 9.29593
+  Unit: nondimensional
+  Status: calculated-from-published-inputs
+  Source: embraer_e175_apm_2259_rev22
+  Formula: span^2 / area
+  Inputs: span=26.0 m; area=72.72 m2
+END FIELD
+
+FIELD wing.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD wing.airfoil_class
+  Value: null
+  Unit: class
+  Status: unresolved
+  Source: -
+  Reason unavailable: No source gives the airfoil generation; the wave drag model uses the default technology factor.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD horizontal_tail.area
+  Value: 23.25
+  Unit: m2
+  Status: manufacturer-published-planning
+  Source: embraer_e175_apm_2259_rev22
+  Document title: Embraer 175 Airport Planning Manual
+  Page or section: Section 2, pp. 2–3
+  Applicability: ERJ 170-200 STD
+  Notes: Original winglet aircraft, usable fuel for standard configuration.
+END FIELD
+
+FIELD horizontal_tail.span
+  Value: 10.0
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: embraer_e175_apm_2259_rev22
+  Document title: Embraer 175 Airport Planning Manual
+  Page or section: Section 2, pp. 2–3
+  Applicability: ERJ 170-200 STD
+  Notes: Original winglet aircraft, usable fuel for standard configuration.
+END FIELD
+
+FIELD horizontal_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD horizontal_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD horizontal_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD horizontal_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD horizontal_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD horizontal_tail.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD horizontal_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD horizontal_tail.elevator_area_ratio
+  Value: 0.26
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: embraer_e175_apm_2259_rev22
+  Document title: Embraer 175 Airport Planning Manual
+  Page or section: PDF p. 142 Fig. 9.1
+  Formula: Projected control polygon / gross tail polygon, including the control. Shoelace areas.
+  Inputs: 4344 / 16996.5 px², one half in plan view, outline extended to centreline.
+  Applicability: E75S
+  Uncertainty: Approx. ±0.05, affected by hinge line, root closure and tip detail. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+FIELD vertical_tail.area
+  Value: 16.2
+  Unit: m2
+  Status: manufacturer-published-planning
+  Source: embraer_e175_apm_2259_rev22
+  Document title: Embraer 175 Airport Planning Manual
+  Page or section: Section 2, pp. 2–3
+  Applicability: ERJ 170-200 STD
+  Notes: Original winglet aircraft, usable fuel for standard configuration.
+END FIELD
+
+FIELD vertical_tail.height
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD vertical_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD vertical_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD vertical_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD vertical_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD vertical_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD vertical_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a56nm_rev_10
+END FIELD
+
+FIELD vertical_tail.rudder_area_ratio
+  Value: 0.33
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: embraer_e175_apm_2259_rev22
+  Document title: Embraer 175 Airport Planning Manual
+  Page or section: PDF p. 18 Fig. 2.1
+  Formula: Projected control polygon / gross tail polygon, including the control. Shoelace areas.
+  Inputs: 15190 / 45431 px², side view, main fin above fuselage, excluding dorsal fairing.
+  Applicability: E75S
+  Uncertainty: Approx. ±0.05, affected by hinge line, root closure and tip detail. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: double-slotted
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: same table (ERJ 170-200 covered by A56NM)
+  Notes: trailing-edge flap type Reported configuration: double-slotted (main/aft flap elements listed for each detent).
+END FIELD
+
+FIELD flaps.settings.1.flap_angle_deg
+  Value: 4.9
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the inboard main element from inboard main/aft 4.9/7.3; outboard main/aft 4.5/7.4.
+END FIELD
+
+FIELD flaps.settings.1.slat_angle_deg
+  Value: 15.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the outboard slat angle from 12/15 (slat 1 / slats 2-4).
+END FIELD
+
+FIELD flaps.settings.2.flap_angle_deg
+  Value: 9.7
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the inboard main element from inboard main/aft 9.7/9.2; outboard main/aft 9.2/10.2.
+END FIELD
+
+FIELD flaps.settings.2.slat_angle_deg
+  Value: 15.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the outboard slat angle from 12/15 (slat 1 / slats 2-4).
+END FIELD
+
+FIELD flaps.settings.3.flap_angle_deg
+  Value: 19.6
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the inboard main element from inboard main/aft 19.6/11.8; outboard main/aft 19.3/13.3.
+END FIELD
+
+FIELD flaps.settings.3.slat_angle_deg
+  Value: 15.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the outboard slat angle from 12/15 (slat 1 / slats 2-4).
+END FIELD
+
+FIELD flaps.settings.4.flap_angle_deg
+  Value: 19.6
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the inboard main element from inboard main/aft 19.6/11.8; outboard main/aft 19.3/13.3.
+END FIELD
+
+FIELD flaps.settings.4.slat_angle_deg
+  Value: 25.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the outboard slat angle from 20/25 (slat 1 / slats 2-4).
+END FIELD
+
+FIELD flaps.settings.5.flap_angle_deg
+  Value: 19.6
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the inboard main element from inboard main/aft 19.6/11.8; outboard main/aft 19.3/13.3.
+END FIELD
+
+FIELD flaps.settings.5.slat_angle_deg
+  Value: 25.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the outboard slat angle from 20/25 (slat 1 / slats 2-4).
+END FIELD
+
+FIELD flaps.settings.FULL.flap_angle_deg
+  Value: 34.5
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the inboard main element from inboard main/aft 34.5/13.8; outboard main/aft 34.2/15.3.
+END FIELD
+
+FIELD flaps.settings.FULL.slat_angle_deg
+  Value: 25.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a56nm_rev_10
+  Page or section: Control surface movements, flap and slat detent table, p.4
+  Applicability: ERJ 170-100/-200
+  Notes: deflections in streamwise planes; aft relative to main Selected the outboard slat angle from 20/25 (slat 1 / slats 2-4).
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.755, 0.933]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e170_apm_1346_rev27
+  Page or section: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view, aileron hinge-line end and outboard end (vector paths 2040, 2039, 2037)
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: y=328.03 and 304.54 pt; centreline y=427.716 pt; tips y=295.635/559.797 pt; semi-span 132.08 pt
+  Uncertainty: +/-0.015
+  Notes: The trailing-edge corner gives 0.743 for the inboard end. Measured on the vector drawing; rows E170 in sources/geometry/control-surface-cad-measurements.csv. The E175 APM 2259 Revision 22 (embraer_e175_apm_2259_rev22) page 18 has the same wing drawing; sister-subtype fill from the E170 drawing.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.27
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e170_apm_1346_rev27
+  Page or section: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view, aileron path 2040
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 0.269, 0.268, 0.267 at y=307, 317 and 327 pt
+  Uncertainty: +/-0.03
+  Notes: Visible panel aft of the hinge line. Measured on the vector drawing; rows E170 in sources/geometry/control-surface-cad-measurements.csv. The E175 APM 2259 Revision 22 (embraer_e175_apm_2259_rev22) page 18 has the same wing drawing; sister-subtype fill from the E170 drawing.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.116, 0.621]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e170_apm_1346_rev27
+  Page or section: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view, inboard end of the innermost spoiler (1957, at the fuselage side) and outboard end of the outermost spoiler (2051)
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the top view
+  Inputs: y=412.38 and 345.74 pt; centreline y=427.716 pt; tips y=295.635/559.797 pt; semi-span 132.08 pt
+  Uncertainty: +/-0.01
+  Notes: Five panels per wing; the limits cover all panels. Measured on the vector drawing; rows E170 in sources/geometry/control-surface-cad-measurements.csv. The E175 APM 2259 Revision 22 (embraer_e175_apm_2259_rev22) page 18 has the same wing drawing; sister-subtype fill from the E170 drawing.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.19
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_e170_apm_1346_rev27
+  Page or section: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view
+  Formula: (spoiler trailing edge - spoiler leading edge) / local wing chord, in the stream direction
+  Inputs: 0.191, 0.187, 0.183 on the outboard panels
+  Uncertainty: +/-0.03
+  Notes: Outboard panels. The inboard panel has a chord ratio of about 0.10. Measured on the vector drawing; rows E170 in sources/geometry/control-surface-cad-measurements.csv. The E175 APM 2259 Revision 22 (embraer_e175_apm_2259_rev22) page 18 has the same wing drawing; sister-subtype fill from the E170 drawing.
+END FIELD
+
+DRAG MODEL
+  Active aerox physical drag model and reference-condition polar snapshot.
+  Scaled or substituted geometry fields: wing.t/c, wing.sweep, fuselage.width, fuselage.height, horizontal_tail.mac, vertical_tail.mac, wing.root_chord, horizontal_tail.sweep, vertical_tail.sweep, engine.fan_diameter, engine.nacelle_max_diameter, engine.nacelle_length
+
+FIELD drag.model
+  Value: aerox-geometry-drag-v2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: configuration=clean; tier=D-class-scaled; confidence=low; e_span=0.9450; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
+  Zero-lift terms at reference (drag counts): wing=54.85; fuselage=76.16; horizontal_tail=23.56; vertical_tail=15.69; nacelles=10.85; pylons=1.67; fuselage_upsweep=6.17; control_surface_gaps=1.35; nacelle_base=2.49; roughness_excrescence=17.35
+  Applicability: Active clean model; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.configuration
+  Value: clean
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.geometry_tier
+  Value: D-class-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.reference_altitude_ft
+  Value: 41000.0
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_mach
+  Value: 0.78
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_reynolds_per_m
+  Value: 4651723.9
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: altitude=41000.0 ft; Mach=0.780000; ISA temperature and density
+END FIELD
+FIELD drag.span_efficiency_factor
+  Value: 0.945044
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.unresolved_fraction_of_resolved_drag
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.roughness_excrescence_fraction
+  Value: 0.09
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.wave_drag_model
+  Value: aerox-korn-lock-wave-v1
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_source_tier
+  Value: D-class-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_technology_factor
+  Value: 0.95
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+END DRAG MODEL

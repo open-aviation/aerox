@@ -1,0 +1,140 @@
+aircraft: Bombardier CRJ1000
+icao: CRJX
+iata: null
+subtypes: null
+certification:
+  model: CL-600-2E25
+  authority: EASA
+  type_certificate: EASA.IM.A.673
+  issue: Issue 3.0
+  issue_date: '2023-09-18'
+mtow: 41640
+mlw: 36968
+mzfw: 35153
+minimum_weight: null
+oew: null
+mfc: 11117
+vmo: 330
+mmo: null
+ceiling: 41000
+icao_wtc: null
+eu_wtc: null
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: 104
+  high: null
+  low: null
+fuselage:
+  length: 39.1
+  height: null
+  width: 2.7
+wing:
+  area: 77.4
+  span: 26.2
+  mac: 3.48
+  sweep: null
+  t/c: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  aspect_ratio: 8.868734
+  dihedral: null
+  airfoil_class: null
+horizontal_tail:
+  area: null
+  span: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  dihedral: null
+  arm: null
+  elevator_area_ratio: 0.31
+vertical_tail:
+  area: null
+  height: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  arm: null
+  rudder_area_ratio: 0.34
+flaps:
+  type: null
+  area: null
+  eta_inboard: null
+  eta_outboard: null
+  flapped_area_ratio: null
+  chord_ratio: null
+  slatted_area_ratio: null
+  settings:
+    flaps 1:
+      flap_angle_deg: 1.0
+      slat_angle_deg: null
+    flaps 8:
+      flap_angle_deg: 8.0
+      slat_angle_deg: null
+    flaps 20:
+      flap_angle_deg: 20.0
+      slat_angle_deg: null
+    flaps 30:
+      flap_angle_deg: 30.0
+      slat_angle_deg: null
+    flaps 45:
+      flap_angle_deg: 45.0
+      slat_angle_deg: null
+      slats_extended: true
+aileron:
+  span_limits:
+  - 0.616
+  - 0.75
+  chord_ratio: 0.34
+engine:
+  type: turbofan
+  mount: rear fuselage
+  number: 2
+  default: CF34-8C5
+  options:
+  - CF34-8C5
+  - CF34-8C5A1
+  - CF34-8C5A2
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: D-class-scaled
+  confidence: low
+  reference_altitude_ft: 41000.0
+  reference_mach: 0.78
+  reference_reynolds_per_m: 4651723.9
+  span_efficiency_factor: 0.932634
+  unresolved_fraction_of_resolved_drag: null
+  roughness_excrescence_fraction: 0.09
+  wave_drag_model: aerox-korn-lock-wave-v1
+  wave_drag_source_tier: D-class-scaled
+  wave_drag_confidence: low
+  wave_drag_technology_factor: 0.95
+kinematic:
+  takeoff_distance_m: null
+  takeoff_v2: null
+  climb_to_fl50_ias: null
+  climb_to_fl50_vs: null
+  climb_to_fl150_ias: null
+  climb_to_fl150_vs: null
+  climb_to_fl240_ias: null
+  climb_to_fl240_vs: null
+  mach_climb_mach: null
+  mach_climb_vs: null
+  cruise_mach: 0.78
+  cruise_range_nm: null
+  cruise_tas: 447
+  descent_to_fl240_mach: null
+  descent_to_fl240_vs: null
+  descent_to_fl100_ias: null
+  descent_to_fl100_vs: null
+  approach_ias: null
+  approach_vs: null
+  landing_distance_m: null
+  landing_ias: null

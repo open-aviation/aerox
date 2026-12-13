@@ -43,7 +43,7 @@ def test_constants():
 @pytest.mark.parametrize("code, aircraft, model", WAVE_MODELS, ids=lambda v: v)
 def test_term_is_zero_up_to_the_cruise_mach_and_cubic_above(code, aircraft, model):
     cruise = float(aircraft.drag.reference_mach)
-    onset = max(cruise, float(aircraft.mmo) - G)
+    onset = cruise if aircraft.mmo is None else max(cruise, aircraft.mmo - G)
     assert model.drag_rise_onset_mach == pytest.approx(onset, abs=1e-12)
     assert model.expression().drag_rise_onset_mach == model.drag_rise_onset_mach
 

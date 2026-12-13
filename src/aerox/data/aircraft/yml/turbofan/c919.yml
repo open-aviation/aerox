@@ -1,0 +1,127 @@
+aircraft: COMAC C919
+icao: C919
+iata: null
+subtypes: null
+certification:
+  model: C919
+  authority: Civil Aviation Administration of China
+  type_certificate: TC0066A
+  issue: null
+  issue_date: null
+mtow: 75100
+mlw: 67800
+mzfw: 64600
+minimum_weight: null
+oew: 45700
+mfc: 24917
+vmo: 350
+mmo: 0.82
+ceiling: 39800
+icao_wtc: medium
+eu_wtc: null
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: 174
+  high: 174
+  low: 158
+fuselage:
+  length: 38.9
+  height: 4.15
+  width: 3.96
+wing:
+  area: 129.15
+  span: 35.8
+  mac: null
+  sweep: 25
+  t/c: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  aspect_ratio: 9.923655
+  dihedral: null
+  airfoil_class: supercritical
+horizontal_tail:
+  area: null
+  span: 12.6
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  dihedral: null
+  arm: null
+  elevator_area_ratio: 0.27
+vertical_tail:
+  area: null
+  height: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  arm: null
+  rudder_area_ratio: 0.34
+flaps:
+  type: single-slotted
+  area: null
+  eta_inboard: 0.11
+  eta_outboard: 0.758
+  flapped_area_ratio: 0.68
+  chord_ratio: null
+  slatted_area_ratio: 0.69
+  settings: null
+aileron:
+  span_limits:
+  - 0.758
+  - 0.923
+  chord_ratio: 0.24
+spoiler:
+  span_limits:
+  - 0.254
+  - 0.74
+  chord_ratio: 0.2
+engine:
+  type: turbofan
+  mount: wing
+  number: 2
+  default: LEAP-1C28
+  options:
+  - LEAP-1C28
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: C-partially-scaled
+  confidence: low
+  reference_altitude_ft: 39703.4
+  reference_mach: 0.785
+  reference_reynolds_per_m: 4982582.3
+  span_efficiency_factor: 0.948343
+  unresolved_fraction_of_resolved_drag: null
+  roughness_excrescence_fraction: 0.09
+  wave_drag_model: aerox-korn-lock-wave-v1
+  wave_drag_source_tier: C-airfoil-class
+  wave_drag_confidence: low
+  wave_drag_technology_factor: 0.95
+kinematic:
+  takeoff_distance_m: null
+  takeoff_v2: null
+  climb_to_fl50_ias: null
+  climb_to_fl50_vs: null
+  climb_to_fl150_ias: null
+  climb_to_fl150_vs: null
+  climb_to_fl240_ias: null
+  climb_to_fl240_vs: null
+  mach_climb_mach: null
+  mach_climb_vs: null
+  cruise_mach: 0.785
+  cruise_range_nm: 2200
+  cruise_tas: null
+  descent_to_fl240_mach: null
+  descent_to_fl240_vs: null
+  descent_to_fl100_ias: null
+  descent_to_fl100_vs: null
+  approach_ias: null
+  approach_vs: null
+  landing_distance_m: null
+  landing_ias: null

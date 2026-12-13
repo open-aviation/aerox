@@ -1,0 +1,145 @@
+aircraft: Boeing 737-600
+icao: B736
+iata: null
+subtypes: null
+certification:
+  model: 737-600
+  authority: EASA
+  type_certificate: EASA.IM.A.120
+  issue: '30'
+  issue_date: '2026-10-28'
+mtow: 65997
+mlw: 54657
+mzfw: 51709
+minimum_weight: null
+oew: 36378
+mfc: 26024
+vmo: null
+mmo: null
+ceiling: 41000
+icao_wtc: medium
+eu_wtc: upper medium
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: 145
+  high: null
+  low: null
+fuselage:
+  length: 31.24
+  height: 3.76
+  width: 3.76
+wing:
+  area: 124.6
+  span: 34.32
+  mac: 4.17
+  sweep: 25
+  t/c: 0.112
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  aspect_ratio: 9.453149
+  dihedral: null
+  airfoil_class: supercritical
+horizontal_tail:
+  area: null
+  span: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  dihedral: null
+  arm: null
+  elevator_area_ratio: 0.22
+vertical_tail:
+  area: null
+  height: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  arm: null
+  rudder_area_ratio: 0.27
+flaps:
+  type: double-slotted
+  area: null
+  eta_inboard: null
+  eta_outboard: 0.599
+  flapped_area_ratio: null
+  chord_ratio: null
+  slatted_area_ratio: null
+  settings: null
+  lever_positions:
+  - UP
+  - '1'
+  - '2'
+  - '5'
+  - '10'
+  - '15'
+  - '25'
+  - '30'
+  - '40'
+aileron:
+  span_limits:
+  - 0.617
+  - 0.823
+  chord_ratio: 0.19
+spoiler:
+  span_limits:
+  - 0.128
+  - 0.609
+  chord_ratio: 0.17
+engine:
+  type: turbofan
+  mount: wing
+  number: 2
+  default: CFM56-7B22
+  options:
+  - CFM56-7B22
+  - CFM56-7B18/3
+  - CFM56-7B20
+  - CFM56-7B20/2
+  - CFM56-7B20/3
+  - CFM56-7B20E
+  - CFM56-7B22/2
+  - CFM56-7B22/3
+  - CFM56-7B22E
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: B-observed-core-scaled-tails
+  confidence: medium-low
+  reference_altitude_ft: 41000.0
+  reference_mach: 0.78
+  reference_reynolds_per_m: 4651723.9
+  span_efficiency_factor: 0.948762
+  unresolved_fraction_of_resolved_drag: null
+  roughness_excrescence_fraction: 0.09
+  wave_drag_model: aerox-korn-lock-wave-v1
+  wave_drag_source_tier: C-airfoil-class
+  wave_drag_confidence: low
+  wave_drag_technology_factor: 0.95
+kinematic:
+  takeoff_distance_m: 1900
+  takeoff_v2: 135
+  climb_to_fl50_ias: 185
+  climb_to_fl50_vs: 3000
+  climb_to_fl150_ias: 250
+  climb_to_fl150_vs: 2500
+  climb_to_fl240_ias: 250
+  climb_to_fl240_vs: 2000
+  mach_climb_mach: 0.72
+  mach_climb_vs: 1500
+  cruise_mach: 0.78
+  cruise_range_nm: 3200
+  cruise_tas: 460
+  descent_to_fl240_mach: 0.78
+  descent_to_fl240_vs: 1000
+  descent_to_fl100_ias: 280
+  descent_to_fl100_vs: 3500
+  approach_ias: 250
+  approach_vs: 1500
+  landing_distance_m: 1300
+  landing_ias: 130

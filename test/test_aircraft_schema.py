@@ -224,8 +224,12 @@ def test_airbus_subtypes_are_populated_and_boeing_subtypes_are_null(records):
         "A321",
         "A332",
         "A333",
+        "A338",
         "A339",
+        "A342",
         "A343",
+        "A345",
+        "A346",
         "A359",
         "A35K",
         "A388",
@@ -251,9 +255,28 @@ def test_every_aircraft_has_one_short_plain_text_source_note(records):
         assert text.startswith("AEROX AIRCRAFT SOURCE NOTES\n")
         assert '{"' not in text
         original_sections = render_high_lift_section({"flaps": {}}, text, {})
-        # The control-surface section is new, like the high-lift section.
-        before, after = _split_source_section(original_sections, "CONTROL SURFACES")
-        assert len((before + after).splitlines()) < 670
+        # Optional per-field evidence grows with the number of published values.
+        for section in ("INDICATIVE KINEMATICS", "CONTROL SURFACES"):
+            before, after = _split_source_section(original_sections, section)
+            original_sections = before + after
+        assert len(original_sections.splitlines()) < 670
+
+
+def test_indicative_kinematics_match_source_notes(records):
+    ledger = yaml.safe_load(Path("sources/sources.yml").read_text())["sources"]
+    source_ids = {record["id"] for record in ledger}
+    for path, document in records:
+        text = (
+            SOURCE_ROOT / path.parent.name / path.with_suffix(".txt").name
+        ).read_text()
+        if "INDICATIVE KINEMATICS\n" not in text:
+            continue
+        fields = parse_source_notes(text)["fields"]
+        for key, value in document["kinematic"].items():
+            if value is not None and key != "limitations":
+                field = fields[f"kinematic.{key}"]
+                assert float(field["value"]) == pytest.approx(value), path
+                assert field["source"] in source_ids, path
 
 
 def test_high_lift_fields_have_source_notes_and_registered_documents(records):

@@ -1,0 +1,143 @@
+aircraft: Airbus A340-500
+icao: A345
+iata: null
+subtypes:
+- A340-541: Trent 553-61
+certification:
+  model: A340-541
+  authority: EASA
+  type_certificate: EASA.A.015
+  issue: '28'
+  issue_date: '2026-01-15'
+mtow: 380000
+mlw: 246000
+mzfw: 232000
+minimum_weight: null
+oew: 168000
+mfc: 223210
+vmo: 330
+mmo: 0.86
+ceiling: 41450
+icao_wtc: heavy
+eu_wtc: upper heavy
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: 375
+  high: null
+  low: null
+fuselage:
+  length: 67.33
+  height: 5.64
+  width: 5.64
+wing:
+  area: 437.3
+  span: 63.45
+  mac: 8.37
+  sweep: 31.1
+  t/c: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  aspect_ratio: 9.206271
+  dihedral: null
+  airfoil_class: null
+horizontal_tail:
+  area: null
+  span: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  dihedral: null
+  arm: null
+  elevator_area_ratio: 0.3
+vertical_tail:
+  area: null
+  height: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  arm: null
+  rudder_area_ratio: 0.33
+flaps:
+  type: null
+  area: null
+  eta_inboard: 0.094
+  eta_outboard: 0.613
+  flapped_area_ratio: null
+  chord_ratio: null
+  slatted_area_ratio: null
+  settings:
+    CONF 1:
+      slat_angle_deg: 20.0
+      flap_angle_deg: 0.0
+    CONF 1+F:
+      slat_angle_deg: 20.0
+      flap_angle_deg: 17.0
+    CONF 2:
+      slat_angle_deg: 23.0
+      flap_angle_deg: 22.0
+    CONF 3:
+      slat_angle_deg: 23.0
+      flap_angle_deg: 29.0
+    CONF FULL:
+      slat_angle_deg: 23.0
+      flap_angle_deg: 34.0
+aileron:
+  span_limits:
+  - 0.602
+  - 0.893
+  chord_ratio: 0.2
+spoiler:
+  span_limits:
+  - 0.125
+  - 0.663
+  chord_ratio: 0.1
+engine:
+  type: turbofan
+  mount: wing
+  number: 4
+  default: Trent 553-61
+  options:
+  - Trent 553-61
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: C-partially-scaled
+  confidence: low
+  reference_altitude_ft: 33123.0
+  reference_mach: 0.82
+  reference_reynolds_per_m: 6877483.4
+  span_efficiency_factor: 0.956204
+  unresolved_fraction_of_resolved_drag: null
+  roughness_excrescence_fraction: 0.09
+  wave_drag_model: aerox-korn-lock-wave-v1
+  wave_drag_source_tier: D-class-scaled
+  wave_drag_confidence: low
+  wave_drag_technology_factor: 0.95
+kinematic:
+  takeoff_distance_m: 3200
+  takeoff_v2: 145
+  climb_to_fl50_ias: 175
+  climb_to_fl50_vs: 1500
+  climb_to_fl150_ias: 290
+  climb_to_fl150_vs: 1200
+  climb_to_fl240_ias: 290
+  climb_to_fl240_vs: 1000
+  mach_climb_mach: 0.81
+  mach_climb_vs: 600
+  cruise_mach: 0.82
+  cruise_range_nm: 8800
+  cruise_tas: 480
+  descent_to_fl240_mach: 0.81
+  descent_to_fl240_vs: 1000
+  descent_to_fl100_ias: 290
+  descent_to_fl100_vs: 2000
+  approach_ias: 250
+  approach_vs: 1500
+  landing_distance_m: 1920
+  landing_ias: 155

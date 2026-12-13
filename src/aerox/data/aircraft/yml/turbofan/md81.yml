@@ -1,0 +1,151 @@
+aircraft: McDonnell Douglas MD-81
+icao: MD81
+iata: null
+subtypes: null
+certification:
+  model: DC-9-81
+  authority: FAA
+  type_certificate: A6WE
+  issue: '30'
+  issue_date: '2014-03-25'
+mtow: 63504
+mlw: 58061
+mzfw: 53525
+minimum_weight: null
+oew: 35330
+mfc: 22129
+vmo: 340
+mmo: 0.84
+ceiling: 37000
+icao_wtc: null
+eu_wtc: null
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: 172
+  high: null
+  low: null
+fuselage:
+  length: 41.58
+  height: 3.61
+  width: 3.61
+wing:
+  area: 112.3
+  span: 32.87
+  mac: 4.0259
+  sweep: 24.5
+  t/c: 0.11
+  root_chord: 5.7179736
+  tip_chord: 1.1150048
+  taper_ratio: 0.195
+  aspect_ratio: 9.620988
+  dihedral: null
+  airfoil_class: null
+horizontal_tail:
+  area: 29.17
+  span: 12.25
+  mac: null
+  root_chord: 3.5807887
+  tip_chord: 1.1816603
+  taper_ratio: 0.33
+  sweep: 30
+  dihedral: null
+  arm: 18
+  elevator_area_ratio: 0.375
+vertical_tail:
+  area: 15.6
+  height: 4.1
+  mac: null
+  root_chord: 4.4579708
+  tip_chord: 3.1517853
+  taper_ratio: 0.707
+  sweep: 42
+  arm: 15.7
+  rudder_area_ratio: 0.388
+flaps:
+  type: double-slotted
+  area: null
+  eta_inboard: 0.102
+  eta_outboard: 0.64
+  flapped_area_ratio: 0.662
+  chord_ratio: null
+  slatted_area_ratio: 0.843
+  settings:
+    '0':
+      flap_angle_deg: 0.0
+      slat_angle_deg: null
+      slats_extended: true
+    '11':
+      flap_angle_deg: 11.0
+      slat_angle_deg: null
+      slats_extended: true
+    '15':
+      flap_angle_deg: 15.0
+      slat_angle_deg: null
+      slats_extended: true
+    '28':
+      flap_angle_deg: 28.0
+      slat_angle_deg: null
+      slats_extended: true
+    '40':
+      flap_angle_deg: 40.0
+      slat_angle_deg: null
+      slats_extended: true
+aileron:
+  span_limits:
+  - 0.64
+  - 0.846
+  chord_ratio: 0.26
+spoiler:
+  span_limits:
+  - 0.17
+  - 0.605
+  chord_ratio: null
+engine:
+  type: turbofan
+  mount: rear
+  number: 2
+  default: JT8D-209
+  options:
+  - JT8D-209
+  - JT8D-217
+  - JT8D-217A
+  - JT8D-217C
+  - JT8D-219
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: B-observed-core-scaled-tails
+  confidence: medium-low
+  reference_altitude_ft: 37000.0
+  reference_mach: 0.762
+  reference_reynolds_per_m: 5507695.4
+  span_efficiency_factor: 0.948655
+  unresolved_fraction_of_resolved_drag: null
+  roughness_excrescence_fraction: 0.09
+  wave_drag_model: aerox-korn-lock-wave-v1
+  wave_drag_source_tier: D-class-scaled
+  wave_drag_confidence: low
+  wave_drag_technology_factor: 0.95
+kinematic:
+  takeoff_distance_m: null
+  takeoff_v2: null
+  climb_to_fl50_ias: null
+  climb_to_fl50_vs: null
+  climb_to_fl150_ias: null
+  climb_to_fl150_vs: null
+  climb_to_fl240_ias: null
+  climb_to_fl240_vs: null
+  mach_climb_mach: null
+  mach_climb_vs: null
+  cruise_mach: 0.762
+  cruise_range_nm: null
+  cruise_tas: 439
+  descent_to_fl240_mach: null
+  descent_to_fl240_vs: null
+  descent_to_fl100_ias: null
+  descent_to_fl100_vs: null
+  approach_ias: null
+  approach_vs: null
+  landing_distance_m: null
+  landing_ias: null

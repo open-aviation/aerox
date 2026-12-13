@@ -33,11 +33,15 @@ RATING_PAIRS = {
     "CFM56-5C3": "CFM56-5C3/P",
     "GEnx-1B75": "GEnx-1B75/P1",
     "TAY Mk611-8": "Tay 611-8",
+    "TAY Mk620-15": "Tay 620-15",
+    "TAY Mk650-15": "Tay 650-15",
     "TFE731-2-2B": "TFE731-2",
     "TFE731-2-3B": "TFE731-2",
     "HTF7000": "AS907-1-1A",
     "HTF7250G": "AS907-2-1G",
     "HTF7350": "AS907-2-1A",
+    "Trent 553-61": "RB211 Trent 553-61",
+    "Trent 556-61": "RB211 Trent 556-61",
     "Trent 768": "RB211-Trent 768-60",
     "Trent 772": "RB211-Trent 772-60",
     "Trent 875": "RB211 Trent 875-17",
@@ -71,6 +75,7 @@ UNMATCHED = {
     "GEnx-1B74",
     "J85-GE-5",
     "PW1919G-RC",
+    "PW1921G-RC",
 }
 
 
@@ -123,7 +128,7 @@ def test_coverage_of_the_aircraft_records():
             sources[build_thrust_model(code).rating_source] += 1
         except ValueError:
             sources["error"] += 1
-    assert sources == {"tcds": 97, "icao": 0, "error": 5}
+    assert sources == {"tcds": 116, "icao": 1, "error": 5}
 
 
 def test_static_thrust_equals_the_table_value():
@@ -305,7 +310,7 @@ def test_rating_table_is_generated_and_sourced():
     assert result.returncode == 0, result.stdout + result.stderr
     rows = _ratings()
     names = [row["engine"] for row in rows]
-    assert len(names) == len(set(names)) == 531
+    assert len(names) == len(set(names)) == 537
     assert {row["takeoff_rating_type"] for row in rows} <= {"normal", "bump"}
     ledger = yaml.safe_load(Path("sources/sources.yml").read_text())["sources"]
     documents = {str(s.get("document_number")) for s in ledger}
@@ -365,3 +370,16 @@ def test_bypass_ratio_of_engine_outside_icao_databank():
     assert build_thrust_model("C25C").bypass_ratio == pytest.approx(1.8)
     assert build_thrust_model("C525").bypass_ratio == pytest.approx(3.28)
     assert "bypass_ratio_estimate" in build_thrust_model("SF50").defaults
+
+
+def test_new_airliner_default_ratings():
+    assert build_thrust_model("C919").engine == "LEAP-1C28"
+    assert build_thrust_model("AJ27").rating_source == "icao"
+    md = build_thrust_model("MD83")
+    assert md.static_thrust == round(21000 * LBF)
+    assert md.apr_thrust == round(21700 * LBF)
+    for code in ("B778", "B779"):
+        model = build_thrust_model(code)
+        assert model.engine == "GE9X-105B1A"
+        assert model.static_thrust == round(110000 * LBF)
+        assert model.bypass_ratio == 9.9

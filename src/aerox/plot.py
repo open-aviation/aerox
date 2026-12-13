@@ -33,13 +33,13 @@ __all__ = [
 
 # Types known to have a high wing. Every other type is drawn with a low wing.
 HIGH_WING = {
-    "AT43", "AT44", "AT45", "AT72", "AT75", "DH8A", "DH8D", "C130", "C30J",
+    "AT43", "AT44", "AT45", "AT72", "AT75", "DH8A", "DH8B", "DH8C", "DH8D", "C130", "C30J",
     "C17", "SH36", "C172", "C182", "C208", "C210", "BE99",
 }  # fmt: skip
 
 # Propeller aircraft known to have a T-tail. Rear-engine jets always get one.
 T_TAIL = {
-    "AT43", "AT44", "AT45", "AT72", "AT75", "DH8A", "DH8D", "E120", "BE20",
+    "AT43", "AT44", "AT45", "AT72", "AT75", "DH8A", "DH8B", "DH8C", "DH8D", "E120", "BE20",
     "B350", "B190", "PC12", "PA44", "C17",
 }  # fmt: skip
 

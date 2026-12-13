@@ -1,0 +1,789 @@
+AEROX AIRCRAFT SOURCE NOTES
+Aircraft: COMAC C919
+ICAO: C919
+Last reviewed: 2026-12-13
+Source ledger: sources/sources.yml
+
+CERTIFICATION SCOPE
+  Model or family: C919
+  Authority: Civil Aviation Administration of China
+  Type certificate: TC0066A
+  Applicability: C919 STD passenger configuration. Masses use the manufacturer's planning basis. Extended-range weights are excluded.
+
+TYPE-CERTIFICATE AND LIMIT PARAMETERS
+
+FIELD certification.model
+  Value: C919
+  Status: certified-published
+  Source: caac_approved_products_2022
+  Source URL: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/202304/P020230410309902956521.pdf
+  Document title: Catalogue of approved civil aviation products and parts through 2022, 2022-12-31
+  Page or section: PDF p. 4, item 64
+END FIELD
+FIELD certification.authority
+  Value: Civil Aviation Administration of China
+  Status: certified-published
+  Source: caac_approved_products_2022
+  Source URL: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/202304/P020230410309902956521.pdf
+  Document title: Catalogue of approved civil aviation products and parts through 2022, 2022-12-31
+  Page or section: PDF p. 4, item 64
+END FIELD
+FIELD certification.type_certificate
+  Value: TC0066A
+  Status: certified-published
+  Source: caac_approved_products_2022
+  Source URL: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/202304/P020230410309902956521.pdf
+  Document title: Catalogue of approved civil aviation products and parts through 2022, 2022-12-31
+  Page or section: PDF p. 4, item 64
+END FIELD
+FIELD icao
+  Value: C919
+  Status: research-report
+  Source: faa_jo_7360_1f
+  Source URL: https://www.faa.gov/documentLibrary/media/Order/2021-10-07_Order_JO_7360.1F_Aircraft_Type_Designators.pdf
+  Document title: FAA Order JO 7360.1F, Aircraft Type Designators, 2021-10-07
+  Page or section: PDF p. 179, COMAC
+END FIELD
+FIELD icao_wtc
+  Value: medium
+  Status: research-report
+  Source: faa_jo_7360_1f
+  Source URL: https://www.faa.gov/documentLibrary/media/Order/2021-10-07_Order_JO_7360.1F_Aircraft_Type_Designators.pdf
+  Document title: FAA Order JO 7360.1F, Aircraft Type Designators, 2021-10-07
+  Page or section: PDF p. 179, COMAC, ICAO wake column
+END FIELD
+FIELD mtow
+  Value: 75100
+  Unit: kg
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-01, Table 1, STD column, PDF pp. 33-34
+END FIELD
+FIELD mlw
+  Value: 67800
+  Unit: kg
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-01, Table 1, STD column, PDF pp. 33-34
+END FIELD
+FIELD mzfw
+  Value: 64600
+  Unit: kg
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-01, Table 1, STD column, PDF pp. 33-34
+END FIELD
+FIELD oew
+  Value: 45700
+  Unit: kg
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-01, Table 1, STD column, PDF pp. 33-34
+  Notes: Reference operating empty weight varies with fit and operator.
+END FIELD
+FIELD mfc
+  Value: 24917
+  Unit: L
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-01, Table 1, STD column, PDF pp. 33-34
+  Notes: Usable fuel volume.
+END FIELD
+FIELD vmo
+  Value: 350
+  Unit: kt
+  Status: research-report
+  Source: caac_ac_396_09r1
+  Source URL: https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202410/P020241031496514579589.pdf
+  Document title: Flight quality monitoring information management, AC-396-09R1, 2024-10-24
+  Page or section: Appendix 1, PDF p. 74, items 15 and 16, remarks
+  Notes: The remarks identify Vmo and Mmo separately from event durations.
+END FIELD
+FIELD mmo
+  Value: 0.82
+  Unit: Mach
+  Status: research-report
+  Source: caac_ac_396_09r1
+  Source URL: https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202410/P020241031496514579589.pdf
+  Document title: Flight quality monitoring information management, AC-396-09R1, 2024-10-24
+  Page or section: Appendix 1, PDF p. 74, items 15 and 16, remarks
+  Notes: The remarks identify Vmo and Mmo separately from event durations.
+END FIELD
+FIELD ceiling
+  Value: 39800
+  Unit: ft
+  Status: research-report
+  Source: china_aop_sg8_wp26
+  Source URL: https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20AOP-SG-8/3-Working%20Papers/WP26-THE-AIRPORT-CHARACTERISTICS-OF-C919-presentation.pdf
+  Document title: The airport characteristics of C919, 2024-07-18
+  Page or section: Slide 16
+  Notes: Maximum operating altitude.
+END FIELD
+FIELD pax.max
+  Value: 174
+  Unit: seats
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-01, Table 1, STD column, PDF pp. 33-34
+  Notes: Maximum seating capacity in the planning table.
+END FIELD
+FIELD pax.high
+  Value: 174
+  Unit: seats
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 01-03, PDF p. 27
+  Notes: High density layout.
+END FIELD
+FIELD pax.low
+  Value: 158
+  Unit: seats
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 01-03, PDF p. 27
+  Notes: Lower of two mixed layouts.
+END FIELD
+
+PROPULSION AND CRUISE
+
+FIELD engine.type
+  Value: turbofan
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 01-03, PDF p. 27
+END FIELD
+FIELD engine.mount
+  Value: wing
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 01-03, PDF p. 27
+END FIELD
+FIELD engine.number
+  Value: 2
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 01-03, PDF p. 27
+END FIELD
+FIELD engine.default
+  Value: LEAP-1C28
+  Status: research-report
+  Source: china_aop_sg8_wp26
+  Source URL: https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20AOP-SG-8/3-Working%20Papers/WP26-THE-AIRPORT-CHARACTERISTICS-OF-C919-presentation.pdf
+  Document title: The airport characteristics of C919, 2024-07-18
+  Page or section: Slide 6, engine table
+  Notes: STD rating. The presentation identifies the higher bump rating with the ER.
+END FIELD
+FIELD engine.options
+  Value: ['LEAP-1C28']
+  Status: research-report
+  Source: china_aop_sg8_wp26
+  Source URL: https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20AOP-SG-8/3-Working%20Papers/WP26-THE-AIRPORT-CHARACTERISTICS-OF-C919-presentation.pdf
+  Document title: The airport characteristics of C919, 2024-07-18
+  Page or section: Slide 6, engine table
+  Notes: STD rating. The presentation identifies the higher bump rating with the ER.
+END FIELD
+FIELD kinematic.cruise_mach
+  Value: 0.785
+  Unit: Mach
+  Status: manufacturer-published
+  Source: comac_csr_2013
+  Source URL: https://www.comac.cc/video/2013zerenbaogao.pdf
+  Document title: COMAC 2013 Social Responsibility Report, 2013
+  Page or section: PDF p. 24, C919 payload-range chart
+  Notes: Manufacturer design reference. Actual flown Mach varies.
+END FIELD
+FIELD kinematic.cruise_range_nm
+  Value: 2200
+  Unit: NM
+  Status: research-report
+  Source: china_aop_sg8_wp26
+  Source URL: https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20AOP-SG-8/3-Working%20Papers/WP26-THE-AIRPORT-CHARACTERISTICS-OF-C919-presentation.pdf
+  Document title: The airport characteristics of C919, 2024-07-18
+  Page or section: Slide 2, short-medium range
+  Notes: STD endpoint, 4075 km / 1.852 rounded to the nearest NM.
+END FIELD
+
+FUSELAGE GEOMETRY
+
+FIELD fuselage.length
+  Value: 38.9
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35
+  Notes: Overall length.
+END FIELD
+FIELD fuselage.width
+  Value: 3.96
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35
+  Notes: External width, plan view.
+END FIELD
+FIELD fuselage.height
+  Value: 4.15
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35
+  Formula: length * drawn height / drawn length
+  Inputs: 38.9 m * 162 / 1518 px at 6900 px page height
+  Uncertainty: About +/-0.1 m from line width and scale.
+  Notes: Forward constant section, ahead of the wing fairing.
+END FIELD
+
+WING AND TAIL GEOMETRY
+
+FIELD wing.area
+  Value: 129.15
+  Unit: m2
+  Status: secondary-compilation
+  Source: nau_han_wei_2021
+  Source URL: https://dspace.nau.edu.ua/bitstream/NAU/53164/1/ASF_2021_134_HanWei.pdf
+  Document title: Preliminary design of a medium-haul aircraft for 162 passengers, Han Wei, 2021
+  Page or section: p. 10, Table 1.1, C919 comparison column
+  Applicability: C919 STD passenger configuration
+  Uncertainty: Secondary comparison data. Recalculate aspect ratio using the ACAP span.
+END FIELD
+
+FIELD wing.span
+  Value: 35.8
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35
+  Applicability: C919 STD passenger configuration
+  Notes: Overall span including winglets.
+END FIELD
+
+FIELD wing.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.sweep
+  Value: 25
+  Unit: deg
+  Status: secondary-compilation
+  Source: nau_han_wei_2021
+  Source URL: https://dspace.nau.edu.ua/bitstream/NAU/53164/1/ASF_2021_134_HanWei.pdf
+  Document title: Preliminary design of a medium-haul aircraft for 162 passengers, Han Wei, 2021
+  Page or section: p. 10, Table 1.1, C919 comparison column
+  Applicability: C919 STD passenger configuration
+  Uncertainty: Secondary comparison data. Recalculate aspect ratio using the ACAP span. Sweep reference line unspecified, treated as quarter chord.
+END FIELD
+
+FIELD wing.t/c
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.aspect_ratio
+  Value: 9.923655
+  Unit: nondimensional
+  Status: calculated-from-published-inputs
+  Source: comac_c919_acap_r9 | nau_han_wei_2021
+  Formula: span^2 / area
+  Inputs: span=35.8 m; area=129.15 m2
+END FIELD
+
+FIELD wing.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD wing.airfoil_class
+  Value: supercritical
+  Unit: class
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 01-03, PDF p. 27
+  Applicability: C919 STD passenger configuration
+END FIELD
+
+FIELD horizontal_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.span
+  Value: 12.6
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35
+  Applicability: C919 STD passenger configuration
+END FIELD
+
+FIELD horizontal_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD horizontal_tail.elevator_area_ratio
+  Value: 0.27
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35, top view
+  Formula: Projected elevator polygon / gross stabilizer polygon, both by shoelace sum
+  Inputs: 6532.5 / 24255 px²
+  Applicability: C919 STD passenger configuration
+  Uncertainty: Estimated ±0.04 absolute from line thickness, hinge identification and root convention.
+  Notes: One half of the symmetric tail. Extend the stabilizer edges to the centreline through the obscured root. Stop the elevator at the visible body boundary. Vertices in sources/geometry/comac-tail-and-high-lift.csv, Poppler page height 6900 px.
+END FIELD
+
+FIELD vertical_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.height
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: caac_approved_products_2022
+END FIELD
+
+FIELD vertical_tail.rudder_area_ratio
+  Value: 0.34
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35, side view
+  Formula: Projected rudder polygon / gross fin polygon, both by shoelace sum
+  Inputs: 12097 / 35279.5 px²
+  Applicability: C919 STD passenger configuration
+  Uncertainty: Estimated ±0.04 absolute from line thickness, hinge identification and root convention.
+  Notes: Use the gross fin silhouette above the fuselage including its dorsal fillet. Follow the bottom rudder line to the tailcone. Vertices in sources/geometry/comac-tail-and-high-lift.csv, Poppler page height 6900 px.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: single-slotted
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_csr_2013
+  Source URL: https://www.comac.cc/video/2013zerenbaogao.pdf
+  Document title: COMAC 2013 Social Responsibility Report
+  Page or section: p. 35 (PDF p. 37), C919 environmental design diagram, noise reduction
+  Applicability: C919 STD passenger configuration
+  Uncertainty: COMAC describes single-slotted flaps in its development report (单缝襟翼). Production detail is unverified.
+  Notes: CAAC AC-396-09R1 (caac_ac_396_09r1), C919, Appendix 1, item 14 (PDF p. 74), gives configurations 1, 1+F, 2, 3 and FULL for speed monitoring. These labels do not establish deflection angles or the physical lever detents.
+END FIELD
+
+FIELD flaps.eta_inboard
+  Value: 0.11
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35, top view
+  Formula: (centreline - station) / (centreline - tip)
+  Inputs: Centreline 759, tip 62, station 682 px in crop.
+  Applicability: C919 STD passenger configuration
+  Uncertainty: About +/-0.015 in semi-span fraction.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv.
+END FIELD
+
+FIELD flaps.eta_outboard
+  Value: 0.758
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35, top view
+  Formula: (centreline - station) / (centreline - tip)
+  Inputs: Centreline 759, tip 62, station 231 px in crop.
+  Applicability: C919 STD passenger configuration
+  Uncertainty: About +/-0.015 in semi-span fraction.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv.
+END FIELD
+
+FIELD flaps.flapped_area_ratio
+  Value: 0.68
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9 | nau_han_wei_2021
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35, top view
+  Formula: 2 × single-wing served polygon area × (span / (2 × semi-span pixels))² / reference wing area
+  Inputs: 67005.5 px² over y=231–682 px, semi-span 697 px, span 35.8 m, reference area 129.15 m² (see wing.area).
+  Applicability: C919 STD passenger configuration
+  Uncertainty: Estimated ±0.05 absolute from panel ends, line thickness and reference area.
+  Notes: Full local wing chords across the indicated strips, excluding the fuselage and wingtip. Interpolate the clean outline behind fairings. Vertices in sources/geometry/comac-tail-and-high-lift.csv, Poppler page height 6900 px.
+END FIELD
+
+FIELD flaps.slatted_area_ratio
+  Value: 0.69
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9 | nau_han_wei_2021
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35, top view
+  Formula: 2 × single-wing served polygon area × (span / (2 × semi-span pixels))² / reference wing area
+  Inputs: 67556.5 px² over y=116–506 and 539–669, excluding the engine gap px, semi-span 697 px, span 35.8 m, reference area 129.15 m² (see wing.area).
+  Applicability: C919 STD passenger configuration
+  Uncertainty: Estimated ±0.05 absolute from panel ends, line thickness and reference area.
+  Notes: Full local wing chords across the indicated strips, excluding the fuselage and wingtip. Interpolate the clean outline behind fairings. Vertices in sources/geometry/comac-tail-and-high-lift.csv, Poppler page height 6900 px.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.758, 0.923]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35, top view
+  Formula: (centreline - station) / (centreline - tip)
+  Inputs: Centreline 759, tip 62, station (231, 116) px in crop.
+  Applicability: C919 STD passenger configuration
+  Uncertainty: About +/-0.015 in semi-span fraction.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.24
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35, top view
+  Formula: (x_aft - x_forward) / (x_TE - x_LE)
+  Inputs: Wing x=375 to 450 px, panel x=432 to 450 px.
+  Applicability: C919 STD passenger configuration
+  Uncertainty: About +/-0.05 from panel identification and line thickness.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.254, 0.74]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35, top view
+  Formula: (centreline - station) / (centreline - tip)
+  Inputs: Centreline 759, tip 62, station (582, 243) px in crop.
+  Applicability: C919 STD passenger configuration
+  Uncertainty: About +/-0.015 in semi-span fraction.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv. Envelope includes gaps between panels.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.2
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: comac_c919_acap_r9
+  Source URL: https://www.comac.cc/fujian/c919acap_en.pdf
+  Document title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00, R9, 2025-10-17
+  Page or section: 02-02, Fig. 1, PDF p. 35, top view
+  Formula: (x_aft - x_forward) / (x_TE - x_LE)
+  Inputs: Wing x=241 to 369 px, panel x=330 to 355 px.
+  Applicability: C919 STD passenger configuration
+  Uncertainty: About +/-0.05 from panel identification and line thickness.
+  Notes: Estimated from panel outlines. See sources/geometry/comac-control-surfaces.csv. Envelope includes gaps between panels.
+END FIELD
+
+DRAG MODEL
+  Active aerox physical drag model and reference-condition polar snapshot.
+  Scaled or substituted geometry fields: wing.mac, wing.t/c, horizontal_tail.area, horizontal_tail.mac, vertical_tail.area, vertical_tail.mac, wing.root_chord, horizontal_tail.sweep, vertical_tail.sweep, engine.fan_diameter, engine.nacelle_max_diameter, engine.nacelle_length
+
+FIELD drag.model
+  Value: aerox-geometry-drag-v2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: configuration=clean; tier=C-partially-scaled; confidence=low; e_span=0.9483; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
+  Zero-lift terms at reference (drag counts): wing=53.31; fuselage=66.61; horizontal_tail=17.46; vertical_tail=11.13; nacelles=11.45; pylons=1.76; fuselage_upsweep=6.00; control_surface_gaps=1.15; nacelle_base=1.98; roughness_excrescence=15.38
+  Applicability: Active clean model; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.configuration
+  Value: clean
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.geometry_tier
+  Value: C-partially-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.reference_altitude_ft
+  Value: 39703.4
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_mach
+  Value: 0.785
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_reynolds_per_m
+  Value: 4982582.3
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: altitude=39703.4 ft; Mach=0.785000; ISA temperature and density
+END FIELD
+FIELD drag.span_efficiency_factor
+  Value: 0.948343
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.unresolved_fraction_of_resolved_drag
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.roughness_excrescence_fraction
+  Value: 0.09
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.wave_drag_model
+  Value: aerox-korn-lock-wave-v1
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_source_tier
+  Value: C-airfoil-class
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_technology_factor
+  Value: 0.95
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+  Inputs: wing.airfoil_class=supercritical; Korn factor 0.95 of the class from mason_2019_configuration_aerodynamics_drag (eq. 7-3) | torenbeek_2013_advanced_aircraft_design (section 10.6.4) | gur_mason_schetz_full_configuration_drag_2010
+END FIELD
+END DRAG MODEL

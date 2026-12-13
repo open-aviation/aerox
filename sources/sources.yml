@@ -5368,7 +5368,8 @@ sources:
   applicable_aircraft: EMBRAER 175
   evidence_type: manufacturer-airport-planning-manual
   licensing_redistribution: Embraer copyright; link only, no document redistribution intended.
-  relevant_pages: PDF page 18, Figure 2.1 General Aircraft Dimensions, top view
+  relevant_pages: PDF p. 18, Figure 2.1 (general dimensions) and p. 142, Figure 9.1 (controls)
+  local_path: sources/documents/research_control_surfaces/embraer_e175_apm/e175_apm.pdf
   limitations: The download address was not recorded. The wing drawing is the same as in the Embraer 170 APM 1346 Revision 27, page 18.
 - id: dassault_falcon_family_at_a_glance_2013
   title: Falcon Family of Business Jets at a glance
@@ -5574,3 +5575,467 @@ sources:
   evidence_type: secondary-compilation
   access_date: '2026-12-13'
   licensing_redistribution: Link and factual extraction only
+- id: boeing_md80_acap
+  title: MD-80 Airplane Characteristics for Airport Planning
+  organization: Boeing
+  document_number: MDC J2904
+  url: https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD80.pdf
+  location: sources/documents/planning/boeing/MD80.pdf
+  relevant_locations: Sections 2.1 and 2.2, pages 2-2 to 2-4
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published
+- id: boeing_md90_acap
+  title: MD-90 Airplane Characteristics for Airport Planning
+  organization: Boeing
+  document_number: MDC K9099
+  url: https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD90.pdf
+  location: sources/documents/planning/boeing/MD90.pdf
+  relevant_locations: Sections 2.1 and 2.2, pages 2-2 and 2-3
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published
+- id: faa_e9ne_rev_12
+  title: Pratt & Whitney JT8D-200 series
+  organization: FAA
+  document_number: FAA TCDS E9NE Revision 12
+  publication_date: '2010-12-13'
+  url: https://openairdocs.org/files/sha256/79/17/791731dc01d77a749c3980460ced272988422e008d6b6779757df9cbf2800c26
+  location: sources/documents/tcds/faa/e9ne.pdf
+  relevant_locations: Section I, ratings and notes 18–21
+  accessed: '2026-12-13'
+  evidence_type: certified-published
+- id: faa_e00095en_rev_3
+  title: General Electric GE9X series
+  organization: FAA
+  document_number: FAA TCDS E00095EN Revision 3
+  publication_date: '2023-02-02'
+  url: https://id.scribd.com/document/858266748/E00095EN-Rev3
+  location: sources/documents/tcds/faa/e00095en_rev3.html
+  relevant_locations: Section I, type and ratings, note 1
+  limitations: Third-party copy of the FAA sheet. The engine rating does not certify the aircraft installation.
+  accessed: '2026-12-13'
+  evidence_type: certified-published
+- id: comac_c919_acap_r9
+  title: C919 Aircraft Characteristics for Airport Planning, C919-SVV19-50009-00
+  organization: Commercial Aircraft Corporation of China
+  url: https://www.comac.cc/fujian/c919acap_en.pdf
+  issue: R9, 2025-10-17
+  accessed: '2026-12-13'
+  relevant_pages: 01-03, 02-01 and 02-02
+  evidence_type: manufacturer-published-planning
+  aircraft:
+    scope: COMAC C919
+  redistribution: reference-only
+  notes:
+  - Local reference in sources/documents/planning/comac/c919acap_en.pdf.
+- id: comac_c909_acap_r13
+  title: C909 (ARJ21-700) Aircraft Characteristics for Airport Planning, TP-E700051
+  organization: Commercial Aircraft Corporation of China
+  url: https://www.comac.cc/fujian/c909acap_en.pdf
+  issue: R13, 2025-12-24
+  accessed: '2026-12-13'
+  relevant_pages: 01-03, 02-01 and 02-02
+  evidence_type: manufacturer-published-planning
+  aircraft:
+    scope: COMAC C909 (ARJ21-700)
+  redistribution: reference-only
+  notes:
+  - Local reference in sources/documents/planning/comac/c909acap_en.pdf.
+- id: caac_approved_products_2022
+  title: Catalogue of approved civil aviation products and parts through 2022
+  organization: Civil Aviation Administration of China
+  url: https://www.caac.gov.cn/XXGK/XXGK/ZFGW/202304/P020230410309902956521.pdf
+  issue: '2022-12-31'
+  accessed: '2026-12-13'
+  relevant_pages: Section I, entries 24 and 64
+  evidence_type: certified-published
+  aircraft:
+    scope: COMAC C919 and ARJ21-700
+  redistribution: reference-only
+  notes:
+  - Local reference in sources/documents/planning/comac/tc1.pdf.
+- id: caac_ac_396_09r1
+  title: Flight quality monitoring information management, AC-396-09R1
+  organization: Civil Aviation Administration of China
+  url: https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202410/P020241031496514579589.pdf
+  issue: '2024-10-24'
+  accessed: '2026-12-13'
+  relevant_pages: Appendix 1, PDF pp. 69, 74 (items 14–16) and 92
+  evidence_type: research-report
+  aircraft:
+    scope: COMAC C919 and ARJ21-700
+  redistribution: reference-only
+  notes:
+  - Local reference in sources/documents/planning/comac/caacfoqa.pdf.
+- id: faa_jo_7360_1f
+  title: FAA Order JO 7360.1F, Aircraft Type Designators
+  organization: Federal Aviation Administration
+  url: https://www.faa.gov/documentLibrary/media/Order/2021-10-07_Order_JO_7360.1F_Aircraft_Type_Designators.pdf
+  issue: '2021-10-07'
+  accessed: '2026-12-13'
+  relevant_pages: PDF p. 179, COMAC
+  evidence_type: research-report
+  aircraft:
+    scope: COMAC C919 and ARJ21-700
+  redistribution: reference-only
+  notes:
+  - Local reference in sources/documents/planning/comac/faa.pdf.
+- id: caac_aer_050a_r3
+  title: Aircraft Evaluation Report for C909 (ARJ21) Series
+  organization: Civil Aviation Administration of China
+  url: https://aeg.caac.gov.cn/aeg/site/projectFileById/57e601730aea4c4a9995571aa2712afb
+  issue: AER.050A Rev. 3
+  accessed: '2026-12-13'
+  relevant_pages: p. 11, section 1.2
+  evidence_type: research-report
+  aircraft:
+    scope: COMAC C909 (ARJ21-700)
+  redistribution: reference-only
+  notes:
+  - Indexed PDF reviewed. The authority host did not resolve during the archive attempt.
+- id: china_aop_sg8_wp26
+  title: The airport characteristics of C919
+  organization: China, ICAO AOP/SG/8
+  url: https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20AOP-SG-8/3-Working%20Papers/WP26-THE-AIRPORT-CHARACTERISTICS-OF-C919-presentation.pdf
+  issue: '2024-07-18'
+  accessed: '2026-12-13'
+  relevant_pages: slides 2, 6 and 16
+  evidence_type: research-report
+  aircraft:
+    scope: COMAC C919
+  redistribution: reference-only
+  notes:
+  - Local reference in sources/documents/planning/comac/icao919.pdf.
+- id: comac_csr_2013
+  title: COMAC 2013 Social Responsibility Report
+  organization: Commercial Aircraft Corporation of China
+  url: https://www.comac.cc/video/2013zerenbaogao.pdf
+  issue: '2013'
+  accessed: '2026-12-13'
+  relevant_pages: PDF p. 24 (design payload-range chart) and p. 37 (noise reduction)
+  evidence_type: manufacturer-published
+  aircraft:
+    scope: COMAC C919
+  redistribution: reference-only
+  notes:
+  - Local reference in sources/documents/planning/comac/comac13.pdf.
+- id: comac_icas_arj21_2010
+  title: Advanced Regional Jet for the 21 Century, ARJ21-700 Aircraft
+  organization: Commercial Aircraft Corporation of China
+  url: https://icas.org/media/pdf/ICAS%20Congress%20General%20Lectures/2010/ICAS-2010-0.5_ARJ21-700_en.pdf
+  issue: ICAS 2010
+  accessed: '2026-12-13'
+  relevant_pages: PDF pp. 10-11, aircraft dimensions and performance
+  evidence_type: manufacturer-published
+  aircraft:
+    scope: COMAC C909 (ARJ21-700)
+  redistribution: reference-only
+  notes:
+  - Local reference in sources/documents/planning/comac/icas909.pdf.
+- id: nau_han_wei_2021
+  title: Preliminary design of a medium-haul aircraft for 162 passengers, Han Wei
+  organization: National Aviation University
+  url: https://dspace.nau.edu.ua/bitstream/NAU/53164/1/ASF_2021_134_HanWei.pdf
+  issue: '2021'
+  accessed: '2026-12-13'
+  relevant_pages: p. 10, Table 1.1, C919 comparison column
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: COMAC C919
+  redistribution: reference-only
+  notes:
+  - Local reference in sources/documents/planning/comac/ae.pdf.
+- id: easa_f28_a037_i8
+  title: EASA Type Certificate Data Sheet A.037, Fokker F28, Issue 08, 17 October
+    2022
+  organization: European Union Aviation Safety Agency
+  url: https://www.easa.europa.eu/en/downloads/7450/en
+  accessed: '2026-12-13'
+  evidence_type: certified-published
+  aircraft:
+    scope: F28 Mark 0070 and 0100, section 3
+  license: copyright retained by publisher
+  redistribution: link-only
+  notes:
+  - Local reference under sources/documents/tcds/easa/easa_f28_a037_i8.pdf
+- id: justflight_f70_f100_operations
+  title: F70 and F100 Professional – Operations Manual
+  organization: Just Flight
+  url: https://downloads.justflight.com/products/JFF003811/F70_F100_Professional_MSFS_manual.pdf
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: F70 and F100, simulator manual used only for secondary dimensions and high-lift
+      information
+  license: copyright retained by publisher
+  redistribution: link-only
+  notes:
+  - Local reference under sources/documents/planning/f70_f100_sim.pdf
+- id: bombardier_crj1000_factsheet_201606
+  title: CRJ Series CRJ1000 fact sheet, June 2016
+  organization: Bombardier
+  url: https://www.aerocontact.com/public/img/aviaexpo/produits/catalogues/288/CRJ-Series_CRJ-1000_Factsheet_201607_EN.pdf
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+  aircraft:
+    scope: CRJ1000, p. 2
+  license: copyright retained by publisher
+  redistribution: link-only
+  notes:
+  - Local reference under sources/documents/planning/bombardier/crj1000.pdf
+- id: eurocontrol_apd_f70_regional
+  title: EUROCONTROL Aircraft Performance Database, F70
+  organization: EUROCONTROL
+  url: https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=F70
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: F70, cruise
+  license: copyright retained by publisher
+  redistribution: link-only
+  notes:
+  - Local reference under sources/documents/research_cruise_mach/eurocontrol_apd/F70.html
+- id: eurocontrol_apd_f100_regional
+  title: EUROCONTROL Aircraft Performance Database, F100
+  organization: EUROCONTROL
+  url: https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=F100
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: F100, cruise
+  license: copyright retained by publisher
+  redistribution: link-only
+  notes:
+  - Local reference under sources/documents/research_cruise_mach/eurocontrol_apd/F100.html
+- id: airbus_a340_500_600_acap_2025_12
+  title: A340-500/-600 Aircraft Characteristics, Airport and Maintenance Planning,
+    Rev 24, December 2025
+  organization: Airbus
+  url: https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A340-500-600.pdf
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+  aircraft:
+    scope: A345, A346
+  local_path: sources/documents/planning/airbus/airbus_a340_500_600_acap_2025_12.pdf
+- id: boeing_777x_acap_rev_g
+  title: 777-9 Airplane Characteristics for Airport Planning, D6-86073 Rev G, September
+    2025 (preliminary)
+  organization: Boeing
+  url: https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+  aircraft:
+    scope: B779
+  local_path: sources/documents/planning/boeing/boeing_777x_acap_rev_g.pdf
+- id: boeing_777x_specs
+  title: 777X technical specifications, passenger models
+  organization: Boeing
+  url: https://www.boeing.com/Commercial/777X
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+  aircraft:
+    scope: B778, B779
+  local_path: sources/documents/planning/boeing/boeing_777x_specs.html
+- id: boeing_commercial_reference_guide_777_8
+  title: Commercial Airplanes Reference Guide, 777-8 engine options, p. 67
+  organization: Boeing
+  url: https://www.boeing.com/productstory/Commercial_Airplanes_Reference_Guide.pdf
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+  aircraft:
+    scope: B778
+  local_path: null
+  notes:
+  - Searchable copy, PDF p. 69. Direct download returned HTTP 404.
+- id: airbus_a330neo_wiki
+  title: Airbus A330neo, specifications and variant comparison
+  organization: Wikipedia contributors
+  url: https://en.wikipedia.org/wiki/Airbus_A330neo
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: A338
+  local_path: sources/documents/planning/airbus/airbus_a330neo_wiki.html
+- id: airbus_a340_wiki
+  title: Airbus A340, specifications and variant comparison
+  organization: Wikipedia contributors
+  url: https://en.wikipedia.org/wiki/Airbus_A340
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: A342, A345, A346
+  local_path: sources/documents/planning/airbus/airbus_a340_wiki.html
+- id: boeing_777x_wiki
+  title: Boeing 777X, specifications and variant comparison
+  organization: Wikipedia contributors
+  url: https://en.wikipedia.org/wiki/Boeing_777X
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: B778, B779
+  local_path: sources/documents/planning/boeing/boeing_777x_wiki.html
+- id: eurocontrol_apd_a338
+  title: A338 Aircraft Performance Database, indicative profile
+  organization: EUROCONTROL
+  url: https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=A338
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: A338
+  local_path: sources/documents/research_cruise_mach/eurocontrol_apd/a338.html
+- id: eurocontrol_apd_a342
+  title: A342 Aircraft Performance Database, indicative profile
+  organization: EUROCONTROL
+  url: https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=A342
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: A342
+  local_path: sources/documents/research_cruise_mach/eurocontrol_apd/a342.html
+- id: eurocontrol_apd_a345
+  title: A345 Aircraft Performance Database, indicative profile
+  organization: EUROCONTROL
+  url: https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=A345
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: A345
+  local_path: sources/documents/research_cruise_mach/eurocontrol_apd/a345.html
+- id: eurocontrol_apd_a346
+  title: A346 Aircraft Performance Database, indicative profile
+  organization: EUROCONTROL
+  url: https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=A346
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: A346
+  local_path: sources/documents/research_cruise_mach/eurocontrol_apd/a346.html
+- id: eurocontrol_apd_b736
+  title: B736 Aircraft Performance Database, indicative profile
+  organization: EUROCONTROL
+  url: https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=B736
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+  aircraft:
+    scope: B736
+  local_path: sources/documents/research_cruise_mach/eurocontrol_apd/b736.html
+- id: baike_c909_wing
+  title: 中国商飞C909 (COMAC C909)
+  organization: Baidu Baike
+  url: https://wapbaike.baidu.com/item/%E4%B8%AD%E5%9B%BD%E5%95%86%E9%A3%9EC909/65010317?fromid=1263784&fromtitle=ARJ21-700
+  accessed: '2026-12-13'
+  relevant_locations: 机翼 (Wing), ARJ21 wing construction and control surfaces
+  evidence_type: secondary-compilation
+  local_path: sources/documents/planning/comac/baike_c909.html
+  limitations: Secondary account of double-slotted trailing-edge flaps on the ARJ21. No deflection schedule.
+- id: boeing_md81p_3view
+  title: MD-80 series three-view drawing (long fuselage)
+  organization: Boeing
+  url: https://www.boeing.com/content/dam/boeing/v2/airports/dwgs/md81p.zip
+  local_path: sources/documents/controls/md/md81p.zip
+  relevant_locations: md81p.dwg, top and side views
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+- id: boeing_md87_3view
+  title: MD-87 three-view drawing
+  organization: Boeing
+  url: https://www.boeing.com/content/dam/boeing/v2/airports/dwgs/md87.zip
+  local_path: sources/documents/controls/md/md87.zip
+  relevant_locations: md87_030608.dwg, top and side views
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+- id: boeing_md90_3view
+  title: MD-90 three-view drawing, 19 May 1997
+  organization: Boeing
+  url: https://www.boeing.com/content/dam/boeing/v2/airports/dwgs/md90.zip
+  local_path: sources/documents/controls/md/md90.zip
+  relevant_locations: md90-3v.dxf, top and side views
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+- id: hilmerby_md80_flaps
+  title: MD-80 flaps and slats
+  url: https://www.hilmerby.com/md80/md_flaphandle.html
+  local_path: sources/documents/controls/md/md_flaphandle.html
+  relevant_locations: Fixed handle detents and RET, MID and EXT slat positions
+  accessed: '2026-12-13'
+  evidence_type: secondary-compilation
+- id: asc_afr_11_09_001
+  title: MD-90 factual report, spoiler system and flight crew manual extracts
+  organization: Aviation Safety Council
+  document_number: ASC-AFR-11-09-001
+  url: https://www.ttsb.gov.tw/media/3541/br806_factual.pdf
+  local_path: sources/documents/controls/md/md90_report.pdf
+  relevant_locations: Printed p. 68 (MD-80 and MD-90 spoiler system), appendix 8, NP.70.5–6 (PDF pp. 124–125)
+  accessed: '2026-12-13'
+  evidence_type: research-report
+- id: asc_aor_06_12_001
+  title: MD-90 flight crew operation manual extract
+  organization: Aviation Safety Council
+  document_number: ASC-AOR-06-12-001
+  url: https://www.ttsb.gov.tw/media/3460/asc-aor-06-12-001.pdf
+  local_path: sources/documents/controls/md/asc-aor-06-12-001.pdf
+  relevant_locations: Section 1.18.3, printed p. 22 (PDF p. 40), PT.40.35
+  accessed: '2026-12-13'
+  evidence_type: research-report
+- id: bombardier_q200_apm_psm_1_82_13
+  title: Q200 Airport Planning Manual, PSM 1-82-13, initial issue
+  organization: Bombardier
+  url: https://dehavillandportal.com/assets/public-documents/D8200-APM.pdf
+  publication_date: '2000-08-04'
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+  relevant_locations: Figure 2-3, p. 2-4 (PDF p. 16)
+  local_path: sources/documents/planning/bombardier/D8200-APM.pdf
+- id: bombardier_q300_apm_psm_1_83_13
+  title: Q300 Airport Planning Manual, PSM 1-83-13, issue 2
+  organization: Bombardier
+  url: https://dehavillandportal.com/assets/public-documents/D8300-APM.pdf
+  publication_date: '2001-07-27'
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+  relevant_locations: Figure 2-3, p. 2-4 (PDF p. 24)
+  local_path: sources/documents/planning/bombardier/D8300-APM.pdf
+- id: bombardier_crj1000_apm_csp_d020_r8
+  title: CRJ1000 Airport Planning Manual, CSP D-020, revision 8
+  organization: Bombardier
+  url: https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/%24FILE/ATT82VLY.pdf/CRJ1000APMR8.pdf
+  publication_date: '2015-12-17'
+  accessed: '2026-12-13'
+  evidence_type: manufacturer-published-planning
+  relevant_locations: 00-02-02 Figure 1 (PDF pp. 31–32), landing charts (PDF pp. 73–75)
+  local_path: sources/documents/planning/bombardier/crj1000apmr8.pdf
+- id: shk_rl_2017_03e_fig2
+  title: RL 2017:03e, section 1.6, Fokker 100 flight manual three-view
+  organization: Swedish Accident Investigation Authority
+  url: https://shk.se/download/18.2d6f089b18faca29dc8175fb/1700489624050/RL-2017_03e-Final-report.pdf
+  accessed: '2026-12-13'
+  evidence_type: research-report
+  relevant_locations: Figure 2, p. 14
+  local_path: sources/documents/planning/fokker100_shk.pdf
+- id: atsb_ao_2025_025_f100_flaps
+  title: AO-2025-025, Fokker 100 operating manual flap speed limits
+  organization: Australian Transport Safety Bureau
+  url: https://www.atsb.gov.au/sites/default/files/2025-08/AO-2025-025%20Final.pdf
+  accessed: '2026-12-13'
+  evidence_type: research-report
+  relevant_locations: PDF p. 9, maximum flap extended speeds, Fokker Aircraft Operating Manual
+  limitations: Indexed text consulted. Direct PDF and HTML archive requests timed out.
+- id: boeing_arff_737_2024
+  title: Airplane Rescue and Fire Fighting Information, 737
+  organization: Boeing
+  url: https://www.boeing.com/content/dam/boeing/v2/airports/arff/arff737.pdf
+  local_path: sources/documents/planning/boeing/arff737.pdf
+  publication_date: '2024-04-30'
+  accessed: '2026-12-13'
+  relevant_locations: Sheet 737.1.6, PDF p. 12, 737-600/-700/-800/-900/ER/BBJ/BBJ-2
+  evidence_type: manufacturer-published
+  limitations: Composite materials diagram for panel identification and family applicability only.
+- id: boeing_arff_777_2024
+  title: Airplane Rescue and Fire Fighting Information, 777
+  organization: Boeing
+  url: https://www.boeing.com/content/dam/boeing/v2/airports/arff/arff777.pdf
+  local_path: sources/documents/planning/boeing/arff777.pdf
+  publication_date: '2024-04-30'
+  accessed: '2026-12-13'
+  relevant_locations: Sheet 777.2.9, PDF p. 27, 777-8 and 777-9 series
+  evidence_type: manufacturer-published
+  limitations: Oblique family drawing. Control panel stations are approximate and the buried surfaces cannot be measured.

@@ -1,0 +1,722 @@
+AEROX AIRCRAFT SOURCE NOTES
+Aircraft: Bombardier CRJ1000
+ICAO: CRJX
+Last reviewed: 2026-12-13
+Source ledger: sources/sources.yml
+
+TYPE-CERTIFICATE AND LIMIT PARAMETERS
+
+FIELD certification.model
+  Value: CL-600-2E25
+  Unit: -
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+END FIELD
+
+FIELD certification.authority
+  Value: EASA
+  Unit: -
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+END FIELD
+
+FIELD certification.type_certificate
+  Value: EASA.IM.A.673
+  Unit: -
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+END FIELD
+
+FIELD certification.issue
+  Value: Issue 3.0
+  Unit: -
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+END FIELD
+
+FIELD certification.issue_date
+  Value: 2023-09-18
+  Unit: -
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+END FIELD
+
+FIELD mtow
+  Value: 41640
+  Unit: kg
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Certified weight option 3002.
+END FIELD
+
+FIELD mlw
+  Value: 36968
+  Unit: kg
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Certified weight option 3002.
+END FIELD
+
+FIELD mzfw
+  Value: 35153
+  Unit: kg
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Certified weight option 3002.
+END FIELD
+
+FIELD ceiling
+  Value: 41000
+  Unit: ft
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Maximum operating pressure altitude.
+END FIELD
+
+FIELD pax.max
+  Value: 104
+  Unit: passengers
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Maximum certified seating, subject to exit arrangement and approved layout.
+END FIELD
+
+FIELD engine.type
+  Value: turbofan
+  Unit: -
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.mount
+  Value: rear fuselage
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.number
+  Value: 2
+  Unit: -
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.default
+  Value: CF34-8C5
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.options
+  Value: ['CF34-8C5', 'CF34-8C5A1', 'CF34-8C5A2']
+  Unit: -
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD fuselage.length
+  Value: 39.1
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: bombardier_crj1000_factsheet_201606
+  Document title: CRJ Series CRJ1000 fact sheet, June 2016
+  Source URL: https://www.aerocontact.com/public/img/aviaexpo/produits/catalogues/288/CRJ-Series_CRJ-1000_Factsheet_201607_EN.pdf
+  Page or section: p. 2, external dimensions
+  Applicability: CL-600-2E25
+END FIELD
+
+FIELD vmo
+  Value: 330
+  Unit: kt
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Below 8,000 ft only. See flight manual for the remaining speed schedule.
+END FIELD
+
+FIELD mfc
+  Value: 11117
+  Unit: L
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Total usable quantity, including centre tank, p. 43.
+END FIELD
+
+FIELD kinematic.cruise_mach
+  Value: 0.78
+  Unit: Mach
+  Status: manufacturer-published-planning
+  Source: bombardier_crj1000_factsheet_201606
+  Document title: CRJ Series CRJ1000 fact sheet, June 2016
+  Source URL: https://www.aerocontact.com/public/img/aviaexpo/produits/catalogues/288/CRJ-Series_CRJ-1000_Factsheet_201607_EN.pdf
+  Page or section: p. 2, normal cruise speed and maximum fuselage diameter
+  Applicability: CL-600-2E25
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 447
+  Unit: kt
+  Status: manufacturer-published-planning
+  Source: bombardier_crj1000_factsheet_201606
+  Document title: CRJ Series CRJ1000 fact sheet, June 2016
+  Source URL: https://www.aerocontact.com/public/img/aviaexpo/produits/catalogues/288/CRJ-Series_CRJ-1000_Factsheet_201607_EN.pdf
+  Page or section: p. 2, normal cruise speed and maximum fuselage diameter
+  Applicability: CL-600-2E25
+END FIELD
+
+FIELD fuselage.width
+  Value: 2.7
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: bombardier_crj1000_factsheet_201606
+  Document title: CRJ Series CRJ1000 fact sheet, June 2016
+  Source URL: https://www.aerocontact.com/public/img/aviaexpo/produits/catalogues/288/CRJ-Series_CRJ-1000_Factsheet_201607_EN.pdf
+  Page or section: p. 2, normal cruise speed and maximum fuselage diameter
+  Applicability: CL-600-2E25
+END FIELD
+
+WING AND TAIL GEOMETRY
+
+FIELD wing.area
+  Value: 77.4
+  Unit: m2
+  Status: manufacturer-published-planning
+  Source: bombardier_crj1000_factsheet_201606
+  Source URL: https://www.aerocontact.com/public/img/aviaexpo/produits/catalogues/288/CRJ-Series_CRJ-1000_Factsheet_201607_EN.pdf
+  Document title: CRJ Series CRJ1000 fact sheet, June 2016
+  Page or section: p. 2, external dimensions
+  Applicability: CL-600-2E25
+  Notes: Net wing area as labelled in fact sheet.
+END FIELD
+
+FIELD wing.span
+  Value: 26.2
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: bombardier_crj1000_factsheet_201606
+  Source URL: https://www.aerocontact.com/public/img/aviaexpo/produits/catalogues/288/CRJ-Series_CRJ-1000_Factsheet_201607_EN.pdf
+  Document title: CRJ Series CRJ1000 fact sheet, June 2016
+  Page or section: p. 2, external dimensions
+  Applicability: CL-600-2E25
+END FIELD
+
+FIELD wing.mac
+  Value: 3.48
+  Unit: m
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Source URL: https://www.easa.europa.eu/en/downloads/111186/en
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Page or section: Section 6, pp. 42–45, technical characteristics and limitations
+  Applicability: CL-600-2E25
+  Notes: Mean aerodynamic chord, p. 44.
+END FIELD
+
+FIELD wing.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD wing.t/c
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD wing.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD wing.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD wing.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD wing.aspect_ratio
+  Value: 8.868734
+  Unit: nondimensional
+  Status: calculated-from-published-inputs
+  Source: bombardier_crj1000_factsheet_201606
+  Formula: span^2 / area
+  Inputs: span=26.2 m; area=77.4 m2
+END FIELD
+
+FIELD wing.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD wing.airfoil_class
+  Value: null
+  Unit: class
+  Status: unresolved
+  Source: -
+  Reason unavailable: No source gives the airfoil generation; the wave drag model uses the default technology factor.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD horizontal_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD horizontal_tail.span
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD horizontal_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD horizontal_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD horizontal_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD horizontal_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD horizontal_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD horizontal_tail.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD horizontal_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD horizontal_tail.elevator_area_ratio
+  Value: 0.31
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: bombardier_crj1000_apm_csp_d020_r8
+  Document title: CRJ1000 Airport Planning Manual, CSP D-020, revision 8
+  Page or section: PDF p. 32 Fig. 1 sheet 2
+  Formula: Projected control polygon / gross tail polygon, including the control. Shoelace areas.
+  Inputs: 5972 / 19520.5 px², one half in plan view, outline extended to centreline.
+  Applicability: CRJX
+  Uncertainty: Approx. ±0.05, affected by hinge line, root closure and tip detail. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+FIELD vertical_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD vertical_tail.height
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD vertical_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD vertical_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD vertical_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD vertical_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD vertical_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD vertical_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima673_issue_3
+END FIELD
+
+FIELD vertical_tail.rudder_area_ratio
+  Value: 0.34
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: bombardier_crj1000_apm_csp_d020_r8
+  Document title: CRJ1000 Airport Planning Manual, CSP D-020, revision 8
+  Page or section: PDF p. 31 Fig. 1 sheet 1
+  Formula: Projected control polygon / gross tail polygon, including the control. Shoelace areas.
+  Inputs: 5176 / 15426.5 px², side view, main fin above fuselage, excluding dorsal fairing.
+  Applicability: CRJX
+  Uncertainty: Approx. ±0.05, affected by hinge line, root closure and tip detail. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.settings.flaps 1.flap_angle_deg
+  Value: 1.0
+  Unit: deg
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Page or section: Section 6, p. 43, VFE table
+  Applicability: CL-600-2E25
+  Notes: Angles explicitly marked in degrees in the flap speed table.
+END FIELD
+
+FIELD flaps.settings.flaps 8.flap_angle_deg
+  Value: 8.0
+  Unit: deg
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Page or section: Section 6, p. 43, VFE table
+  Applicability: CL-600-2E25
+  Notes: Angles explicitly marked in degrees in the flap speed table.
+END FIELD
+
+FIELD flaps.settings.flaps 20.flap_angle_deg
+  Value: 20.0
+  Unit: deg
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Page or section: Section 6, p. 43, VFE table
+  Applicability: CL-600-2E25
+  Notes: Angles explicitly marked in degrees in the flap speed table.
+END FIELD
+
+FIELD flaps.settings.flaps 30.flap_angle_deg
+  Value: 30.0
+  Unit: deg
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Page or section: Section 6, p. 43, VFE table
+  Applicability: CL-600-2E25
+  Notes: Angles explicitly marked in degrees in the flap speed table.
+END FIELD
+
+FIELD flaps.settings.flaps 45.flap_angle_deg
+  Value: 45.0
+  Unit: deg
+  Status: certified-published
+  Source: easa_ima673_issue_3
+  Document title: EASA.IM.A.673 - CL-600 Regional Jet series
+  Page or section: Section 6, p. 43, VFE table
+  Applicability: CL-600-2E25
+  Notes: Angles explicitly marked in degrees in the flap speed table.
+END FIELD
+
+FIELD flaps.settings.flaps 45.slats_extended
+  Value: True
+  Unit: -
+  Status: research-report
+  Source: bombardier_crj1000_apm_csp_d020_r8
+  Document title: CRJ1000 Airport Planning Manual, CSP D-020, revision 8
+  Page or section: PDF pp. 73–75, landing field length and speed
+  Applicability: CRJX
+  Notes: Extended slats specified for the 45° landing charts. Angle unspecified.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.616, 0.75]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_crj1000_apm_csp_d020_r8
+  Document title: CRJ1000 Airport Planning Manual, CSP D-020, revision 8
+  Page or section: PDF p. 32 Fig. 1 sheet 2
+  Applicability: CRJX
+  Notes: Top view, |y − 1331| / 653 px at y=(929, 841). Approx. ±0.03. Outer trailing-edge panel.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.34
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_crj1000_apm_csp_d020_r8
+  Document title: CRJ1000 Airport Planning Manual, CSP D-020, revision 8
+  Page or section: PDF p. 32 Fig. 1 sheet 2
+  Applicability: CRJX
+  Notes: Mean panel chord / local wing chord at y = 860, 880 px. Approx. ±0.04. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+DRAG MODEL
+  Active aerox physical drag model and reference-condition polar snapshot.
+  Scaled or substituted geometry fields: wing.t/c, wing.sweep, fuselage.width, fuselage.height, horizontal_tail.area, horizontal_tail.mac, vertical_tail.area, vertical_tail.mac, wing.root_chord, horizontal_tail.sweep, vertical_tail.sweep, engine.fan_diameter, engine.nacelle_max_diameter, engine.nacelle_length
+
+FIELD drag.model
+  Value: aerox-geometry-drag-v2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: configuration=clean; tier=D-class-scaled; confidence=low; e_span=0.9326; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
+  Zero-lift terms at reference (drag counts): wing=50.85; fuselage=105.91; horizontal_tail=18.10; vertical_tail=11.53; nacelles=12.95; pylons=1.73; fuselage_upsweep=8.82; control_surface_gaps=1.15; nacelle_base=2.46; roughness_excrescence=19.22
+  Applicability: Active clean model; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.configuration
+  Value: clean
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.geometry_tier
+  Value: D-class-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.reference_altitude_ft
+  Value: 41000.0
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_mach
+  Value: 0.78
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_reynolds_per_m
+  Value: 4651723.9
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: altitude=41000.0 ft; Mach=0.780000; ISA temperature and density
+END FIELD
+FIELD drag.span_efficiency_factor
+  Value: 0.932634
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.unresolved_fraction_of_resolved_drag
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.roughness_excrescence_fraction
+  Value: 0.09
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.wave_drag_model
+  Value: aerox-korn-lock-wave-v1
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_source_tier
+  Value: D-class-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_technology_factor
+  Value: 0.95
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+END DRAG MODEL

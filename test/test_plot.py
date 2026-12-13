@@ -189,3 +189,40 @@ def test_control_surfaces_lie_on_their_surfaces():
                 assert np.all(xyz >= lo - tol) and np.all(xyz <= hi + tol), code
                 # Leading-edge corners ahead of the trailing-edge corners.
                 assert np.all(c[[0, 1], 0] < c[[3, 2], 0]), code
+
+
+@pytest.mark.parametrize(
+    "code", ["C919", "AJ27", "MD81", "MD82", "MD83", "MD87", "MD88", "MD90"]
+)
+def test_control_geometry_does_not_imply_slat_angles(code):
+    from aerox.plot import viewer_data
+
+    aircraft = load_aircraft(code)
+    data = viewer_data([aircraft])[code]
+    assert {c["name"] for c in data["controls"]} == {
+        "flap",
+        "slat",
+        "aileron",
+        "spoiler",
+        "elevator",
+        "rudder",
+    }
+    if code in {"C919", "AJ27"}:
+        assert data["settings"] == []
+    else:
+        assert aircraft.flaps.eta_outboard == aircraft.aileron.span_limits[0]
+        assert [angle for _, angle, _ in data["settings"]] == [0, 11, 15, 28, 40]
+        for name, _, slat in data["settings"]:
+            assert aircraft.flaps.settings[name].slats_extended is True
+            assert slat is None
+
+
+@pytest.mark.parametrize("code", ["DH8B", "DH8C"])
+def test_dash8_control_surface_hosts(code):
+    geometry = aircraft_geometry(load_aircraft(code))
+    rows = {r[0]: r[1] for r in geometry.details["wing"]["rows"]}
+    assert rows["Position"] == "high wing"
+    assert "T-tail" in geometry.details["horizontal_tail"]["title"]
+    assert {"aileron", "spoiler", "rudder", "elevator"} <= {
+        control["name"] for control in geometry.controls
+    }

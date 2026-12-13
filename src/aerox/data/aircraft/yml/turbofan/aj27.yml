@@ -1,0 +1,129 @@
+aircraft: COMAC C909 (ARJ21-700)
+icao: AJ27
+iata: null
+subtypes: null
+certification:
+  model: ARJ21-700
+  authority: Civil Aviation Administration of China
+  type_certificate: TC0023A
+  issue: null
+  issue_date: null
+mtow: 40500
+mlw: 37665
+mzfw: 34163
+minimum_weight: null
+oew: 24955
+mfc: 12838
+vmo: 293
+mmo: 0.82
+ceiling: 39000
+icao_wtc: medium
+eu_wtc: null
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: 97
+  high: 90
+  low: 68
+fuselage:
+  length: 33.464
+  height: 3.61
+  width: 3.34
+wing:
+  area: 79.86
+  span: 27.287
+  mac: null
+  sweep: 25
+  t/c: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  aspect_ratio: 9.323571
+  dihedral: null
+  airfoil_class: supercritical
+horizontal_tail:
+  area: null
+  span: 10.5
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  dihedral: null
+  arm: null
+  elevator_area_ratio: 0.33
+vertical_tail:
+  area: null
+  height: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  arm: null
+  rudder_area_ratio: 0.42
+flaps:
+  type: double-slotted
+  area: null
+  eta_inboard: 0.124
+  eta_outboard: 0.78
+  flapped_area_ratio: 0.69
+  chord_ratio: null
+  slatted_area_ratio: 0.76
+  settings: null
+aileron:
+  span_limits:
+  - 0.78
+  - 0.929
+  chord_ratio: 0.29
+spoiler:
+  span_limits:
+  - 0.244
+  - 0.705
+  chord_ratio: 0.15
+engine:
+  type: turbofan
+  mount: rear fuselage
+  number: 2
+  default: CF34-10A16
+  options:
+  - CF34-10A16
+  - CF34-10A16-C
+  - CF34-10A16-D
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: C-partially-scaled
+  confidence: low
+  reference_altitude_ft: 39000.0
+  reference_mach: 0.78
+  reference_reynolds_per_m: 5121082.1
+  span_efficiency_factor: 0.943428
+  unresolved_fraction_of_resolved_drag: null
+  roughness_excrescence_fraction: 0.09
+  wave_drag_model: aerox-korn-lock-wave-v1
+  wave_drag_source_tier: C-airfoil-class
+  wave_drag_confidence: low
+  wave_drag_technology_factor: 0.95
+kinematic:
+  takeoff_distance_m: null
+  takeoff_v2: null
+  climb_to_fl50_ias: null
+  climb_to_fl50_vs: null
+  climb_to_fl150_ias: null
+  climb_to_fl150_vs: null
+  climb_to_fl240_ias: null
+  climb_to_fl240_vs: null
+  mach_climb_mach: null
+  mach_climb_vs: null
+  cruise_mach: 0.78
+  cruise_range_nm: 1200
+  cruise_tas: null
+  descent_to_fl240_mach: null
+  descent_to_fl240_vs: null
+  descent_to_fl100_ias: null
+  descent_to_fl100_vs: null
+  approach_ias: null
+  approach_vs: null
+  landing_distance_m: null
+  landing_ias: null

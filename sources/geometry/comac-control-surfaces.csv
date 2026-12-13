@@ -1,0 +1,7 @@
+icao,source_id,pdf_page,page_height_px,crop_left_px,crop_top_px,centre_y,tip_y,surface,inboard_y,outboard_y,chord_station_y,wing_LE_x,wing_TE_x,panel_forward_x,panel_aft_x
+C919,comac_c919_acap_r9,35,6900,2180,1260,759,62,flaps,682,231,,,,,
+C919,comac_c919_acap_r9,35,6900,2180,1260,759,62,aileron,231,116,173,375,450,432,450
+C919,comac_c919_acap_r9,35,6900,2180,1260,759,62,spoiler,582,243,435,241,369,330,355
+AJ27,comac_c909_acap_r13,29,6900,2340,1800,924,74,flaps,819,261,,,,,
+AJ27,comac_c909_acap_r13,29,6900,2340,1800,924,74,aileron,261,134,197,402,506,476,506
+AJ27,comac_c909_acap_r13,29,6900,2340,1800,924,74,spoiler,717,325,500,245,414,358,384

@@ -1,0 +1,846 @@
+AEROX AIRCRAFT SOURCE NOTES
+Aircraft: Boeing 737-600
+ICAO: B736
+Last reviewed: 2026-12-13
+Source ledger: sources/sources.yml
+
+CERTIFICATION SCOPE
+  Limits depend on the weight variant, cabin and installed modifications. Engine options cover the family.
+
+FIELD certification.model
+  Value: 737-600
+  Unit: -
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 36
+END FIELD
+
+FIELD certification.authority
+  Value: EASA
+  Unit: -
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 36
+END FIELD
+
+FIELD certification.type_certificate
+  Value: EASA.IM.A.120
+  Unit: -
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 36
+END FIELD
+
+FIELD certification.issue
+  Value: 30
+  Unit: -
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 36
+END FIELD
+
+FIELD certification.issue_date
+  Value: 2026-10-28
+  Unit: -
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 36
+END FIELD
+
+FIELD mtow
+  Value: 65997
+  Unit: kg
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 37
+  Applicability: 737-600
+END FIELD
+
+FIELD mlw
+  Value: 54657
+  Unit: kg
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 37
+  Applicability: 737-600
+END FIELD
+
+FIELD mzfw
+  Value: 51709
+  Unit: kg
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 37
+  Applicability: 737-600
+END FIELD
+
+FIELD ceiling
+  Value: 41000
+  Unit: ft
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 37
+  Applicability: 737-600
+END FIELD
+
+FIELD pax.max
+  Value: 145
+  Unit: passengers
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 37
+  Applicability: 737-600
+END FIELD
+
+FIELD oew
+  Value: 36378
+  Unit: kg
+  Status: manufacturer-published-planning
+  Source: boeing_737_ng_acap_rev_c_2025_10
+  Page or section: PDF p. 23, operating empty weight
+  Applicability: Indicative layout only. Actual cabin mass varies.
+END FIELD
+
+FIELD mfc
+  Value: 26024
+  Unit: L
+  Status: manufacturer-published-planning
+  Source: boeing_737_ng_acap_rev_c_2025_10
+  Page or section: PDF p. 23, usable fuel
+  Applicability: Tank fit and weight variant dependent.
+END FIELD
+
+FIELD engine.type
+  Value: turbofan
+  Unit: -
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 36
+  Applicability: Representative EEDB spellings only. Default is a modeling choice. Underwing installation.
+END FIELD
+
+FIELD engine.mount
+  Value: wing
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 36
+  Applicability: Representative EEDB spellings only. Default is a modeling choice. Underwing installation.
+END FIELD
+
+FIELD engine.number
+  Value: 2
+  Unit: -
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 36
+  Applicability: Representative EEDB spellings only. Default is a modeling choice. Underwing installation.
+END FIELD
+
+FIELD engine.default
+  Value: CFM56-7B22
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 36
+  Applicability: Representative EEDB spellings only. Default is a modeling choice. Underwing installation.
+END FIELD
+
+FIELD engine.options
+  Value: ['CFM56-7B22', 'CFM56-7B18/3', 'CFM56-7B20', 'CFM56-7B20/2', 'CFM56-7B20/3', 'CFM56-7B20E', 'CFM56-7B22/2', 'CFM56-7B22/3', 'CFM56-7B22E']
+  Unit: -
+  Status: certified-published
+  Source: easa_ima120_issue_30
+  Page or section: PDF p. 36
+  Applicability: Representative EEDB spellings only. Default is a modeling choice. Underwing installation.
+END FIELD
+
+FIELD fuselage.length
+  Value: 31.24
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: boeing_737_ng_acap_rev_c_2025_10
+  Page or section: PDF p. 30, §2.2.1
+  Applicability: Boeing 737-600
+END FIELD
+
+FIELD fuselage.width
+  Value: 3.76
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: boeing_737_ng_acap_rev_c_2025_10
+  Page or section: PDF p. 30, §2.2.1
+  Applicability: Exterior barrel.
+END FIELD
+
+FIELD fuselage.height
+  Value: 3.76
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: boeing_737_ng_acap_rev_c_2025_10
+  Page or section: PDF p. 30, §2.2.1
+  Applicability: Circular section approximation using exterior width.
+END FIELD
+
+FIELD icao_wtc
+  Value: medium
+  Unit: -
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Type of aircraft: WTC
+END FIELD
+
+FIELD eu_wtc
+  Value: upper medium
+  Unit: -
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Type of aircraft: RECAT-EU
+END FIELD
+
+INDICATIVE KINEMATICS
+  Typical EUROCONTROL profile. Weight and conditions may differ from the certificate limits.
+
+FIELD kinematic.takeoff_distance_m
+  Value: 1900
+  Unit: m
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, takeoff
+END FIELD
+
+FIELD kinematic.takeoff_v2
+  Value: 135
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, takeoff
+END FIELD
+
+FIELD kinematic.climb_to_fl50_ias
+  Value: 185
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.climb_to_fl50_vs
+  Value: 3000
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.climb_to_fl150_ias
+  Value: 250
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.climb_to_fl150_vs
+  Value: 2500
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.climb_to_fl240_ias
+  Value: 250
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.climb_to_fl240_vs
+  Value: 2000
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.mach_climb_mach
+  Value: 0.72
+  Unit: Mach
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, mach
+END FIELD
+
+FIELD kinematic.mach_climb_vs
+  Value: 1500
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, mach
+END FIELD
+
+FIELD kinematic.cruise_mach
+  Value: 0.78
+  Unit: Mach
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, cruise
+END FIELD
+
+FIELD kinematic.cruise_range_nm
+  Value: 3200
+  Unit: NM
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, cruise
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 460
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, cruise
+END FIELD
+
+FIELD kinematic.descent_to_fl240_mach
+  Value: 0.78
+  Unit: Mach
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, descent
+END FIELD
+
+FIELD kinematic.descent_to_fl240_vs
+  Value: 1000
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, descent
+END FIELD
+
+FIELD kinematic.descent_to_fl100_ias
+  Value: 280
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, descent
+END FIELD
+
+FIELD kinematic.descent_to_fl100_vs
+  Value: 3500
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, descent
+END FIELD
+
+FIELD kinematic.approach_ias
+  Value: 250
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, approach
+END FIELD
+
+FIELD kinematic.approach_vs
+  Value: 1500
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, approach
+END FIELD
+
+FIELD kinematic.landing_distance_m
+  Value: 1300
+  Unit: m
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, landing
+END FIELD
+
+FIELD kinematic.landing_ias
+  Value: 130
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_b736
+  Page or section: Aircraft performance table, landing
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: double-slotted
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_2_xls
+  Page or section: Data A Table 2B, column 737-700, rows "Trailing Edge Flaps Type", "Flap Span/Wing Span", "Area (m2)"
+  Applicability: Transferred from B737 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Jenkinson code: letter F/S, digit = number of slots (legend not printed on the companion site; reading F=Fowler, S=slotted is an inference) Interpreted source type code: S2.
+END FIELD
+
+FIELD flaps.eta_outboard
+  Value: 0.599
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_2_xls
+  Page or section: Data A Table 2B, column 737-700, rows "Trailing Edge Flaps Type", "Flap Span/Wing Span", "Area (m2)"
+  Applicability: Transferred from B737 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Jenkinson "Flap Span/Wing Span"; CAD checks (A320, 737-800) show it equals the outboard flap station / semi-span from the centreline, not the net flapped span Outboard station interpretation checked on A320 and B738 drawings.
+END FIELD
+
+FIELD flaps.lever_positions
+  Value: ['UP', '1', '2', '5', '10', '15', '25', '30', '40']
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: b737ng_controls_summary
+  Page or section: Flap and Slat Sequencing
+  Applicability: Transferred from B737 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Lever markings only. Numeric labels do not establish physical surface angles.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.617, 0.823]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_737_800_cad_3view
+  Page or section: 737-800.dxf top view, polyline 3EC4
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: 737-800 stations
+  Applicability: Transferred from B737 assuming a common wing and devices. Variant differences unresolved.
+  Uncertainty: +/-0.015
+  Notes: Sister value from the 737-800 drawing; the 737-700/-800/-900 share the wing.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.19
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_737_800_cad_3view
+  Page or section: 737-800.dxf top view, hinge 3EC4
+  Formula: (trailing edge - hinge line) / local wing chord, in the stream direction
+  Inputs: 737-800 chord ratio
+  Applicability: Transferred from B737 assuming a common wing and devices. Variant differences unresolved.
+  Uncertainty: +/-0.02
+  Notes: Sister value from the 737-800 drawing; the 737-700/-800/-900 share the wing.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.128, 0.609]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_737_800_cad_3view
+  Page or section: 737-800.dxf top view, spoiler outlines 4209, 407E, 3F2A and 3F53
+  Formula: eta = station distance from the aircraft centreline / record semi-span, in the top view
+  Inputs: inboard end y=-411.9; outboard end y=-736.4; centreline y=-325.3; semi-span 675.2 units
+  Applicability: Transferred from B737 assuming a common wing and devices. Variant differences unresolved.
+  Uncertainty: +/-0.02
+  Notes: Four outboard panels (eta 0.296 to 0.609) and one inboard panel (4209, eta 0.128 to 0.265). The inboard panel is probably a ground spoiler; its identification is not certain. The limits include it. The chord ratio of the outboard panels (0.16 to 0.18) is not adopted. Measured on the drawing; rows B738 in sources/geometry/control-surface-cad-measurements.csv. Sister-subtype fill from the 737-800 drawing: the 737-700 and 737-900 have the same wing.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.17
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_737_800_cad_3view | boeing_arff_737_2024
+  Page or section: 737-800.dxf top view 402B/4001/3FE5/3F2A, ARFF 737.1.6
+  Formula: Mean of three local panel chord / wing chord ratios
+  Inputs: Outboard panel ratios 0.158, 0.168, 0.181. Inboard examples 0.091 and 0.105 excluded.
+  Applicability: Representative outer panel transferred from 737-800 within NG family.
+  Uncertainty: +/-0.04, panel and variant differences.
+END FIELD
+
+WING AND TAIL GEOMETRY
+
+FIELD wing.area
+  Value: 124.6
+  Unit: m2
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a
+  Source URL: https://booksite.elsevier.com/9780340741528/appendices/data%2Da/table-1/table.htm
+  Document title: Civil Jet Aircraft Design, Data A: Aircraft Data File
+  Page or section: Data A Table 2, column 737-700
+  Inputs: Wing: Area (m2) 124.60
+  Applicability: Assumes common wing with B737. 737-700 wing reference area without winglets; the source does not state the area definition
+  Uncertainty: Transferred family value, not measured on B736.
+  Notes: Poll and Schumann (2021, Table 1) list the same 124.6 m2 for the 737-600 to -900ER.
+END FIELD
+
+FIELD wing.span
+  Value: 34.32
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: boeing_737_ng_acap_rev_c_2025_10
+  Source URL: https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737NG_REV_C.pdf
+  Document title: 737-600 through 737-900 Airplane Characteristics for Airport Planning
+  Page or section: PDF p. 30, §2.2.1
+  Applicability: Basic wing without optional winglets.
+END FIELD
+
+FIELD wing.mac
+  Value: 4.17
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: aerox_legacy_aircraft_database
+  Document title: aerox bundled aircraft database, original compact format
+  Page or section: B737 / wing.mac
+  Applicability: Assumes common wing with B737.
+  Uncertainty: Transferred family value, not measured on B736.
+END FIELD
+
+FIELD wing.sweep
+  Value: 25
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: aerox_legacy_aircraft_database
+  Document title: aerox bundled aircraft database, original compact format
+  Page or section: B737 / wing.sweep
+  Applicability: Assumes common wing with B737.
+  Uncertainty: Transferred family value, not measured on B736.
+END FIELD
+
+FIELD wing.t/c
+  Value: 0.112
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: obert_2009_aerodynamic_design_of_transport_aircraft
+  Source URL: https://doi.org/10.3233/978-1-58603-970-7-i
+  Document title: Aerodynamic Design of Transport Aircraft
+  Page or section: pp. 235 and 260, Fig. 24.59
+  Formula: (root + 3 x outer) / 4, the average of the Jenkinson data tables
+  Inputs: root 0.154 (737-100/-200 root, only slightly modified); outer wing 0.098 = 0.9 x A320 outer wing 0.109
+  Applicability: Assumes common wing with B737. Boeing 737-800 wing
+  Uncertainty: Transferred family value, not measured on B736.
+  Notes: Same wing as the B738 record; sister-subtype fill. The 737 MAX keeps the 737 Next Generation wing box and sections; this is an assumption for the MAX records.
+END FIELD
+
+FIELD wing.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD wing.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD wing.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD wing.aspect_ratio
+  Value: 9.453149
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: boeing_737_ng_acap_rev_c_2025_10 | jenkinson_simpkin_rhodes_1999_data_a
+  Formula: span^2 / area
+  Inputs: span=34.32 m; area=124.6 m2
+END FIELD
+
+FIELD wing.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD wing.airfoil_class
+  Value: supercritical
+  Unit: class
+  Status: inferred-with-uncertainty
+  Source: obert_2009_aerodynamic_design_of_transport_aircraft
+  Source URL: https://doi.org/10.3233/978-1-58603-970-7-i
+  Document title: Aerodynamic Design of Transport Aircraft
+  Page or section: Obert p. 235 (new supercritical outer-wing section on the 737-600 to -900)
+  Applicability: Assumes common wing with B737. Boeing 737 Next Generation wing
+  Uncertainty: Transferred family value, not measured on B736.
+END FIELD
+
+FIELD horizontal_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD horizontal_tail.span
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD horizontal_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD horizontal_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD horizontal_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD horizontal_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD horizontal_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD horizontal_tail.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD horizontal_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD horizontal_tail.elevator_area_ratio
+  Value: 0.22
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: boeing_737_800_cad_3view | boeing_arff_737_2024 | boeing_737_ng_acap_rev_c_2025_10
+  Page or section: 737-800.dxf top view 3191/31BA/31C5, ARFF 737.1.6, ACAP 2.2.1 and 2.2.5
+  Formula: Polygon area of movable panel / gross tail polygon area, including panel
+  Inputs: Original CAD units, one half, edges extrapolated to y=-325.32, tab included. Panel 5552.5, gross 25468.4 in squared drawing units.
+  Applicability: Transferred 737-800 panel geometry to 737-600 from common NG tail layout in Boeing ARFF and matching 14.35 m tail span.
+  Uncertainty: +/-0.05, approximate panel outlines and sibling transfer.
+END FIELD
+
+FIELD vertical_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD vertical_tail.height
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD vertical_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD vertical_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD vertical_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD vertical_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD vertical_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD vertical_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima120_issue_30
+END FIELD
+
+FIELD vertical_tail.rudder_area_ratio
+  Value: 0.27
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: boeing_737_800_cad_3view | boeing_arff_737_2024 | boeing_737_ng_acap_rev_c_2025_10
+  Page or section: 737-800.dxf side view 22B4/1A0E/22C0, ARFF 737.1.6, ACAP 2.2.1 and 2.2.5
+  Formula: Polygon area of movable panel / gross tail polygon area, including panel
+  Inputs: Original CAD units, main fin excluding dorsal fillet, tab included. Panel 9952.3, gross 37282.3 in squared drawing units.
+  Applicability: Transferred 737-800 panel geometry to 737-600 from common NG tail layout in Boeing ARFF and matching 14.35 m tail span.
+  Uncertainty: +/-0.05, approximate panel outlines and sibling transfer.
+END FIELD
+
+DRAG MODEL
+  Active aerox physical drag model and reference-condition polar snapshot.
+  Scaled or substituted geometry fields: horizontal_tail.area, horizontal_tail.mac, vertical_tail.area, vertical_tail.mac, wing.root_chord, horizontal_tail.sweep, vertical_tail.sweep, engine.nacelle_max_diameter, engine.nacelle_length
+
+FIELD drag.model
+  Value: aerox-geometry-drag-v2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9488; roughness_excrescence/computed=0.0900; nacelle_tier=B-fan-diameter-ratio
+  Zero-lift terms at reference (drag counts): wing=53.65; fuselage=53.85; horizontal_tail=17.59; vertical_tail=11.21; nacelles=11.28; pylons=1.73; fuselage_upsweep=5.35; control_surface_gaps=1.15; nacelle_base=1.98; roughness_excrescence=14.20
+  Applicability: Active clean model; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.configuration
+  Value: clean
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.geometry_tier
+  Value: B-observed-core-scaled-tails
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.confidence
+  Value: medium-low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.reference_altitude_ft
+  Value: 41000.0
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_mach
+  Value: 0.78
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_reynolds_per_m
+  Value: 4651723.9
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: altitude=41000.0 ft; Mach=0.780000; ISA temperature and density
+END FIELD
+FIELD drag.span_efficiency_factor
+  Value: 0.948762
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.unresolved_fraction_of_resolved_drag
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.roughness_excrescence_fraction
+  Value: 0.09
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.wave_drag_model
+  Value: aerox-korn-lock-wave-v1
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_source_tier
+  Value: C-airfoil-class
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_technology_factor
+  Value: 0.95
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+  Inputs: wing.airfoil_class=supercritical; Korn factor 0.95 of the class from mason_2019_configuration_aerodynamics_drag (eq. 7-3) | torenbeek_2013_advanced_aircraft_design (section 10.6.4) | gur_mason_schetz_full_configuration_drag_2010
+END FIELD
+END DRAG MODEL

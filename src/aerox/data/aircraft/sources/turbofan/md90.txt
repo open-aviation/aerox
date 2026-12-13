@@ -1,0 +1,804 @@
+AEROX AIRCRAFT SOURCE NOTES
+Aircraft: McDonnell Douglas MD-90-30ER
+ICAO: MD90
+Last reviewed: 2026-12-13
+Source ledger: sources/sources.yml
+
+CERTIFICATION SCOPE
+  Model or family: MD-90-30
+  Authority: FAA
+  Type certificate: A6WE
+  Applicability: Representative planning configuration. Individual certified limits vary with equipment and modifications.
+
+TYPE-CERTIFICATE AND LIMIT PARAMETERS
+
+FIELD certification.model
+  Value: MD-90-30
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD certification.authority
+  Value: FAA
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD certification.type_certificate
+  Value: A6WE
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD certification.issue
+  Value: 30
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD certification.issue_date
+  Value: 2014-03-25
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD vmo
+  Value: 340
+  Unit: kt
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Operating envelope, subject to the applicable flight manual and equipment.
+END FIELD
+
+FIELD mmo
+  Value: 0.84
+  Unit: Mach
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Operating envelope, subject to the applicable flight manual and equipment.
+END FIELD
+
+FIELD ceiling
+  Value: 37000
+  Unit: ft
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Operating envelope, subject to the applicable flight manual and equipment.
+END FIELD
+
+FIELD mtow
+  Value: 76204
+  Unit: kg
+  Status: manufacturer-published
+  Source: boeing_md90_acap
+  Page or section: Boeing airport planning manual, 2.1, p. 2-2
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Use the MD-90-30ER column or drawing. Planning values vary by configuration.
+END FIELD
+
+FIELD mlw
+  Value: 64410
+  Unit: kg
+  Status: manufacturer-published
+  Source: boeing_md90_acap
+  Page or section: Boeing airport planning manual, 2.1, p. 2-2
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Use the MD-90-30ER column or drawing. Planning values vary by configuration.
+END FIELD
+
+FIELD mzfw
+  Value: 59874
+  Unit: kg
+  Status: manufacturer-published
+  Source: boeing_md90_acap
+  Page or section: Boeing airport planning manual, 2.1, p. 2-2
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Use the MD-90-30ER column or drawing. Planning values vary by configuration.
+END FIELD
+
+FIELD oew
+  Value: 40396
+  Unit: kg
+  Status: manufacturer-published
+  Source: boeing_md90_acap
+  Page or section: Boeing airport planning manual, 2.1, p. 2-2
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Use the MD-90-30ER column or drawing. Planning values vary by configuration.
+END FIELD
+
+FIELD mfc
+  Value: 24242
+  Unit: L
+  Status: manufacturer-published
+  Source: boeing_md90_acap
+  Page or section: Boeing airport planning manual, 2.1, p. 2-2
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Use the MD-90-30ER column or drawing. Planning values vary by configuration.
+END FIELD
+
+FIELD pax.max
+  Value: 172
+  Unit: seats
+  Status: manufacturer-published
+  Source: boeing_md90_acap
+  Page or section: Boeing airport planning manual, 2.1, p. 2-2
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Use the MD-90-30ER column or drawing. Planning values vary by configuration.
+END FIELD
+
+FIELD fuselage.length
+  Value: 43.03
+  Unit: m
+  Status: manufacturer-published
+  Source: boeing_md90_acap
+  Page or section: Boeing airport planning manual, 2.2, p. 2-3
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Use the MD-90-30ER column or drawing. Planning values vary by configuration.
+END FIELD
+
+FIELD fuselage.width
+  Value: 3.61
+  Unit: m
+  Status: manufacturer-published
+  Source: boeing_md90_acap
+  Page or section: Boeing airport planning manual, 2.2, p. 2-3
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Use the MD-90-30ER column or drawing. Planning values vary by configuration.
+END FIELD
+
+FIELD engine.type
+  Value: turbofan
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD engine.number
+  Value: 2
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD engine.options
+  Value: ['V2525-D5', 'V2528-D5']
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD engine.default
+  Value: V2528-D5
+  Status: inferred-with-uncertainty
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE revision 30, section XVII
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Representative selection from approved options.
+END FIELD
+
+FIELD engine.mount
+  Value: rear
+  Status: manufacturer-published
+  Source: boeing_md90_acap
+  Page or section: Boeing airport planning manual, 2.2, general dimensions
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Use the MD-90-30ER column or drawing. Planning values vary by configuration.
+END FIELD
+
+FIELD fuselage.height
+  Value: 3.61
+  Unit: m
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 7, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: double-slotted
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 19, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: S2 interpreted as two slots.
+END FIELD
+
+FIELD flaps.eta_inboard
+  Value: 0.102
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_md90_3view
+  Page or section: md90-3v.dxf, top view
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: CAD y=5.06 to 34.11. Stations = (y − -0.426) / (53.554 − -0.426). Approximate panel boundaries in the planning drawing. Flap run from body side to aileron. Drawing endpoints supersede the handbook span fraction.
+END FIELD
+
+FIELD flaps.eta_outboard
+  Value: 0.64
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_md90_3view
+  Page or section: md90-3v.dxf, top view
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: CAD y=5.06 to 34.11. Stations = (y − -0.426) / (53.554 − -0.426). Approximate panel boundaries in the planning drawing. Flap run from body side to aileron. Drawing endpoints supersede the handbook span fraction.
+END FIELD
+
+FIELD flaps.flapped_area_ratio
+  Value: 0.662
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_md90_3view | jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: md90-3v.dxf, top view and Jenkinson Data A wing area
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Both wings, full chords from the fuselage to the device end. Twice the shoelace area of [(472.07, 5.06), (487.51, 34.11), (496.42, 34.11), (492.26, 15.93), (492.26, 5.06)] × 0.3048² = 74.34 m² divided by 112.3 m². Straight edges approximate the body fillet and tip. Small panel gaps ignored.
+END FIELD
+
+FIELD flaps.slatted_area_ratio
+  Value: 0.845
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_md90_3view | jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: md90-3v.dxf, top view and Jenkinson Data A wing area
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Both wings, full chords from the fuselage to the device end. Twice the shoelace area of [(472.07, 5.06), (496.81, 51.62), (501.03, 51.62), (499.97, 49.61), (492.26, 15.93), (492.26, 5.06)] × 0.3048² = 94.85 m² divided by 112.3 m². Straight edges approximate the body fillet and tip. Small panel gaps ignored.
+END FIELD
+
+FIELD flaps.settings.0/EXT.flap_angle_deg
+  Value: 0.0
+  Unit: deg
+  Status: research-report
+  Source: asc_afr_11_09_001
+  Page or section: MD-90 FCOM NP.70.5–6, PDF pp. 124–125
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Nominal flap setting with slats at T.O.. Slat angle unknown. Zero flap with slats deployed differs from clean.
+END FIELD
+
+FIELD flaps.settings.0/EXT.slats_extended
+  Value: True
+  Unit: -
+  Status: research-report
+  Source: asc_afr_11_09_001
+  Page or section: MD-90 FCOM NP.70.5–6, PDF pp. 124–125
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Nominal flap setting with slats at T.O.. Slat angle unknown. Zero flap with slats deployed differs from clean.
+END FIELD
+
+FIELD flaps.settings.11.flap_angle_deg
+  Value: 11.0
+  Unit: deg
+  Status: research-report
+  Source: asc_afr_11_09_001
+  Page or section: MD-90 FCOM NP.70.5–6, PDF pp. 124–125
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Nominal flap setting with slats at T.O.. Slat angle unknown. Zero flap with slats deployed differs from clean.
+END FIELD
+
+FIELD flaps.settings.11.slats_extended
+  Value: True
+  Unit: -
+  Status: research-report
+  Source: asc_afr_11_09_001
+  Page or section: MD-90 FCOM NP.70.5–6, PDF pp. 124–125
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Nominal flap setting with slats at T.O.. Slat angle unknown. Zero flap with slats deployed differs from clean.
+END FIELD
+
+FIELD flaps.settings.15.flap_angle_deg
+  Value: 15.0
+  Unit: deg
+  Status: research-report
+  Source: asc_afr_11_09_001
+  Page or section: MD-90 FCOM NP.70.5–6, PDF pp. 124–125
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Nominal flap setting with slats at T.O.. Slat angle unknown. Zero flap with slats deployed differs from clean.
+END FIELD
+
+FIELD flaps.settings.15.slats_extended
+  Value: True
+  Unit: -
+  Status: research-report
+  Source: asc_afr_11_09_001
+  Page or section: MD-90 FCOM NP.70.5–6, PDF pp. 124–125
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Nominal flap setting with slats at T.O.. Slat angle unknown. Zero flap with slats deployed differs from clean.
+END FIELD
+
+FIELD flaps.settings.28.flap_angle_deg
+  Value: 28.0
+  Unit: deg
+  Status: research-report
+  Source: asc_afr_11_09_001 | asc_aor_06_12_001
+  Page or section: MD-90 FCOM NP.70.5–6, PDF pp. 124–125 and PT.40.35, PDF p. 40
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Nominal flap setting with slats at LAND. Slat angle unknown. Zero flap with slats deployed differs from clean.
+END FIELD
+
+FIELD flaps.settings.28.slats_extended
+  Value: True
+  Unit: -
+  Status: research-report
+  Source: asc_afr_11_09_001 | asc_aor_06_12_001
+  Page or section: MD-90 FCOM NP.70.5–6, PDF pp. 124–125 and PT.40.35, PDF p. 40
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Nominal flap setting with slats at LAND. Slat angle unknown. Zero flap with slats deployed differs from clean.
+END FIELD
+
+FIELD flaps.settings.40.flap_angle_deg
+  Value: 40.0
+  Unit: deg
+  Status: research-report
+  Source: asc_afr_11_09_001 | asc_aor_06_12_001
+  Page or section: MD-90 FCOM NP.70.5–6, PDF pp. 124–125 and PT.40.35, PDF p. 40
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Nominal flap setting with slats at LAND. Slat angle unknown. Zero flap with slats deployed differs from clean.
+END FIELD
+
+FIELD flaps.settings.40.slats_extended
+  Value: True
+  Unit: -
+  Status: research-report
+  Source: asc_afr_11_09_001 | asc_aor_06_12_001
+  Page or section: MD-90 FCOM NP.70.5–6, PDF pp. 124–125 and PT.40.35, PDF p. 40
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Nominal flap setting with slats at LAND. Slat angle unknown. Zero flap with slats deployed differs from clean.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.64, 0.848]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_md90_3view
+  Page or section: md90-3v.dxf, top view
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: CAD y=34.11 to 45.35. Stations = (y − -0.426) / (53.554 − -0.426). Approximate panel boundaries in the planning drawing. Outboard panel including trim tab.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.26
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_md90_3view
+  Page or section: md90-3v.dxf, top view
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: At CAD y=39.730, (trailing edge − hinge) / (trailing edge − leading edge) = (497.708 − 495.825) / (497.708 − 490.495). Approximate mid-panel chord including tab.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.17, 0.604]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_md90_3view | asc_afr_11_09_001
+  Page or section: md90-3v.dxf, top view and ASC factual report p. 68
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: CAD y=8.73 to 32.18. Stations = (y − -0.426) / (53.554 − -0.426). Approximate panel boundaries in the planning drawing. Combined envelope of the inboard ground panel and two flight panels forward of the flaps. Interior gaps included.
+END FIELD
+
+INDICATIVE KINEMATICS
+
+FIELD kinematic.cruise_tas
+  Value: 437
+  Unit: kt
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson Data A, 6C rows 31–32
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Representative cruise at 35000 ft. Mach = 437 kt / 576.4 kt (ISA speed of sound, rounded).
+END FIELD
+
+FIELD kinematic.cruise_mach
+  Value: 0.758
+  Unit: Mach
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson Data A, 6C rows 31–32
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Representative cruise at 35000 ft. Mach = 437 kt / 576.4 kt (ISA speed of sound, rounded).
+END FIELD
+
+WING AND TAIL GEOMETRY
+
+FIELD wing.area
+  Value: 112.3
+  Unit: m2
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 11, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD wing.span
+  Value: 32.87
+  Unit: m
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 12, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD wing.mac
+  Value: 4.0259
+  Unit: m
+  Status: certified-published
+  Source: faa_a6we_rev_30
+  Page or section: FAA A6WE, MAC list following section XVIII
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: 158.5 in × 0.0254 m/in.
+END FIELD
+
+FIELD wing.sweep
+  Value: 24.5
+  Unit: deg
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 17, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD wing.t/c
+  Value: 0.11
+  Unit: nondimensional
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 16, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: 11 percent divided by 100.
+END FIELD
+
+FIELD wing.root_chord
+  Value: 5.7179736
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Formula: 2S / (b × (1 + taper))
+  Inputs: S=112.3 m2, b=32.87 m, taper=0.195
+  Notes: Equivalent trapezoid for this record. Actual local chords may differ.
+END FIELD
+
+FIELD wing.tip_chord
+  Value: 1.1150048
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Formula: taper × 2S / (b × (1 + taper))
+  Inputs: S=112.3 m2, b=32.87 m, taper=0.195
+  Notes: Equivalent trapezoid for this record. Actual local chords may differ.
+END FIELD
+
+FIELD wing.taper_ratio
+  Value: 0.195
+  Unit: nondimensional
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 15, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD wing.aspect_ratio
+  Value: 9.620988
+  Unit: nondimensional
+  Status: calculated-from-published-inputs
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 11, MD-90-30 and 12
+  Formula: span^2 / area
+  Inputs: span=32.87 m, area=112.3 m2
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD wing.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a6we_rev_30
+END FIELD
+
+FIELD wing.airfoil_class
+  Value: null
+  Unit: class
+  Status: unresolved
+  Source: -
+  Reason unavailable: No source gives the airfoil generation; the wave drag model uses the default technology factor.
+  Searched source: faa_a6we_rev_30
+END FIELD
+
+FIELD horizontal_tail.area
+  Value: 33
+  Unit: m2
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 34, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD horizontal_tail.span
+  Value: 12.25
+  Unit: m
+  Status: manufacturer-published
+  Source: boeing_md90_acap
+  Page or section: Boeing airport planning manual, 2.2, p. 2-3
+  Applicability: McDonnell Douglas MD-90-30ER
+  Notes: Use the MD-90-30ER column or drawing. Planning values vary by configuration.
+END FIELD
+
+FIELD horizontal_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a6we_rev_30
+END FIELD
+
+FIELD horizontal_tail.root_chord
+  Value: 3.9615846
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls | boeing_md90_acap
+  Formula: 2S / (b × (1 + taper))
+  Inputs: S=33 m2, b=12.25 m, taper=0.36
+  Notes: Equivalent trapezoid for this record. Actual local chords may differ.
+END FIELD
+
+FIELD horizontal_tail.tip_chord
+  Value: 1.4261705
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls | boeing_md90_acap
+  Formula: taper × 2S / (b × (1 + taper))
+  Inputs: S=33 m2, b=12.25 m, taper=0.36
+  Notes: Equivalent trapezoid for this record. Actual local chords may differ.
+END FIELD
+
+FIELD horizontal_tail.taper_ratio
+  Value: 0.36
+  Unit: nondimensional
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 37, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD horizontal_tail.sweep
+  Value: 30
+  Unit: deg
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 38, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD horizontal_tail.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a6we_rev_30
+END FIELD
+
+FIELD horizontal_tail.arm
+  Value: 18.6
+  Unit: m
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 39, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD horizontal_tail.elevator_area_ratio
+  Value: 0.279
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: boeing_md90_3view | jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: md90-3v.dxf, top view, Jenkinson Data A 6B
+  Formula: Shoelace area × copies × scale² / gross tail area
+  Inputs: [(544.95, 2.73), (553.03, 19.5), (554.66, 19.47), (549.22, 2.73)], 2 × 0.3048² gives 9.203 m2 over 33 m2
+  Applicability: McDonnell Douglas MD-90-30ER
+  Uncertainty: Approximate projected hinge-to-trailing-edge polygon including tabs. Small hinge offsets and cutouts simplified.
+END FIELD
+
+FIELD vertical_tail.area
+  Value: 21.4
+  Unit: m2
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 25, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD vertical_tail.height
+  Value: 4.7
+  Unit: m
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 26, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD vertical_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: faa_a6we_rev_30
+END FIELD
+
+FIELD vertical_tail.root_chord
+  Value: 5.1448491
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Formula: 2S / (b × (1 + taper))
+  Inputs: S=21.4 m2, b=4.7 m, taper=0.77
+  Notes: Equivalent trapezoid for this record. Actual local chords may differ.
+END FIELD
+
+FIELD vertical_tail.tip_chord
+  Value: 3.9615338
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Formula: taper × 2S / (b × (1 + taper))
+  Inputs: S=21.4 m2, b=4.7 m, taper=0.77
+  Notes: Equivalent trapezoid for this record. Actual local chords may differ.
+END FIELD
+
+FIELD vertical_tail.taper_ratio
+  Value: 0.77
+  Unit: nondimensional
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 28, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD vertical_tail.sweep
+  Value: 43
+  Unit: deg
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 29, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD vertical_tail.arm
+  Value: 15.6
+  Unit: m
+  Status: secondary-compilation
+  Source: jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: Jenkinson et al., Data A, 6B row 30, MD-90-30
+  Applicability: McDonnell Douglas MD-90-30ER
+END FIELD
+
+FIELD vertical_tail.rudder_area_ratio
+  Value: 0.27
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: boeing_md90_3view | jenkinson_simpkin_rhodes_1999_data_a_table_6_xls
+  Page or section: md90-3v.dxf, side view, Jenkinson Data A 6B
+  Formula: Shoelace area × copies × scale² / gross tail area
+  Inputs: [(537.86, 97.37), (546.8, 107.23), (551.95, 107.23), (543.75, 96.27)], 1 × 0.3048² gives 5.776 m2 over 21.4 m2
+  Applicability: McDonnell Douglas MD-90-30ER
+  Uncertainty: Approximate projected hinge-to-trailing-edge polygon including tabs. Small hinge offsets and cutouts simplified.
+END FIELD
+
+LEGACY PARAMETERS
+  Unresolved values remain null.
+
+DRAG MODEL
+  Active aerox physical drag model and reference-condition polar snapshot.
+  Scaled or substituted geometry fields: horizontal_tail.mac, vertical_tail.mac, engine.fan_diameter, engine.nacelle_max_diameter, engine.nacelle_length
+
+FIELD drag.model
+  Value: aerox-geometry-drag-v2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9487; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
+  Zero-lift terms at reference (drag counts): wing=51.82; fuselage=73.32; horizontal_tail=20.14; vertical_tail=12.50; nacelles=15.04; pylons=2.01; fuselage_upsweep=5.47; control_surface_gaps=1.12; nacelle_base=2.29; roughness_excrescence=16.53
+  Applicability: Active clean model; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.configuration
+  Value: clean
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.geometry_tier
+  Value: B-observed-core-scaled-tails
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.confidence
+  Value: medium-low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.reference_altitude_ft
+  Value: 35031.5
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_mach
+  Value: 0.758
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_reynolds_per_m
+  Value: 5944091.6
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: altitude=35031.5 ft; Mach=0.758000; ISA temperature and density
+END FIELD
+FIELD drag.span_efficiency_factor
+  Value: 0.948655
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.unresolved_fraction_of_resolved_drag
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.roughness_excrescence_fraction
+  Value: 0.09
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.wave_drag_model
+  Value: aerox-korn-lock-wave-v1
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_source_tier
+  Value: D-class-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_technology_factor
+  Value: 0.95
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+END DRAG MODEL

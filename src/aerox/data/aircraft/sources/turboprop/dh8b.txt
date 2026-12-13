@@ -1,0 +1,678 @@
+AEROX AIRCRAFT SOURCE NOTES
+Aircraft: De Havilland Canada Dash 8-200
+ICAO: DH8B
+Last reviewed: 2026-12-13
+Source ledger: sources/sources.yml
+
+TYPE-CERTIFICATE AND LIMIT PARAMETERS
+
+FIELD certification.model
+  Value: DHC-8-201 / -202
+  Unit: -
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+END FIELD
+
+FIELD certification.authority
+  Value: EASA
+  Unit: -
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+END FIELD
+
+FIELD certification.type_certificate
+  Value: EASA.IM.A.191
+  Unit: -
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+END FIELD
+
+FIELD certification.issue
+  Value: Issue 16
+  Unit: -
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+END FIELD
+
+FIELD certification.issue_date
+  Value: 2023-02-03
+  Unit: -
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+END FIELD
+
+FIELD mtow
+  Value: 16466
+  Unit: kg
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Basic weight schedule without optional gross weight increases.
+END FIELD
+
+FIELD mlw
+  Value: 15650
+  Unit: kg
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Basic weight schedule without optional gross weight increases.
+END FIELD
+
+FIELD mzfw
+  Value: 14515
+  Unit: kg
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Basic weight schedule without optional gross weight increases.
+END FIELD
+
+FIELD ceiling
+  Value: 25000
+  Unit: ft
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Maximum operating pressure altitude.
+END FIELD
+
+FIELD pax.max
+  Value: 40
+  Unit: passengers
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Maximum certified seating, subject to exit arrangement and approved layout.
+END FIELD
+
+FIELD engine.type
+  Value: turboprop
+  Unit: -
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.mount
+  Value: front wing leading mounted
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.number
+  Value: 2
+  Unit: -
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.default
+  Value: PW123C
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.options
+  Value: ['PW123C', 'PW123D']
+  Unit: -
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Original installations only, excluding modified substitution engines. PW123C on -201, PW123D on -202.
+END FIELD
+
+FIELD fuselage.length
+  Value: 22.25
+  Unit: m
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, item 4, dimensions
+  Applicability: DHC-8-201 / -202
+END FIELD
+
+FIELD mfc
+  Value: 3160
+  Unit: L
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Main system usable fuel only. Excludes optional auxiliary tanks.
+END FIELD
+
+FIELD vmo
+  Value: 242
+  Unit: kt
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Applicability: DHC-8-201 / -202
+  Notes: Low-altitude limit through 14,000 ft, decreases above.
+END FIELD
+
+WING AND TAIL GEOMETRY
+
+FIELD wing.area
+  Value: 54.35
+  Unit: m2
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Page or section: Series 200, item 4, dimensions
+  Applicability: DHC-8-201 / -202
+END FIELD
+
+FIELD wing.span
+  Value: 25.89
+  Unit: m
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Page or section: Series 200, item 4, dimensions
+  Applicability: DHC-8-201 / -202
+END FIELD
+
+FIELD wing.mac
+  Value: 2.2098
+  Unit: m
+  Status: calculated-from-published-inputs
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Source URL: https://www.easa.europa.eu/en/downloads/7257/en
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Page or section: Series 200, items 4–5, 9.1, 10–11, 13, 16, 19
+  Formula: MAC in inches × 0.0254 m/in
+  Inputs: 87 in
+  Applicability: DHC-8-201 / -202
+END FIELD
+
+FIELD wing.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD wing.t/c
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD wing.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD wing.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD wing.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD wing.aspect_ratio
+  Value: 12.332881
+  Unit: nondimensional
+  Status: calculated-from-published-inputs
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Formula: span^2 / area
+  Inputs: span=25.89 m; area=54.35 m2
+END FIELD
+
+FIELD wing.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD wing.airfoil_class
+  Value: null
+  Unit: class
+  Status: unresolved
+  Source: -
+  Reason unavailable: No source gives the airfoil generation; the wave drag model uses the default technology factor.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD horizontal_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD horizontal_tail.span
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD horizontal_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD horizontal_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD horizontal_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD horizontal_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD horizontal_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD horizontal_tail.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD horizontal_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD horizontal_tail.elevator_area_ratio
+  Value: 0.44
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: bombardier_q200_apm_psm_1_82_13
+  Document title: Q200 Airport Planning Manual, PSM 1-82-13, initial issue
+  Page or section: PDF p. 16 Fig. 2-3
+  Formula: Projected control polygon / gross tail polygon, including the control. Shoelace areas.
+  Inputs: 10725 / 24598 px², one half in plan view, outline extended to centreline.
+  Applicability: DH8B
+  Uncertainty: Approx. ±0.05, affected by hinge line, root closure and tip detail. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+FIELD vertical_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD vertical_tail.height
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD vertical_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD vertical_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD vertical_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD vertical_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD vertical_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD vertical_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_ima191_dhc8_issue16_2023_02_03
+END FIELD
+
+FIELD vertical_tail.rudder_area_ratio
+  Value: 0.31
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: bombardier_q200_apm_psm_1_82_13
+  Document title: Q200 Airport Planning Manual, PSM 1-82-13, initial issue
+  Page or section: PDF p. 16 Fig. 2-3
+  Formula: Projected control polygon / gross tail polygon, including the control. Shoelace areas.
+  Inputs: 18604 / 60955 px², side view, main fin above fuselage, excluding dorsal fairing.
+  Applicability: DH8B
+  Uncertainty: Approx. ±0.05, affected by hinge line, root closure and tip detail. Both articulated rudder segments included. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.settings.flap 5.flap_angle_deg
+  Value: 5.0
+  Unit: deg
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Page or section: Series 200, item 10, VFE table
+  Applicability: DHC-8-201 / -202
+  Notes: Flap angles in degrees. Speed limits vary by model.
+END FIELD
+
+FIELD flaps.settings.flap 15.flap_angle_deg
+  Value: 15.0
+  Unit: deg
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Page or section: Series 200, item 10, VFE table
+  Applicability: DHC-8-201 / -202
+  Notes: Flap angles in degrees. Speed limits vary by model.
+END FIELD
+
+FIELD flaps.settings.flap 35.flap_angle_deg
+  Value: 35.0
+  Unit: deg
+  Status: certified-published
+  Source: easa_ima191_dhc8_issue16_2023_02_03
+  Document title: EASA Type-Certificate Data Sheet EASA.IM.A.191, DHC-8, Issue 16
+  Page or section: Series 200, item 10, VFE table
+  Applicability: DHC-8-201 / -202
+  Notes: Flap angles in degrees. Speed limits vary by model.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.796, 0.998]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_q200_apm_psm_1_82_13
+  Document title: Q200 Airport Planning Manual, PSM 1-82-13, initial issue
+  Page or section: PDF p. 16 Fig. 2-3
+  Applicability: DH8B
+  Notes: Top view, |y − 1374| / 844 px at y=(702, 532). Approx. ±0.03. Outer trailing-edge panel.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.3
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_q200_apm_psm_1_82_13
+  Document title: Q200 Airport Planning Manual, PSM 1-82-13, initial issue
+  Page or section: PDF p. 16 Fig. 2-3
+  Applicability: DH8B
+  Notes: Mean panel chord / local wing chord at y = 610, 650, 685 px. Approx. ±0.04. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.498, 0.796]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_q200_apm_psm_1_82_13
+  Document title: Q200 Airport Planning Manual, PSM 1-82-13, initial issue
+  Page or section: PDF p. 16 Fig. 2-3
+  Applicability: DH8B
+  Notes: Top view, |y − 1374| / 844 px at y=(954, 702). Approx. ±0.03. Envelope of visible panels including gaps.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.15
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: bombardier_q200_apm_psm_1_82_13
+  Document title: Q200 Airport Planning Manual, PSM 1-82-13, initial issue
+  Page or section: PDF p. 16 Fig. 2-3
+  Applicability: DH8B
+  Notes: Mean panel chord / local wing chord at y = 760, 860 px. Approx. ±0.04. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+DRAG MODEL
+  Active aerox physical drag model and reference-condition polar snapshot.
+  Scaled or substituted geometry fields: wing.t/c, wing.sweep, fuselage.width, fuselage.height, horizontal_tail.area, horizontal_tail.mac, vertical_tail.area, vertical_tail.mac
+
+FIELD drag.model
+  Value: aerox-geometry-drag-v2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: configuration=clean; tier=D-class-scaled; confidence=low; e_span=0.9500; unresolved/resolved=0.2800
+  Zero-lift terms at reference (drag counts): wing=78.17; fuselage=49.58; horizontal_tail=18.00; vertical_tail=11.49; unresolved=44.03
+  Applicability: Active clean model; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.configuration
+  Value: clean
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.geometry_tier
+  Value: D-class-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.reference_altitude_ft
+  Value: 20000.0
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_mach
+  Value: 0.45
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_reynolds_per_m
+  Value: 5831500.2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: altitude=20000.0 ft; Mach=0.450000; ISA temperature and density
+END FIELD
+FIELD drag.span_efficiency_factor
+  Value: 0.95
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.unresolved_fraction_of_resolved_drag
+  Value: 0.28
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.roughness_excrescence_fraction
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.wave_drag_model
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_source_tier
+  Value: not-applicable
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_confidence
+  Value: not-applicable
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_technology_factor
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+END DRAG MODEL

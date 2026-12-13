@@ -1,6 +1,6 @@
 # aerox
 
-aerox is an open aircraft performance toolbox. It provides detailed aircraft data and performance models, such as drag, fuel flow and kinematics, for **150+ aircraft types**. The models are physical models built from open data.
+aerox is an open aircraft performance toolbox. It provides detailed aircraft data and performance models, such as drag, fuel flow and kinematics, for **170+ aircraft types**. The models are physical models built from open data.
 
 aerox complements [OpenAP](https://github.com/junzis/openap). It covers more aircraft types, with more parameters for each type. For example, aerox builds up the drag of each aircraft part from its geometry, instead of estimating the drag from flight data.
 
@@ -173,7 +173,7 @@ cas = aero.mach2cas(mach=0.78, h=10_000)   # m/s
 - **Aircraft data.** One YAML record per type with geometry, mass limits, and engine data. Each geometry and mass value has a source note under `src/aerox/data/aircraft/sources`.
 - **Drag.** A geometry model with skin friction and form drag, induced and wave drag, and terms for deployed flaps, slats and landing gear.
 - **Fuel flow.** A calibrated fuel model from the drag and an engine law fitted to measured cruise fuel burn, for 16 types (see [Fuel flow](docs/fuel.md)).
-- **Available thrust.** Take-off, maximum continuous, maximum climb, maximum cruise and idle thrust from the type certificate ratings of 531 engine variants (see [Available thrust](docs/thrust.md)).
+- **Available thrust.** Take-off, maximum continuous, maximum climb, maximum cruise and idle thrust from the type certificate ratings of 537 engine variants (see [Available thrust](docs/thrust.md)).
 - **Math backends.** The drag model is also available as a closed-form expression for JAX and CasADi, for optimization and automatic differentiation (see [Math backends](docs/backends.md)).
 - **Viewer and drawings.** `aerox view` and `aerox.plot`, 2D and 3D outline drawings of each aircraft and a table of its record values.
 - **Kinematics.** Typical speeds and vertical rates of each flight phase, for every aircraft.

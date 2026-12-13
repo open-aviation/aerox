@@ -209,3 +209,11 @@ def test_speed_inference_per_element_and_explicit_units():
     np.testing.assert_allclose(flow(speed=speeds, **args), expected)
     assert flow(mach=2.0, **args) != pytest.approx(flow(speed=2.0, **args))
     assert flow(tas=1.99, **args) != pytest.approx(flow(speed=1.99, **args))
+
+
+def test_aj27_variants_share_the_icao_fuel_row():
+    aircraft = load_aircraft("AJ27")
+    for engine in ("CF34-10A16", "CF34-10A16-C", "CF34-10A16-D"):
+        model = build_fuel_model(aircraft, engine=engine, tsfc=1.6e-5)
+        assert model.calibration is None
+        assert model.fuel_flow(0.7, 9000, 35000) > 0

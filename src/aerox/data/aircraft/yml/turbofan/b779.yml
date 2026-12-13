@@ -1,0 +1,127 @@
+aircraft: Boeing 777-9
+icao: B779
+iata: null
+subtypes: null
+certification:
+  model: null
+  authority: null
+  type_certificate: null
+  issue: null
+  issue_date: null
+mtow: 351534
+mlw: 266258
+mzfw: 254918
+minimum_weight: null
+oew: 181437
+mfc: 197356
+vmo: null
+mmo: null
+ceiling: null
+icao_wtc: null
+eu_wtc: null
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: null
+  high: 450
+  low: 375
+fuselage:
+  length: 76.73
+  height: 6.2
+  width: 6.2
+wing:
+  area: 516.7
+  span: 71.76
+  mac: null
+  sweep: null
+  t/c: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  aspect_ratio: 9.966127
+  dihedral: null
+  airfoil_class: null
+horizontal_tail:
+  area: null
+  span: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  dihedral: null
+  arm: null
+  elevator_area_ratio: null
+vertical_tail:
+  area: null
+  height: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  arm: null
+  rudder_area_ratio: 0.35
+flaps:
+  type: null
+  area: null
+  eta_inboard: null
+  eta_outboard: 0.62
+  flapped_area_ratio: null
+  chord_ratio: null
+  slatted_area_ratio: null
+  settings: null
+aileron:
+  span_limits:
+  - 0.69
+  - 0.86
+  chord_ratio: 0.17
+spoiler:
+  span_limits:
+  - 0.33
+  - 0.63
+  chord_ratio: 0.13
+engine:
+  type: turbofan
+  mount: wing
+  number: 2
+  default: GE9X-105B1A
+  options:
+  - GE9X-105B1A
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: C-partially-scaled
+  confidence: low
+  reference_altitude_ft: 39254.8
+  reference_mach: 0.84
+  reference_reynolds_per_m: 5447889.5
+  span_efficiency_factor: 0.957002
+  unresolved_fraction_of_resolved_drag: null
+  roughness_excrescence_fraction: 0.09
+  wave_drag_model: aerox-korn-lock-wave-v1
+  wave_drag_source_tier: D-class-scaled
+  wave_drag_confidence: low
+  wave_drag_technology_factor: 0.95
+kinematic:
+  takeoff_distance_m: null
+  takeoff_v2: null
+  climb_to_fl50_ias: null
+  climb_to_fl50_vs: null
+  climb_to_fl150_ias: null
+  climb_to_fl150_vs: null
+  climb_to_fl240_ias: null
+  climb_to_fl240_vs: null
+  mach_climb_mach: null
+  mach_climb_vs: null
+  cruise_mach: 0.84
+  cruise_range_nm: 8000
+  cruise_tas: null
+  descent_to_fl240_mach: null
+  descent_to_fl240_vs: null
+  descent_to_fl100_ias: null
+  descent_to_fl100_vs: null
+  approach_ias: null
+  approach_vs: null
+  landing_distance_m: null
+  landing_ias: null

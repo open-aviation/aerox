@@ -1,0 +1,810 @@
+AEROX AIRCRAFT SOURCE NOTES
+Aircraft: Embraer E195-E2
+ICAO: E295
+Last reviewed: 2026-12-13
+Source ledger: sources/sources.yml
+
+TYPE-CERTIFICATE AND LIMIT PARAMETERS
+
+FIELD certification.model
+  Value: ERJ 190-400
+  Unit: -
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+END FIELD
+
+FIELD certification.authority
+  Value: EASA
+  Unit: -
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+END FIELD
+
+FIELD certification.type_certificate
+  Value: EASA.IM.A.071
+  Unit: -
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+END FIELD
+
+FIELD certification.issue
+  Value: Issue 29
+  Unit: -
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+END FIELD
+
+FIELD certification.issue_date
+  Value: 2026-11-05
+  Unit: -
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+END FIELD
+
+FIELD mtow
+  Value: 62500
+  Unit: kg
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+  Notes: Highest takeoff option, SB 190E2-00-0058, item 13 note 16.
+END FIELD
+
+FIELD mlw
+  Value: 54000
+  Unit: kg
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+  Notes: Highest takeoff option, SB 190E2-00-0058, item 13 note 16.
+END FIELD
+
+FIELD mzfw
+  Value: 51850
+  Unit: kg
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+  Notes: Highest takeoff option, SB 190E2-00-0058, item 13 note 16.
+END FIELD
+
+FIELD ceiling
+  Value: 41000
+  Unit: ft
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+  Notes: Maximum operating pressure altitude.
+END FIELD
+
+FIELD pax.max
+  Value: 146
+  Unit: passengers
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+  Notes: Maximum certified seating, subject to exit arrangement and approved layout.
+END FIELD
+
+FIELD engine.type
+  Value: turbofan
+  Unit: -
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.mount
+  Value: wing
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.number
+  Value: 2
+  Unit: -
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.default
+  Value: PW1921G
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD engine.options
+  Value: ['PW1921G', 'PW1921G-RC', 'PW1923G', 'PW1923G-A']
+  Unit: -
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+  Notes: Representative default from the listed engines. Options depend on model and modification status.
+END FIELD
+
+FIELD fuselage.length
+  Value: 41.603
+  Unit: m
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Page or section: ERJ 190-400, item 4
+  Applicability: ERJ 190-400
+END FIELD
+
+FIELD mfc
+  Value: 17060
+  Unit: L
+  Status: manufacturer-published-planning
+  Source: embraer_ejets_e2_apm_5824_r25
+  Document title: E-Jets E2 Airport Planning Manual
+  Source URL: https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf
+  Page or section: Table 2.2
+  Applicability: ERJ 190-400
+  Notes: Maximum usable fuel, standard tanks.
+END FIELD
+
+FIELD vmo
+  Value: 320
+  Unit: kt
+  Status: certified-published
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Source URL: https://web.archive.org/web/20190718214728/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/7afedf7b999161e98625841100646aa1/$FILE/A57NM_Rev_15.pdf
+  Page or section: Sections VIII and IX, Airspeed Limits
+  Applicability: ERJ 190-400
+  Notes: 320 KIAS from 10,000 to 28,887 ft, Mach 0.82 above.
+END FIELD
+
+FIELD mmo
+  Value: 0.82
+  Unit: Mach
+  Status: certified-published
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Source URL: https://web.archive.org/web/20190718214728/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/7afedf7b999161e98625841100646aa1/$FILE/A57NM_Rev_15.pdf
+  Page or section: Sections VIII and IX, Airspeed Limits
+  Applicability: ERJ 190-400
+  Notes: 320 KIAS from 10,000 to 28,887 ft, Mach 0.82 above.
+END FIELD
+
+WING AND TAIL GEOMETRY
+
+FIELD wing.area
+  Value: 103.0
+  Unit: m2
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Page or section: ERJ 190-400, item 4
+  Applicability: ERJ 190-400
+END FIELD
+
+FIELD wing.span
+  Value: 35.124
+  Unit: m
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Page or section: ERJ 190-400, item 4
+  Applicability: ERJ 190-400
+END FIELD
+
+FIELD wing.mac
+  Value: 3.665
+  Unit: m
+  Status: certified-published
+  Source: easa_embraer_erj190_a071_i29
+  Source URL: https://www.easa.europa.eu/en/downloads/7382/en
+  Document title: EASA.IM.A.071 - Embraer ERJ-190
+  Page or section: ERJ 190-400, technical characteristics, items 4–5, 11, 13, 16, 19
+  Applicability: ERJ 190-400
+END FIELD
+
+FIELD wing.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD wing.t/c
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD wing.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD wing.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD wing.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD wing.aspect_ratio
+  Value: 11.977625
+  Unit: nondimensional
+  Status: calculated-from-published-inputs
+  Source: easa_embraer_erj190_a071_i29
+  Formula: span^2 / area
+  Inputs: span=35.124 m; area=103.0 m2
+END FIELD
+
+FIELD wing.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD wing.airfoil_class
+  Value: null
+  Unit: class
+  Status: unresolved
+  Source: -
+  Reason unavailable: No source gives the airfoil generation; the wave drag model uses the default technology factor.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD horizontal_tail.area
+  Value: 23.25
+  Unit: m2
+  Status: manufacturer-published-planning
+  Source: embraer_ejets_e2_apm_5824_r25
+  Source URL: https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf
+  Document title: E-Jets E2 Airport Planning Manual
+  Page or section: Section 2.2.9 and 2.2.11
+  Applicability: ERJ 190-400
+  Notes: Uses printed metric values for E195-E2. The imperial span conversions in the manual disagree.
+END FIELD
+
+FIELD horizontal_tail.span
+  Value: 9.84
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: embraer_ejets_e2_apm_5824_r25
+  Source URL: https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf
+  Document title: E-Jets E2 Airport Planning Manual
+  Page or section: Section 2.2.9 and 2.2.11
+  Applicability: ERJ 190-400
+  Notes: Uses printed metric values for E195-E2. The imperial span conversions in the manual disagree.
+END FIELD
+
+FIELD horizontal_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD horizontal_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD horizontal_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD horizontal_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD horizontal_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD horizontal_tail.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD horizontal_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD horizontal_tail.elevator_area_ratio
+  Value: 0.28
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: embraer_ejets_e2_apm_5824_r25
+  Document title: E-Jets E2 Airport Planning Manual
+  Page or section: PDF p. 21 Fig. 2.2
+  Formula: Projected control polygon / gross tail polygon, including the control. Shoelace areas.
+  Inputs: 4365 / 15774 px², one half in plan view, outline extended to centreline.
+  Applicability: E295
+  Uncertainty: Approx. ±0.05, affected by hinge line, root closure and tip detail. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+FIELD vertical_tail.area
+  Value: 16.2
+  Unit: m2
+  Status: manufacturer-published-planning
+  Source: embraer_ejets_e2_apm_5824_r25
+  Source URL: https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf
+  Document title: E-Jets E2 Airport Planning Manual
+  Page or section: Section 2.2.9 and 2.2.11
+  Applicability: ERJ 190-400
+  Notes: Uses printed metric values for E195-E2. The imperial span conversions in the manual disagree.
+END FIELD
+
+FIELD vertical_tail.height
+  Value: 5.27
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: embraer_ejets_e2_apm_5824_r25
+  Source URL: https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf
+  Document title: E-Jets E2 Airport Planning Manual
+  Page or section: Section 2.2.9 and 2.2.11
+  Applicability: ERJ 190-400
+  Notes: Uses printed metric values for E195-E2. The imperial span conversions in the manual disagree.
+END FIELD
+
+FIELD vertical_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD vertical_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD vertical_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD vertical_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD vertical_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD vertical_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_embraer_erj190_a071_i29
+END FIELD
+
+FIELD vertical_tail.rudder_area_ratio
+  Value: 0.34
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: embraer_ejets_e2_apm_5824_r25
+  Document title: E-Jets E2 Airport Planning Manual
+  Page or section: PDF p. 21 Fig. 2.2
+  Formula: Projected control polygon / gross tail polygon, including the control. Shoelace areas.
+  Inputs: 8106 / 23790.5 px², side view, main fin above fuselage, excluding dorsal fairing.
+  Applicability: E295
+  Uncertainty: Approx. ±0.05, affected by hinge line, root closure and tip detail. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.settings.1.flap_angle_deg
+  Value: 11.2
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.1.slat_angle_deg
+  Value: 8.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.2.flap_angle_deg
+  Value: 11.2
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.2.slat_angle_deg
+  Value: 20.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.3.flap_angle_deg
+  Value: 21.5
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.3.slat_angle_deg
+  Value: 20.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.4.flap_angle_deg
+  Value: 25.9
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.4.slat_angle_deg
+  Value: 25.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.5.flap_angle_deg
+  Value: 25.9
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.5.slat_angle_deg
+  Value: 25.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.FULL.flap_angle_deg
+  Value: 33.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.settings.FULL.slat_angle_deg
+  Value: 25.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a57nm_rev_15
+  Document title: FAA Type Certificate Data Sheet A57NM, Embraer ERJ 190, Revision 15
+  Page or section: pp. 10–11, sections VIII and IX, flap and slat table
+  Applicability: ERJ 190-400
+  Notes: Section IX inherits the -300 table. Use inboard flap and slat panels 2–4 as representative deflections.
+END FIELD
+
+FIELD flaps.type
+  Value: single-slotted
+  Unit: -
+  Status: research-report
+  Source: tcca_ejets_oe_2023
+  Document title: Transport Canada E-Jets Operational Evaluation Report, Revision 1
+  Source URL: https://tc.canada.ca/sites/default/files/2023-12/OE_EMBRAER_E170_E-JETS_OE_REPORT_REVISION_1_0.pdf
+  Page or section: PDF p. 59, E190 to E190-E2 and E195-E2 differences
+  Applicability: ERJ 190-400
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.712, 0.88]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_ejets_e2_apm_5824_r25
+  Document title: E-Jets E2 Airport Planning Manual
+  Page or section: PDF p. 21 Fig. 2.2
+  Applicability: E295
+  Notes: Top view, |y − 2012| / 667 px at y=(1537, 1425). Approx. ±0.03. Outer trailing-edge panel.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.27
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_ejets_e2_apm_5824_r25
+  Document title: E-Jets E2 Airport Planning Manual
+  Page or section: PDF p. 21 Fig. 2.2
+  Applicability: E295
+  Notes: Mean panel chord / local wing chord at y = 1440, 1470, 1510 px. Approx. ±0.04. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.105, 0.594]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_ejets_e2_apm_5824_r25
+  Document title: E-Jets E2 Airport Planning Manual
+  Page or section: PDF p. 21 Fig. 2.2
+  Applicability: E295
+  Notes: Top view, |y − 2012| / 667 px at y=(1942, 1616). Approx. ±0.03. Envelope of visible panels including gaps.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.17
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: embraer_ejets_e2_apm_5824_r25
+  Document title: E-Jets E2 Airport Planning Manual
+  Page or section: PDF p. 21 Fig. 2.2
+  Applicability: E295
+  Notes: Mean panel chord / local wing chord at y = 1660, 1720 px. Approx. ±0.04. See sources/geometry/regional-control-measurements.csv.
+END FIELD
+
+DRAG MODEL
+  Active aerox physical drag model and reference-condition polar snapshot.
+  Scaled or substituted geometry fields: wing.t/c, wing.sweep, fuselage.width, fuselage.height, horizontal_tail.mac, vertical_tail.mac, wing.root_chord, horizontal_tail.sweep, vertical_tail.sweep, engine.fan_diameter, engine.nacelle_max_diameter, engine.nacelle_length
+
+FIELD drag.model
+  Value: aerox-geometry-drag-v2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: configuration=clean; tier=D-class-scaled; confidence=low; e_span=0.9464; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
+  Zero-lift terms at reference (drag counts): wing=51.64; fuselage=87.95; horizontal_tail=15.97; vertical_tail=10.64; nacelles=12.04; pylons=1.85; fuselage_upsweep=7.51; control_surface_gaps=1.10; nacelle_base=2.27; roughness_excrescence=17.19
+  Applicability: Active clean model; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.configuration
+  Value: clean
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.geometry_tier
+  Value: D-class-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.reference_altitude_ft
+  Value: 38551.3
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_mach
+  Value: 0.78
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_reynolds_per_m
+  Value: 5232714.5
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: altitude=38551.3 ft; Mach=0.780000; ISA temperature and density
+END FIELD
+FIELD drag.span_efficiency_factor
+  Value: 0.946429
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.unresolved_fraction_of_resolved_drag
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.roughness_excrescence_fraction
+  Value: 0.09
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.wave_drag_model
+  Value: aerox-korn-lock-wave-v1
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_source_tier
+  Value: D-class-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_technology_factor
+  Value: 0.95
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+END DRAG MODEL

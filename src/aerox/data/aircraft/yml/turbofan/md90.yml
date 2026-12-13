@@ -1,0 +1,148 @@
+aircraft: McDonnell Douglas MD-90-30ER
+icao: MD90
+iata: null
+subtypes: null
+certification:
+  model: MD-90-30
+  authority: FAA
+  type_certificate: A6WE
+  issue: '30'
+  issue_date: '2014-03-25'
+mtow: 76204
+mlw: 64410
+mzfw: 59874
+minimum_weight: null
+oew: 40396
+mfc: 24242
+vmo: 340
+mmo: 0.84
+ceiling: 37000
+icao_wtc: null
+eu_wtc: null
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: 172
+  high: null
+  low: null
+fuselage:
+  length: 43.03
+  height: 3.61
+  width: 3.61
+wing:
+  area: 112.3
+  span: 32.87
+  mac: 4.0259
+  sweep: 24.5
+  t/c: 0.11
+  root_chord: 5.7179736
+  tip_chord: 1.1150048
+  taper_ratio: 0.195
+  aspect_ratio: 9.620988
+  dihedral: null
+  airfoil_class: null
+horizontal_tail:
+  area: 33
+  span: 12.25
+  mac: null
+  root_chord: 3.9615846
+  tip_chord: 1.4261705
+  taper_ratio: 0.36
+  sweep: 30
+  dihedral: null
+  arm: 18.6
+  elevator_area_ratio: 0.279
+vertical_tail:
+  area: 21.4
+  height: 4.7
+  mac: null
+  root_chord: 5.1448491
+  tip_chord: 3.9615338
+  taper_ratio: 0.77
+  sweep: 43
+  arm: 15.6
+  rudder_area_ratio: 0.27
+flaps:
+  type: double-slotted
+  area: null
+  eta_inboard: 0.102
+  eta_outboard: 0.64
+  flapped_area_ratio: 0.662
+  chord_ratio: null
+  slatted_area_ratio: 0.845
+  settings:
+    0/EXT:
+      flap_angle_deg: 0.0
+      slat_angle_deg: null
+      slats_extended: true
+    '11':
+      flap_angle_deg: 11.0
+      slat_angle_deg: null
+      slats_extended: true
+    '15':
+      flap_angle_deg: 15.0
+      slat_angle_deg: null
+      slats_extended: true
+    '28':
+      flap_angle_deg: 28.0
+      slat_angle_deg: null
+      slats_extended: true
+    '40':
+      flap_angle_deg: 40.0
+      slat_angle_deg: null
+      slats_extended: true
+aileron:
+  span_limits:
+  - 0.64
+  - 0.848
+  chord_ratio: 0.26
+spoiler:
+  span_limits:
+  - 0.17
+  - 0.604
+  chord_ratio: null
+engine:
+  type: turbofan
+  mount: rear
+  number: 2
+  default: V2528-D5
+  options:
+  - V2525-D5
+  - V2528-D5
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: B-observed-core-scaled-tails
+  confidence: medium-low
+  reference_altitude_ft: 35031.5
+  reference_mach: 0.758
+  reference_reynolds_per_m: 5944091.6
+  span_efficiency_factor: 0.948655
+  unresolved_fraction_of_resolved_drag: null
+  roughness_excrescence_fraction: 0.09
+  wave_drag_model: aerox-korn-lock-wave-v1
+  wave_drag_source_tier: D-class-scaled
+  wave_drag_confidence: low
+  wave_drag_technology_factor: 0.95
+kinematic:
+  takeoff_distance_m: null
+  takeoff_v2: null
+  climb_to_fl50_ias: null
+  climb_to_fl50_vs: null
+  climb_to_fl150_ias: null
+  climb_to_fl150_vs: null
+  climb_to_fl240_ias: null
+  climb_to_fl240_vs: null
+  mach_climb_mach: null
+  mach_climb_vs: null
+  cruise_mach: 0.758
+  cruise_range_nm: null
+  cruise_tas: 437
+  descent_to_fl240_mach: null
+  descent_to_fl240_vs: null
+  descent_to_fl100_ias: null
+  descent_to_fl100_vs: null
+  approach_ias: null
+  approach_vs: null
+  landing_distance_m: null
+  landing_ias: null

@@ -1,0 +1,957 @@
+AEROX AIRCRAFT SOURCE NOTES
+Aircraft: Airbus A330-800
+ICAO: A338
+Last reviewed: 2026-12-13
+Source ledger: sources/sources.yml
+
+CERTIFICATION SCOPE
+  Limits depend on the weight variant, cabin and installed modifications. Engine options cover the family.
+
+FIELD certification.model
+  Value: A330-841
+  Unit: -
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+END FIELD
+
+FIELD certification.authority
+  Value: EASA
+  Unit: -
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+END FIELD
+
+FIELD certification.type_certificate
+  Value: EASA.A.004
+  Unit: -
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+END FIELD
+
+FIELD certification.issue
+  Value: 70
+  Unit: -
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+END FIELD
+
+FIELD certification.issue_date
+  Value: 2026-10-30
+  Unit: -
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+END FIELD
+
+FIELD mtow
+  Value: 251000
+  Unit: kg
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF pp. 74–76
+  Formula: Published tonnes × 1000 kg/t
+  Applicability: A330-841
+END FIELD
+
+FIELD mlw
+  Value: 186000
+  Unit: kg
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF pp. 74–76
+  Formula: Published tonnes × 1000 kg/t
+  Applicability: A330-841
+END FIELD
+
+FIELD mzfw
+  Value: 176000
+  Unit: kg
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF pp. 74–76
+  Formula: Published tonnes × 1000 kg/t
+  Applicability: A330-841
+END FIELD
+
+FIELD ceiling
+  Value: 41450
+  Unit: ft
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF pp. 74–76
+  Applicability: A330-841
+END FIELD
+
+FIELD pax.max
+  Value: 406
+  Unit: passengers
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF pp. 74–76
+  Applicability: A330-841. Four Type A door pairs, MOD 40161.
+END FIELD
+
+FIELD oew
+  Value: 132000
+  Unit: kg
+  Status: secondary-compilation
+  Source: airbus_a330neo_wiki
+  Page or section: Variant comparison / specifications, OEW
+  Applicability: Indicative layout only. Tonnes × 1000 kg/t.
+END FIELD
+
+FIELD mfc
+  Value: 139090
+  Unit: L
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 74, total usable
+  Applicability: Tank fit and weight variant dependent.
+END FIELD
+
+FIELD engine.type
+  Value: turbofan
+  Unit: -
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+  Applicability: Representative EEDB spellings only. Default is a modeling choice. Underwing installation.
+END FIELD
+
+FIELD engine.mount
+  Value: wing
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+  Applicability: Representative EEDB spellings only. Default is a modeling choice. Underwing installation.
+END FIELD
+
+FIELD engine.number
+  Value: 2
+  Unit: -
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+  Applicability: Representative EEDB spellings only. Default is a modeling choice. Underwing installation.
+END FIELD
+
+FIELD engine.default
+  Value: Trent7000-72
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+  Applicability: Representative EEDB spellings only. Default is a modeling choice. Underwing installation.
+END FIELD
+
+FIELD engine.options
+  Value: ['Trent7000-72']
+  Unit: -
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+  Applicability: Representative EEDB spellings only. Default is a modeling choice. Underwing installation.
+END FIELD
+
+FIELD fuselage.length
+  Value: 58.82
+  Unit: m
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Page or section: PDF p. 72
+  Applicability: Airbus A330-800
+END FIELD
+
+FIELD fuselage.width
+  Value: 5.64
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: airbus_a330_acap_2025_12
+  Page or section: PDF p. 67
+  Applicability: Exterior barrel.
+END FIELD
+
+FIELD fuselage.height
+  Value: 5.64
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Page or section: PDF p. 67
+  Applicability: Circular section approximation using exterior width.
+END FIELD
+
+FIELD icao_wtc
+  Value: heavy
+  Unit: -
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Type of aircraft: WTC
+END FIELD
+
+FIELD eu_wtc
+  Value: upper heavy
+  Unit: -
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Type of aircraft: RECAT-EU
+END FIELD
+
+INDICATIVE KINEMATICS
+  Typical EUROCONTROL profile. Weight and conditions may differ from the certificate limits.
+
+FIELD kinematic.takeoff_distance_m
+  Value: 2300
+  Unit: m
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, takeoff
+END FIELD
+
+FIELD kinematic.takeoff_v2
+  Value: 145
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, takeoff
+END FIELD
+
+FIELD kinematic.climb_to_fl50_ias
+  Value: 175
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.climb_to_fl50_vs
+  Value: 2000
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.climb_to_fl150_ias
+  Value: 290
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.climb_to_fl150_vs
+  Value: 1500
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.climb_to_fl240_ias
+  Value: 290
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.climb_to_fl240_vs
+  Value: 1200
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, climb
+END FIELD
+
+FIELD kinematic.mach_climb_mach
+  Value: 0.8
+  Unit: Mach
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, mach
+END FIELD
+
+FIELD kinematic.mach_climb_vs
+  Value: 1000
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, mach
+END FIELD
+
+FIELD kinematic.cruise_mach
+  Value: 0.81
+  Unit: Mach
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, cruise
+END FIELD
+
+FIELD kinematic.cruise_range_nm
+  Value: 8150
+  Unit: NM
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, cruise
+END FIELD
+
+FIELD kinematic.cruise_tas
+  Value: 475
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, cruise
+END FIELD
+
+FIELD kinematic.descent_to_fl240_mach
+  Value: 0.81
+  Unit: Mach
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, descent
+END FIELD
+
+FIELD kinematic.descent_to_fl240_vs
+  Value: 1500
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, descent
+END FIELD
+
+FIELD kinematic.descent_to_fl100_ias
+  Value: 290
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, descent
+END FIELD
+
+FIELD kinematic.descent_to_fl100_vs
+  Value: 3000
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, descent
+END FIELD
+
+FIELD kinematic.approach_ias
+  Value: 220
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, approach
+END FIELD
+
+FIELD kinematic.approach_vs
+  Value: 1500
+  Unit: ft/min
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, approach
+END FIELD
+
+FIELD kinematic.landing_distance_m
+  Value: 1850
+  Unit: m
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, landing
+END FIELD
+
+FIELD kinematic.landing_ias
+  Value: 140
+  Unit: kt
+  Status: secondary-compilation
+  Source: eurocontrol_apd_a338
+  Page or section: Aircraft performance table, landing
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: single-slotted
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: rudolph_1996_nasa_cr_4746
+  Page or section: Table 2.2 p.83 (family entry)
+  Applicability: Transferred from A339 assuming a common wing and devices. Variant differences unresolved.
+  Notes: trailing-edge flap type Reported configuration: single-slotted.
+END FIELD
+
+FIELD flaps.eta_outboard
+  Value: 0.612
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Page or section: Airbus ACAP 2-3-0, trailing edge flaps extended, PDF p. 91
+  Formula: (centreline x - flap end x) / (centreline x - tip x)
+  Inputs: Rear view at 1024 px page height, x values centre 522, wing tip 50, panel edge 233 px.
+  Applicability: Airbus A330-800 projected flap envelope at full extension.
+  Uncertainty: +/-0.025, panel edge read directly where a dimension arrow is offset by an engine.
+END FIELD
+
+FIELD flaps.settings.1.flap_angle_deg
+  Value: 0.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a46nm_rev_31
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Applicability: Transferred from A339 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Aileron droop omitted. FULL omitted as the -900 column repeats the setting 3 flap angle and the travel table on p.31 lists 32 degrees.
+END FIELD
+
+FIELD flaps.settings.1.slat_angle_deg
+  Value: 16.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a46nm_rev_31
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Applicability: Transferred from A339 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Aileron droop omitted. FULL omitted as the -900 column repeats the setting 3 flap angle and the travel table on p.31 lists 32 degrees.
+END FIELD
+
+FIELD flaps.settings.1+F.flap_angle_deg
+  Value: 8.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a46nm_rev_31
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Applicability: Transferred from A339 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Aileron droop omitted. FULL omitted as the -900 column repeats the setting 3 flap angle and the travel table on p.31 lists 32 degrees.
+END FIELD
+
+FIELD flaps.settings.1+F.slat_angle_deg
+  Value: 16.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a46nm_rev_31
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Applicability: Transferred from A339 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Aileron droop omitted. FULL omitted as the -900 column repeats the setting 3 flap angle and the travel table on p.31 lists 32 degrees.
+END FIELD
+
+FIELD flaps.settings.2.flap_angle_deg
+  Value: 14.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a46nm_rev_31
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Applicability: Transferred from A339 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Aileron droop omitted. FULL omitted as the -900 column repeats the setting 3 flap angle and the travel table on p.31 lists 32 degrees.
+END FIELD
+
+FIELD flaps.settings.2.slat_angle_deg
+  Value: 20.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a46nm_rev_31
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Applicability: Transferred from A339 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Aileron droop omitted. FULL omitted as the -900 column repeats the setting 3 flap angle and the travel table on p.31 lists 32 degrees.
+END FIELD
+
+FIELD flaps.settings.3.flap_angle_deg
+  Value: 22.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a46nm_rev_31
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Applicability: Transferred from A339 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Aileron droop omitted. FULL omitted as the -900 column repeats the setting 3 flap angle and the travel table on p.31 lists 32 degrees.
+END FIELD
+
+FIELD flaps.settings.3.slat_angle_deg
+  Value: 23.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: faa_a46nm_rev_31
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Applicability: Transferred from A339 assuming a common wing and devices. Variant differences unresolved.
+  Notes: Aileron droop omitted. FULL omitted as the -900 column repeats the setting 3 flap angle and the travel table on p.31 lists 32 degrees.
+END FIELD
+
+FIELD flaps.eta_inboard
+  Value: 0.097
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Page or section: Airbus ACAP 2-3-0, trailing edge flaps extended, PDF p. 91
+  Formula: (centreline x - flap end x) / (centreline x - tip x)
+  Inputs: Rear view at 1024 px page height, x values centre 522, wing tip 50, panel edge 476 px.
+  Applicability: Airbus A330-800 projected flap envelope at full extension.
+  Uncertainty: +/-0.025, panel edge read directly where a dimension arrow is offset by an engine.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.623, 0.87]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Page or section: PDF page 81, Ground Clearances - Ailerons Up, A330-800/-900 rear view, drawn aileron panel
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the rear view
+  Inputs: panel ends x=237.68 and 147.86 pt; centreline x=464.78 pt (fin line); drawn tip x=100.37 pt
+  Applicability: Shared family drawing, measured for A339.
+  Uncertainty: +/-0.015
+  Notes: Two ailerons; the limits cover both. The panel is at the same distance from the centreline as on the A330-300 sheet; the larger span of the A330-900 gives smaller fractions. Measured on the vector drawing; rows A339 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.121, 0.623]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Page or section: PDF page 85, Ground Clearances - Spoilers Extended, A330-800/-900 rear view, arrow SPOILER 1 INBD and the outermost arrow
+  Formula: eta = station distance from the aircraft centreline / drawn semi-span, in the rear view
+  Inputs: arrows x=420.84 and 237.75 pt; centreline x=464.79 pt (fin line); drawn tip x=100.55 pt
+  Applicability: Shared family drawing, measured for A339.
+  Uncertainty: +/-0.03
+  Notes: All spoiler panels of one wing, including the gap at the engine pylon. The clearance arrows mark the spoiler ends; on the A380 sheet the arrows lie about 0.01 outside the drawn panel ends, and the A320 family stations differ from the CAD top view by up to 0.03, so the uncertainty is +/-0.03. Measured on the vector drawing; rows A339 in sources/geometry/control-surface-cad-measurements.csv.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.23
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Page or section: Airbus ACAP 2-2-0, PDF p. 68, top view
+  Formula: Mean of panel chord / local wing chord along streamwise cuts
+  Inputs: Page height 2460 px, crop origin (615,700), rows and x coordinates (LE, panel fore, panel aft=TE) in pixels [(170, 417.5, 458.5, 469.5), (218, 387.5, 435.5, 450.5), (250, 367, 420.5, 438.5)].
+  Applicability: Airbus A330-800 outboard aileron.
+  Uncertainty: +/-0.04, panel lines simplified in planning view.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.12
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Page or section: Airbus ACAP 2-2-0, PDF p. 68, top view
+  Formula: Mean of panel chord / local wing chord along streamwise cuts
+  Inputs: Page height 2460 px, crop origin (615,700), rows and x coordinates (LE, panel fore, panel aft, TE) in pixels [(300, 335.5, 393.5, 404.5, 419.5), (340, 310, 378.5, 390.5, 404.5), (406, 268.5, 352.5, 365.5, 381.5)].
+  Applicability: Airbus A330-800 outer spoiler panels only.
+  Uncertainty: +/-0.04, panel lines simplified in planning view.
+END FIELD
+
+WING AND TAIL GEOMETRY
+
+FIELD wing.area
+  Value: 363
+  Unit: m2
+  Status: inferred-with-uncertainty
+  Source: aerox_legacy_aircraft_database
+  Document title: aerox bundled aircraft database, original compact format
+  Page or section: A339 / wing.area
+  Applicability: Assumes common wing with A339.
+  Uncertainty: Transferred family value, not measured on A338.
+END FIELD
+
+FIELD wing.span
+  Value: 64.0
+  Unit: m
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Source URL: https://www.easa.europa.eu/en/downloads/7518/en
+  Document title: EASA.A.004 - Airbus A330
+  Page or section: PDF p. 72
+  Applicability: Airbus A330-800
+END FIELD
+
+FIELD wing.mac
+  Value: 7.27
+  Unit: m
+  Status: certified-published
+  Source: easa_a004_issue_70
+  Source URL: https://www.easa.europa.eu/en/downloads/7518/en
+  Document title: EASA.A.004 - Airbus A330
+  Page or section: PDF p. 75, item 14
+END FIELD
+
+FIELD wing.sweep
+  Value: 29.7
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: jenkinson_simpkin_rhodes_1999_data_a | ciornei_2005_haw_wing_relative_thickness
+  Source URL: https://booksite.elsevier.com/9780340741528/appendices/data%2Da/table-1/table.htm
+  Document title: Civil Jet Aircraft Design, Data A: Aircraft Data File
+  Page or section: Jenkinson Table 1, A330-200/-300 and A340-200/-300 wing 1/4 chord sweep; Ciornei Table B.29 (A340-300, p. 136) (Airbus DBD 29.735 deg)
+  Applicability: Assumes common wing with A339. Airbus A330/A340-200/-300 wing
+  Uncertainty: Transferred family value, not measured on A338.
+  Notes: A330-900 keeps the A330 inner wing and quarter-chord line; sister-subtype fill from the A330-300 record. Quarter-chord sweep.
+END FIELD
+
+FIELD wing.t/c
+  Value: 0.118
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: janes_all_the_worlds_aircraft_2004_2005 | ciornei_2005_haw_wing_relative_thickness
+  Document title: Jane's All the World's Aircraft 2004-2005
+  Page or section: Jane's p. 225, Airbus A340 design features (A330/A340 common wing); Ciornei Table B.29, p. 136 (A340-300, A330-300 and A330-200 columns)
+  Formula: (root + 3 x outer) / 4, the average of the Jenkinson data tables
+  Inputs: root 0.1525 (Jane's) / 0.1530 (Airbus DBD via Ciornei), tip 0.1060
+  Applicability: Assumes common wing with A339. Airbus A330/A340-200/-300 wing
+  Uncertainty: Transferred family value, not measured on A338.
+  Notes: A330-900 keeps the A330 inner wing and quarter-chord line; sister-subtype fill from the A330-300 record. Ciornei gives the same 11.8 % average.
+END FIELD
+
+FIELD wing.root_chord
+  Value: 9.45375
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Source URL: https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-12/AC_A330_20251201.pdf
+  Document title: A330 Aircraft Characteristics - Airport and Maintenance Planning
+  Page or section: 2-2-0 Figure 991-011-A01 sheet 2/2 (PDF p. 66), A330-900 plan view: LE item 577 (276.875,476.283)->(341.144,577.835) pt, outer TE item 540 (343.207,549.633)->(353.976,575.739) pt
+  Formula: 2*S/b - tip_chord (centreline chord of the reference trapezoid)
+  Inputs: S=363 m2 (record); b=64.0 m; tip_chord=1.89 m
+  Applicability: Assumes common wing with A339. A330-900 equivalent straight-edge reference trapezoid
+  Uncertainty: Transferred family value, not measured on A338.
+  Notes: Equivalent trapezoid: the outer-panel straight edges give the tip chord, and the root chord gives the reference area. The real wing has a kinked trailing edge and a wider root. Same method as the 787 and A350 records. Not a certified value. The MAC of this trapezoid is 6.51 m against the certified 7.270 m; the record keeps the certified MAC.
+END FIELD
+
+FIELD wing.tip_chord
+  Value: 1.89
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Source URL: https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-12/AC_A330_20251201.pdf
+  Document title: A330 Aircraft Characteristics - Airport and Maintenance Planning
+  Page or section: 2-2-0 Figure 991-011-A01 sheet 2/2 (PDF p. 66), A330-900 plan view: LE item 577 (276.875,476.283)->(341.144,577.835) pt, outer TE item 540 (343.207,549.633)->(353.976,575.739) pt
+  Formula: TE minus LE of the outer-panel straight edges at the drawn semispan
+  Inputs: centreline y=421.62 pt; scale 0.18583 m/pt (drawn semispan 172.22 pt = 32.00 m); result 1.891 m
+  Applicability: Assumes common wing with A339. A330-900 equivalent straight-edge reference trapezoid
+  Uncertainty: Transferred family value, not measured on A338.
+  Notes: Check: on the A330-300 sheet (PDF p. 61) the drawn semispan of 30.18 m matches the published 30.15 m. No published A330 tip chord exists for a direct check. Equivalent trapezoid: the outer-panel straight edges give the tip chord, and the root chord gives the reference area. The real wing has a kinked trailing edge and a wider root. Same method as the 787 and A350 records. Not a certified value.
+END FIELD
+
+FIELD wing.taper_ratio
+  Value: 0.199921
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Formula: tip_chord / root_chord
+  Inputs: tip_chord=1.89 m; root_chord=9.45375 m
+END FIELD
+
+FIELD wing.aspect_ratio
+  Value: 11.283747
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: easa_a004_issue_70 | aerox_legacy_aircraft_database
+  Formula: span^2 / area
+  Inputs: span=64.0 m; area=363 m2
+END FIELD
+
+FIELD wing.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD wing.airfoil_class
+  Value: supercritical
+  Unit: class
+  Status: inferred-with-uncertainty
+  Source: ciornei_2005_haw_wing_relative_thickness
+  Source URL: https://www.fzt.haw-hamburg.de/pers/Scholz/arbeiten/TextCiornei.pdf
+  Document title: Mach number, relative thickness, sweep and lift coefficient of the wing - An empirical investigation of parameters and equations
+  Page or section: Ciornei Table B.29, p. 136, and Table C.4 (A340-300)
+  Applicability: Assumes common wing with A339. Airbus A330/A340-200/-300 wing
+  Uncertainty: Transferred family value, not measured on A338.
+  Notes: Common A330/A340 wing; sister-subtype fill.
+END FIELD
+
+FIELD horizontal_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD horizontal_tail.span
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD horizontal_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD horizontal_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD horizontal_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD horizontal_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD horizontal_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD horizontal_tail.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD horizontal_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD horizontal_tail.elevator_area_ratio
+  Value: 0.21
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Page or section: Airbus ACAP 2-2-0, PDF p. 68, top view
+  Formula: Polygon area of movable panel / gross tail polygon area, including panel
+  Inputs: Poppler scale-to 4920, crop origin (2520, 2230). Panel 8436.5, gross 40510.0 in squared drawing units.
+  Applicability: Airbus A330-800, one side extended to centreline, elevator stops at body.
+  Uncertainty: +/-0.04, approximate hinge and root intersections on the planning outline.
+END FIELD
+
+FIELD vertical_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD vertical_tail.height
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD vertical_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD vertical_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD vertical_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD vertical_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD vertical_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD vertical_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: easa_a004_issue_70
+END FIELD
+
+FIELD vertical_tail.rudder_area_ratio
+  Value: 0.33
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: airbus_a330_acap_2025_12
+  Page or section: Airbus ACAP 2-2-0, PDF p. 67, side view
+  Formula: Polygon area of movable panel / gross tail polygon area, including panel
+  Inputs: Poppler scale-to 4920, crop origin (2440, 1240). Panel 17985.0, gross 54106.5 in squared drawing units.
+  Applicability: Airbus A330-800, main fin above fuselage, excluding dorsal fillet.
+  Uncertainty: +/-0.04, approximate hinge and root intersections on the planning outline.
+END FIELD
+
+DRAG MODEL
+  Active aerox physical drag model and reference-condition polar snapshot.
+  Scaled or substituted geometry fields: horizontal_tail.area, horizontal_tail.mac, vertical_tail.area, vertical_tail.mac, horizontal_tail.sweep, vertical_tail.sweep, engine.nacelle_max_diameter, engine.nacelle_length
+
+FIELD drag.model
+  Value: aerox-geometry-drag-v2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: configuration=clean; tier=B-observed-core-scaled-tails; confidence=medium-low; e_span=0.9565; roughness_excrescence/computed=0.0900; nacelle_tier=B-fan-diameter-ratio
+  Zero-lift terms at reference (drag counts): wing=50.16; fuselage=46.16; horizontal_tail=15.56; vertical_tail=9.94; nacelles=11.51; pylons=1.77; fuselage_upsweep=4.13; control_surface_gaps=1.05; nacelle_base=1.25; roughness_excrescence=12.74
+  Applicability: Active clean model; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.configuration
+  Value: clean
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.geometry_tier
+  Value: B-observed-core-scaled-tails
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.confidence
+  Value: medium-low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.reference_altitude_ft
+  Value: 37404.3
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_mach
+  Value: 0.81
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_reynolds_per_m
+  Value: 5741973.3
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: altitude=37404.3 ft; Mach=0.810000; ISA temperature and density
+END FIELD
+FIELD drag.span_efficiency_factor
+  Value: 0.956451
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.unresolved_fraction_of_resolved_drag
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.roughness_excrescence_fraction
+  Value: 0.09
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.wave_drag_model
+  Value: aerox-korn-lock-wave-v1
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_source_tier
+  Value: C-airfoil-class
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_technology_factor
+  Value: 0.95
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+  Inputs: wing.airfoil_class=supercritical; Korn factor 0.95 of the class from mason_2019_configuration_aerodynamics_drag (eq. 7-3) | torenbeek_2013_advanced_aircraft_design (section 10.6.4) | gur_mason_schetz_full_configuration_drag_2010
+END FIELD
+END DRAG MODEL
+
+SUBTYPE AND ENGINE DATABANK APPLICABILITY
+
+FIELD subtypes
+  Value: 1 unique certified subtype mapping(s)
+  Status: certified-published
+  Source: easa_a004_issue_70 | icao_eedb_issue_32
+  Page or section: A330-800 III.5.1; PDF p.72
+  Applicability: Certified subtype applicability with query identifiers normalized to ICAO EEDB Issue 32.
+  Evidence inventory: sources/geometry/airbus-subtype-engine-mapping.tsv
+  Engine table: src/aerox/data/engines/engines.csv
+  Mappings:
+    A330-841:
+      - Trent7000-72
+END FIELD

@@ -1,0 +1,137 @@
+aircraft: De Havilland Canada Dash 8-200
+icao: DH8B
+iata: null
+subtypes: null
+certification:
+  model: DHC-8-201 / -202
+  authority: EASA
+  type_certificate: EASA.IM.A.191
+  issue: Issue 16
+  issue_date: '2023-02-03'
+mtow: 16466
+mlw: 15650
+mzfw: 14515
+minimum_weight: null
+oew: null
+mfc: 3160
+vmo: 242
+mmo: null
+ceiling: 25000
+icao_wtc: null
+eu_wtc: null
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: 40
+  high: null
+  low: null
+fuselage:
+  length: 22.25
+  height: null
+  width: null
+wing:
+  area: 54.35
+  span: 25.89
+  mac: 2.2098
+  sweep: null
+  t/c: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  aspect_ratio: 12.332881
+  dihedral: null
+  airfoil_class: null
+horizontal_tail:
+  area: null
+  span: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  dihedral: null
+  arm: null
+  elevator_area_ratio: 0.44
+vertical_tail:
+  area: null
+  height: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  arm: null
+  rudder_area_ratio: 0.31
+flaps:
+  type: null
+  area: null
+  eta_inboard: null
+  eta_outboard: null
+  flapped_area_ratio: null
+  chord_ratio: null
+  slatted_area_ratio: null
+  settings:
+    flap 5:
+      flap_angle_deg: 5.0
+      slat_angle_deg: null
+    flap 15:
+      flap_angle_deg: 15.0
+      slat_angle_deg: null
+    flap 35:
+      flap_angle_deg: 35.0
+      slat_angle_deg: null
+aileron:
+  span_limits:
+  - 0.796
+  - 0.998
+  chord_ratio: 0.3
+spoiler:
+  span_limits:
+  - 0.498
+  - 0.796
+  chord_ratio: 0.15
+engine:
+  type: turboprop
+  mount: front wing leading mounted
+  number: 2
+  default: PW123C
+  options:
+  - PW123C
+  - PW123D
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: D-class-scaled
+  confidence: low
+  reference_altitude_ft: 20000.0
+  reference_mach: 0.45
+  reference_reynolds_per_m: 5831500.2
+  span_efficiency_factor: 0.95
+  unresolved_fraction_of_resolved_drag: 0.28
+  roughness_excrescence_fraction: null
+  wave_drag_model: null
+  wave_drag_source_tier: not-applicable
+  wave_drag_confidence: not-applicable
+  wave_drag_technology_factor: null
+kinematic:
+  takeoff_distance_m: null
+  takeoff_v2: null
+  climb_to_fl50_ias: null
+  climb_to_fl50_vs: null
+  climb_to_fl150_ias: null
+  climb_to_fl150_vs: null
+  climb_to_fl240_ias: null
+  climb_to_fl240_vs: null
+  mach_climb_mach: null
+  mach_climb_vs: null
+  cruise_mach: null
+  cruise_range_nm: null
+  cruise_tas: null
+  descent_to_fl240_mach: null
+  descent_to_fl240_vs: null
+  descent_to_fl100_ias: null
+  descent_to_fl100_vs: null
+  approach_ias: null
+  approach_vs: null
+  landing_distance_m: null
+  landing_ias: null

@@ -1,0 +1,156 @@
+aircraft: Airbus A340-200
+icao: A342
+iata: null
+subtypes:
+- A340-211:
+  - CFM56-5C2
+  - CFM56-5C2/P
+- A340-212:
+  - CFM56-5C3
+  - CFM56-5C3/P
+- A340-213:
+  - CFM56-5C4
+  - CFM56-5C4/P
+certification:
+  model: A340-211
+  authority: EASA
+  type_certificate: EASA.A.015
+  issue: '28'
+  issue_date: '2026-01-15'
+mtow: 260000
+mlw: 181000
+mzfw: 169000
+minimum_weight: null
+oew: 118000
+mfc: 140640
+vmo: 330
+mmo: 0.86
+ceiling: 41100
+icao_wtc: heavy
+eu_wtc: upper heavy
+faa_wtc: null
+parking_area_m2: null
+pax:
+  max: 420
+  high: null
+  low: null
+fuselage:
+  length: 59.39
+  height: 5.64
+  width: 5.64
+wing:
+  area: 363.1
+  span: 60.3
+  mac: 7.27
+  sweep: 29.7
+  t/c: 0.118
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  aspect_ratio: 10.014018
+  dihedral: null
+  airfoil_class: supercritical
+horizontal_tail:
+  area: null
+  span: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  dihedral: null
+  arm: null
+  elevator_area_ratio: 0.26
+vertical_tail:
+  area: null
+  height: null
+  mac: null
+  root_chord: null
+  tip_chord: null
+  taper_ratio: null
+  sweep: null
+  arm: null
+  rudder_area_ratio: 0.31
+flaps:
+  type: single-slotted
+  area: null
+  eta_inboard: 0.104
+  eta_outboard: 0.649
+  flapped_area_ratio: null
+  chord_ratio: null
+  slatted_area_ratio: null
+  settings:
+    CONF 1:
+      flap_angle_deg: 0.0
+      slat_angle_deg: 20.0
+    CONF 1+F:
+      flap_angle_deg: 17.0
+      slat_angle_deg: 20.0
+    CONF 2:
+      flap_angle_deg: 22.0
+      slat_angle_deg: 24.0
+    CONF 3:
+      flap_angle_deg: 26.0
+      slat_angle_deg: 24.0
+    CONF FULL:
+      flap_angle_deg: 32.0
+      slat_angle_deg: 24.0
+aileron:
+  span_limits:
+  - 0.659
+  - 0.927
+  chord_ratio: 0.28
+spoiler:
+  span_limits:
+  - 0.134
+  - 0.675
+  chord_ratio: 0.15
+engine:
+  type: turbofan
+  mount: wing
+  number: 4
+  default: CFM56-5C2
+  options:
+  - CFM56-5C2
+  - CFM56-5C2/P
+  - CFM56-5C3
+  - CFM56-5C3/P
+  - CFM56-5C4
+  - CFM56-5C4/P
+drag:
+  model: aerox-geometry-drag-v2
+  configuration: clean
+  geometry_tier: B-observed-core-scaled-tails
+  confidence: medium-low
+  reference_altitude_ft: 37187.6
+  reference_mach: 0.82
+  reference_reynolds_per_m: 5873708.4
+  span_efficiency_factor: 0.954657
+  unresolved_fraction_of_resolved_drag: null
+  roughness_excrescence_fraction: 0.09
+  wave_drag_model: aerox-korn-lock-wave-v1
+  wave_drag_source_tier: C-airfoil-class
+  wave_drag_confidence: low
+  wave_drag_technology_factor: 0.95
+kinematic:
+  takeoff_distance_m: 2765
+  takeoff_v2: 145
+  climb_to_fl50_ias: 175
+  climb_to_fl50_vs: 1500
+  climb_to_fl150_ias: 290
+  climb_to_fl150_vs: 1200
+  climb_to_fl240_ias: 290
+  climb_to_fl240_vs: 1000
+  mach_climb_mach: 0.81
+  mach_climb_vs: 700
+  cruise_mach: 0.82
+  cruise_range_nm: 8000
+  cruise_tas: 490
+  descent_to_fl240_mach: 0.81
+  descent_to_fl240_vs: 1000
+  descent_to_fl100_ias: 290
+  descent_to_fl100_vs: 2000
+  approach_ias: 250
+  approach_vs: 1500
+  landing_distance_m: 1765
+  landing_ias: 150

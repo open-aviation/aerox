@@ -1,0 +1,563 @@
+AEROX AIRCRAFT SOURCE NOTES
+Aircraft: Boeing 777-8
+ICAO: B778
+Last reviewed: 2026-12-13
+Source ledger: sources/sources.yml
+
+PRELIMINARY PLANNING DATA
+  Passenger model only. Figures may change before certification. Design weights are preliminary.
+
+FIELD mtow
+  Value: 365140
+  Unit: kg
+  Status: manufacturer-published-planning
+  Source: boeing_777x_specs
+  Page or section: Technical specifications, 777-8
+  Applicability: Preliminary passenger -8
+END FIELD
+
+FIELD engine.type
+  Value: turbofan
+  Unit: -
+  Status: manufacturer-published-planning
+  Source: boeing_commercial_reference_guide_777_8
+  Page or section: PDF p. 69, 777-8 engine options
+  Applicability: Preliminary passenger installation. Selected the 105B1A option.
+END FIELD
+
+FIELD engine.mount
+  Value: wing
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_commercial_reference_guide_777_8
+  Page or section: PDF p. 69, 777-8 engine options
+  Applicability: Preliminary passenger installation. Selected the 105B1A option.
+END FIELD
+
+FIELD engine.number
+  Value: 2
+  Unit: -
+  Status: manufacturer-published-planning
+  Source: boeing_commercial_reference_guide_777_8
+  Page or section: PDF p. 69, 777-8 engine options
+  Applicability: Preliminary passenger installation. Selected the 105B1A option.
+END FIELD
+
+FIELD engine.default
+  Value: GE9X-105B1A
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_commercial_reference_guide_777_8
+  Page or section: PDF p. 69, 777-8 engine options
+  Applicability: Preliminary passenger installation. Selected the 105B1A option.
+END FIELD
+
+FIELD engine.options
+  Value: ['GE9X-105B1A']
+  Unit: -
+  Status: manufacturer-published-planning
+  Source: boeing_commercial_reference_guide_777_8
+  Page or section: PDF p. 69, 777-8 engine options
+  Applicability: Preliminary passenger installation. Selected the 105B1A option.
+END FIELD
+
+FIELD fuselage.length
+  Value: 70.9
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: boeing_777x_specs
+  Page or section: Technical specifications
+  Applicability: Boeing 777-8
+END FIELD
+
+FIELD fuselage.width
+  Value: 6.2
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: boeing_777x_acap_rev_g
+  Page or section: PDF p. 17, §2.2.1
+  Applicability: Shared 777-9 barrel assumption. Exterior barrel.
+END FIELD
+
+FIELD fuselage.height
+  Value: 6.2
+  Unit: m
+  Status: inferred-with-uncertainty
+  Source: boeing_777x_acap_rev_g
+  Page or section: PDF p. 17, §2.2.1
+  Applicability: Shared 777-9 barrel assumption. Circular section approximation using exterior width.
+END FIELD
+
+FIELD kinematic.cruise_range_nm
+  Value: 9500
+  Unit: NM
+  Status: manufacturer-published-planning
+  Source: boeing_777x_specs
+  Page or section: Technical specifications, Range
+  Applicability: Advertised upper range. Payload assumptions unspecified.
+END FIELD
+
+FIELD kinematic.cruise_mach
+  Value: 0.84
+  Unit: Mach
+  Status: inferred-with-uncertainty
+  Source: aerox_legacy_aircraft_database
+  Page or section: B77W, kinematic.cruise_mach
+  Applicability: Preliminary proxy from the 777-300ER, not a published 777X cruise schedule.
+END FIELD
+
+FIELD pax.low
+  Value: 350
+  Unit: passengers
+  Status: manufacturer-published-planning
+  Source: boeing_777x_specs
+  Page or section: Technical specifications, seats
+  Applicability: Two-class layout.
+END FIELD
+
+FIELD pax.high
+  Value: 425
+  Unit: passengers
+  Status: manufacturer-published-planning
+  Source: boeing_777x_specs
+  Page or section: Technical specifications, seats
+  Applicability: Two-class layout.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.eta_outboard
+  Value: 0.62
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_arff_777_2024 | boeing_777x_acap_rev_g
+  Page or section: Boeing ARFF 777.2.9, PDF p. 27, upper view, and 777-9 ACAP Fig. 2-1
+  Formula: q = y + x / sqrt(3) along 30° isometric view, eta = (3023 - q) / (3023 - 1795)
+  Inputs: Page width 5300 px, far wing. Tip q=1795, projected body edge q=2917. Estimated centre q=3023 from 6.20/71.76 body/span ratio. Panel q=[2260] px.
+  Applicability: Preliminary 777-8/-9 family drawing with tips extended. Outer flap end, excluding flaperon.
+  Uncertainty: +/-0.05, low confidence from oblique schematic, dihedral and hidden body centre.
+  Notes: Fold break q approximately 1920 gives eta 0.90 versus 64.85 / 71.76 in the planning view.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.69, 0.86]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_arff_777_2024 | boeing_777x_acap_rev_g
+  Page or section: Boeing ARFF 777.2.9, PDF p. 27, upper view, and 777-9 ACAP Fig. 2-1
+  Formula: q = y + x / sqrt(3) along 30° isometric view, eta = (3023 - q) / (3023 - 1795)
+  Inputs: Page width 5300 px, far wing. Tip q=1795, projected body edge q=2917. Estimated centre q=3023 from 6.20/71.76 body/span ratio. Panel q=[2180, 1972] px.
+  Applicability: Preliminary 777-8/-9 family drawing with tips extended. Outboard aileron only, excluding flaperon.
+  Uncertainty: +/-0.05, low confidence from oblique schematic, dihedral and hidden body centre.
+  Notes: Fold break q approximately 1920 gives eta 0.90 versus 64.85 / 71.76 in the planning view.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.33, 0.63]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_arff_777_2024 | boeing_777x_acap_rev_g
+  Page or section: Boeing ARFF 777.2.9, PDF p. 27, upper view, and 777-9 ACAP Fig. 2-1
+  Formula: q = y + x / sqrt(3) along 30° isometric view, eta = (3023 - q) / (3023 - 1795)
+  Inputs: Page width 5300 px, far wing. Tip q=1795, projected body edge q=2917. Estimated centre q=3023 from 6.20/71.76 body/span ratio. Panel q=[2615, 2248] px.
+  Applicability: Preliminary 777-8/-9 family drawing with tips extended. OUTER BANK ONLY. Inboard spoiler panels are visible but partly hidden by the fuselage and excluded.
+  Uncertainty: +/-0.05, low confidence from oblique schematic, dihedral and hidden body centre.
+  Notes: Fold break q approximately 1920 gives eta 0.90 versus 64.85 / 71.76 in the planning view.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.17
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_arff_777_2024 | boeing_777x_acap_rev_g
+  Page or section: Boeing ARFF 777.2.9, PDF p. 27, upper view, and 777-9 ACAP Fig. 2-1
+  Formula: Mean projected panel chord / local chord along lines of constant q = y + x / sqrt(3)
+  Inputs: 5300 px page width. Full-page q and crop-relative x (LE, panel fore, panel aft, TE), crop origin (1750,705) px, [(2010, 82, 150.5, 164.5, 164.5), (2070, 102, 177.5, 192.5, 192.5), (2130, 123, 204.5, 223.5, 223.5)].
+  Applicability: Preliminary 777-8/-9 family drawing with tips extended. Outboard aileron only.
+  Uncertainty: +/-0.05, oblique sketch and approximate panel boundaries.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.13
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: boeing_arff_777_2024 | boeing_777x_acap_rev_g
+  Page or section: Boeing ARFF 777.2.9, PDF p. 27, upper view, and 777-9 ACAP Fig. 2-1
+  Formula: Mean projected panel chord / local chord along lines of constant q = y + x / sqrt(3)
+  Inputs: 5300 px page width. Full-page q and crop-relative x (LE, panel fore, panel aft, TE), crop origin (1750,705) px, [(2280, 174, 264, 282.5, 304.5), (2400, 217.5, 327, 347.5, 375.5), (2460, 239.5, 359, 380, 411)].
+  Applicability: Preliminary 777-8/-9 family drawing with tips extended. OUTER BANK ONLY, excludes inboard panels.
+  Uncertainty: +/-0.05, oblique sketch and approximate panel boundaries.
+END FIELD
+
+WING AND TAIL GEOMETRY
+
+FIELD wing.area
+  Value: 516.7
+  Unit: m2
+  Status: inferred-with-uncertainty
+  Source: boeing_777x_wiki
+  Source URL: https://en.wikipedia.org/wiki/Boeing_777X
+  Document title: Boeing 777X, specifications and variant comparison
+  Page or section: Specifications (Boeing 777-9), wing area
+  Applicability: Assumes same extended wing as -9. No separate -8 figure verified.
+END FIELD
+
+FIELD wing.span
+  Value: 71.8
+  Unit: m
+  Status: manufacturer-published-planning
+  Source: boeing_777x_specs
+  Source URL: https://www.boeing.com/Commercial/777X
+  Document title: 777X technical specifications, passenger models
+  Page or section: Technical specifications
+  Applicability: Extended tips in flight.
+END FIELD
+
+FIELD wing.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD wing.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD wing.t/c
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD wing.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD wing.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD wing.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD wing.aspect_ratio
+  Value: 9.97724
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: boeing_777x_specs | boeing_777x_wiki
+  Formula: span^2 / area
+  Inputs: span=71.8 m; area=516.7 m2
+END FIELD
+
+FIELD wing.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD wing.airfoil_class
+  Value: null
+  Unit: class
+  Status: unresolved
+  Source: -
+  Reason unavailable: No source gives the airfoil generation; the wave drag model uses the default technology factor.
+  Searched source: -
+END FIELD
+
+FIELD horizontal_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD horizontal_tail.span
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD horizontal_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD horizontal_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD horizontal_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD horizontal_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD horizontal_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD horizontal_tail.dihedral
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD horizontal_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD horizontal_tail.elevator_area_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD vertical_tail.area
+  Value: null
+  Unit: m2
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD vertical_tail.height
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD vertical_tail.mac
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD vertical_tail.root_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD vertical_tail.tip_chord
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD vertical_tail.taper_ratio
+  Value: null
+  Unit: nondimensional
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD vertical_tail.sweep
+  Value: null
+  Unit: deg
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD vertical_tail.arm
+  Value: null
+  Unit: m
+  Status: unresolved
+  Source: -
+  Reason unavailable: No exact-model public value has been adopted.
+  Searched source: -
+END FIELD
+
+FIELD vertical_tail.rudder_area_ratio
+  Value: 0.35
+  Unit: nondimensional
+  Status: inferred-with-uncertainty
+  Source: boeing_777x_acap_rev_g | boeing_arff_777_2024
+  Page or section: 777-9 ACAP Fig. 2-1, PDF p. 17, side view and ARFF 777.2.9
+  Formula: Polygon area of movable panel / gross tail polygon area, including panel
+  Inputs: Poppler scale-to 5300, crop origin (2530,2960). Panel 12432.0, gross 36012.0 in squared drawing units.
+  Applicability: Transferred 777-9 main fin ratio to 777-8 using the shared ARFF diagram. Excludes fillet.
+  Uncertainty: +/-0.07, preliminary outline and inferred hinge line.
+END FIELD
+
+DRAG MODEL
+  Active aerox physical drag model and reference-condition polar snapshot.
+  Scaled or substituted geometry fields: wing.mac, wing.t/c, wing.sweep, horizontal_tail.area, horizontal_tail.mac, vertical_tail.area, vertical_tail.mac, wing.root_chord, horizontal_tail.sweep, vertical_tail.sweep, engine.fan_diameter, engine.nacelle_max_diameter, engine.nacelle_length
+
+FIELD drag.model
+  Value: aerox-geometry-drag-v2
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: configuration=clean; tier=C-partially-scaled; confidence=low; e_span=0.9570; roughness_excrescence/computed=0.0900; nacelle_tier=C-estimated-fan-diameter
+  Zero-lift terms at reference (drag counts): wing=48.85; fuselage=41.95; horizontal_tail=15.28; vertical_tail=9.76; nacelles=12.01; pylons=1.85; fuselage_upsweep=3.51; control_surface_gaps=1.15; nacelle_base=1.09; roughness_excrescence=12.19
+  Applicability: Active clean model; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.configuration
+  Value: clean
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.geometry_tier
+  Value: C-partially-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.reference_altitude_ft
+  Value: 38464.7
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_mach
+  Value: 0.84
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Representative clean reference condition.
+END FIELD
+FIELD drag.reference_reynolds_per_m
+  Value: 5658750.3
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Inputs: altitude=38464.7 ft; Mach=0.840000; ISA temperature and density
+END FIELD
+FIELD drag.span_efficiency_factor
+  Value: 0.957017
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.unresolved_fraction_of_resolved_drag
+  Value: null
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.roughness_excrescence_fraction
+  Value: 0.09
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+FIELD drag.wave_drag_model
+  Value: aerox-korn-lock-wave-v1
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_source_tier
+  Value: D-class-scaled
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_confidence
+  Value: low
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Model metadata; not a measured aircraft coefficient.
+END FIELD
+FIELD drag.wave_drag_technology_factor
+  Value: 0.95
+  Status: project-derived-active-model
+  Source: aerox_geometry_drag_model_2026_08_08
+  Applicability: Physical model input; geometry-tier uncertainty applies.
+END FIELD
+END DRAG MODEL
