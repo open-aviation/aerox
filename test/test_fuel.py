@@ -84,7 +84,7 @@ def test_overrides_and_input_checks():
     assert custom.fuel_flow(0.78, 11000.0, 60000.0) > 0
     with pytest.raises(ValueError, match="mass"):
         base.fuel_flow(0.78, 9000.0, 0.0)
-    with pytest.raises(ValueError, match="mach"):
+    with pytest.raises(ValueError, match="speed"):
         base.fuel_flow(0.0, 9000.0, 60000.0)
     with pytest.raises(ValueError, match="vs"):
         base.fuel_flow(0.5, 9000.0, 60000.0, vs=500.0)
@@ -117,3 +117,95 @@ def test_economy_planner_uses_the_actual_flight_condition():
             point.total_drag_n, point.mach, 10000.0, dT=226.0 - isa
         )
     )
+
+
+@pytest.mark.parametrize("dT", [-10.0, 0.0, 10.0])
+def test_tas_flow_matches_calibration_outside_transition(dT):
+    model = build_fuel_model("A320")
+    h = np.array([0.0, 8000.0, 10999.0, 11001.0, 12000.0])
+    tas = np.array([130.0, 200.0, 230.0, 230.0, 240.0])
+    temperature = np.maximum(aero.T0 + aero.beta * h, 216.65) + dT
+    mach = tas / np.sqrt(aero.gamma * aero.R * temperature)
+    inputs = dict(vs=np.array([5.0, 1.0, 0.0, -1.0, -4.0]), acc=0.01, dT=dT)
+    expected = model.fuel_flow(mach, h, 65000.0, **inputs)
+    actual = model.fuel_flow(tas=tas, h=h, mass=65000.0, smooth=True, **inputs)
+    np.testing.assert_allclose(actual, expected, rtol=2e-13)
+
+
+@pytest.mark.parametrize("h", [10999.0, 11000.0, 11001.0])
+def test_tas_flow_has_continuous_slope_and_curvature(h):
+    model = build_fuel_model("A320")
+    # Independent one-sided second-order stencils at the join and both edges.
+    step = 0.01
+
+    def derivatives(dx):
+        a, b, c, d = model.fuel_flow(
+            tas=230.0, h=h + dx * np.arange(4), mass=65000.0, vs=1.0, smooth=True
+        )
+        return (-3 * a + 4 * b - c) / (2 * dx), (2 * a - 5 * b + 4 * c - d) / dx**2
+
+    left, right = derivatives(-step), derivatives(step)
+    np.testing.assert_allclose(left, right, atol=2e-9, rtol=0)
+
+
+def test_tas_transition_preserves_fuel_scale():
+    model = build_fuel_model("A320")
+    h = np.linspace(10999.0, 11001.0, 101)
+    tas = 230.0
+    mach = tas / np.sqrt(
+        aero.gamma * aero.R * np.maximum(aero.T0 + aero.beta * h, 216.65)
+    )
+    sharp = model.fuel_flow(mach, h, 65000.0)
+    smooth = model.fuel_flow(tas=tas, h=h, mass=65000.0, smooth=True)
+    np.testing.assert_allclose(smooth, sharp, rtol=3e-6)
+
+
+def test_speed_choice_and_required_inputs():
+    fuel = build_fuel_model("A320")
+    for inputs in (
+        {},
+        dict(mach=0.78, tas=230.0),
+        dict(speed=230.0, tas=230.0),
+        dict(speed=0.78, mach=0.78),
+    ):
+        with pytest.raises(ValueError, match="exactly one"):
+            fuel.fuel_flow(h=11000.0, mass=65000.0, **inputs)
+    for inputs in (dict(h=11000.0), dict(mass=65000.0)):
+        with pytest.raises(TypeError, match="required"):
+            fuel.fuel_flow(tas=230.0, **inputs)
+    for tas in (0.0, -1.0, np.nan, np.inf):
+        with pytest.raises(ValueError, match="tas"):
+            fuel.fuel_flow(tas=tas, h=11000.0, mass=65000.0)
+    with pytest.raises(ValueError, match="vs"):
+        fuel.fuel_flow(tas=200.0, h=9000.0, mass=65000.0, vs=201.0)
+
+
+@pytest.mark.parametrize("smooth", [False, True])
+def test_same_flow_from_mach_and_tas(smooth):
+    fuel = build_fuel_model("A320")
+    h = [9000.0, 11000.0, 12000.0]
+    isa = np.array([aero.T0 + aero.beta * 9000.0, 216.65, 216.65])
+    if smooth:
+        isa[1] -= aero.beta * 0.1875
+    tas = 0.78 * np.sqrt(aero.gamma * aero.R * (isa + 5.0))
+    options = dict(vs=1.0, dT=5.0, smooth=smooth)
+    expected = fuel.fuel_flow(mach=0.78, h=h, mass=65000.0, **options)
+    actual = fuel.fuel_flow(tas=tas.tolist(), h=h, mass=65000.0, **options)
+    np.testing.assert_allclose(actual, expected, rtol=1e-13)
+
+
+def test_speed_inference_per_element_and_explicit_units():
+    flow = build_fuel_model("A320").fuel_flow
+    args = dict(h=10000.0, mass=65000.0)
+    assert flow(230.0, 10000.0, 65000.0) == pytest.approx(flow(tas=230.0, **args))
+    assert flow(speed=0.78, **args) == pytest.approx(flow(mach=0.78, **args))
+    speeds = [0.78, 230.0, 1.99, 2.0]
+    expected = [
+        flow(mach=0.78, **args),
+        flow(tas=230.0, **args),
+        flow(mach=1.99, **args),
+        flow(tas=2.0, **args),
+    ]
+    np.testing.assert_allclose(flow(speed=speeds, **args), expected)
+    assert flow(mach=2.0, **args) != pytest.approx(flow(speed=2.0, **args))
+    assert flow(tas=1.99, **args) != pytest.approx(flow(speed=1.99, **args))

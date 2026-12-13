@@ -115,9 +115,14 @@ from aerox.models import build_fuel_model
 
 fuel = build_fuel_model("A320")                      # A320 fleet with mixed engines
 fuel = build_fuel_model("A320", engine="CFM56-5B4")  # one engine from the record
+fuel.fuel_flow(0.78, 11000, 65000)                 # Mach 0.78
+fuel.fuel_flow(speed=230, h=11000, mass=65000)    # TAS 230 m/s
+fuel.fuel_flow(tas=230, h=11000, mass=65000)      # explicit TAS
 fuel.fuel_flow(mach=0.78, h=11000, mass=65000)               # 0.683 kg/s
 fuel.fuel_flow(mach=0.78, h=9000, mass=65000, vs=8, dT=10)   # climb at 8 m/s, ISA+10
 ```
+
+The first argument `speed` is interpreted as Mach below 2 and true airspeed in m/s from 2 upwards. Use `mach=` or `tas=` to specify the units explicitly.
 
 [Fuel API and accuracy](docs/fuel.md)
 

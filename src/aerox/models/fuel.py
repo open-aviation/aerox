@@ -17,6 +17,7 @@ import numpy as np
 from aerox import aero
 from aerox.aircraft import Aircraft, load_aircraft
 from .drag import DragExpression, build_drag_model
+from .drag.expression import _reynolds_from_isa, isa_reynolds_per_m
 
 _ENGINE_DATA = Path(__file__).resolve().parents[1] / "data" / "engines"
 _TROP = 11_000.0
@@ -144,34 +145,97 @@ class FuelModel:
             f"calibration={self.calibration!r}, tsfc={self.tsfc:.4g})"
         )
 
-    def fuel_flow(self, mach, h, mass, *, vs=0.0, acc=0.0, dT=0.0):
-        """Total fuel flow in kg/s.
+    def fuel_flow(
+        self,
+        speed=None,
+        h=None,
+        mass=None,
+        *,
+        mach=None,
+        tas=None,
+        vs=0.0,
+        acc=0.0,
+        dT=0.0,
+        smooth=False,
+        xp=np,
+    ):
+        """Total fuel flow in kg/s from either Mach or true airspeed.
 
-        Mach number, pressure altitude ``h`` in m, mass in kg, vertical rate
-        ``vs`` in m/s, along-path acceleration ``acc`` in m/s², and ISA
-        temperature deviation ``dT`` in K. Inputs broadcast as NumPy arrays.
+        Supply one speed input. For ``speed`` (the first positional argument),
+        values below 2 are Mach and values of 2 or more are true airspeed in
+        m/s, element by element. Use ``mach=`` or ``tas=`` to specify units
+        explicitly. Pressure altitude ``h`` (m) and ``mass`` (kg) are required.
+        Vertical speed ``vs`` is in m/s, acceleration ``acc`` in m/s² and
+        ISA temperature deviation ``dT`` in K. NumPy inputs broadcast.
+
+        For optimization, ``smooth=True`` rounds the ISA transition within
+        1 m of 11 km. Other array namespaces must supply valid inputs
+        and support the operations used by ``log_flow_parts``.
         """
-        mach, h, theta = _condition(mach, h, dT)
-        mass = np.asarray(mass, dtype=float)
-        vs = np.asarray(vs, dtype=float)
-        acc = np.asarray(acc, dtype=float)
-        if np.any(~np.isfinite(mass)) or np.any(mass <= 0):
-            raise ValueError("mass must be finite and positive")
-        if np.any(~np.isfinite(vs)) or np.any(~np.isfinite(acc)):
-            raise ValueError("vs and acc must be finite")
-        tas = mach * np.sqrt(aero.gamma * aero.R * aero.T0 * theta)
-        sin_gamma = vs / tas
-        if np.any(np.abs(sin_gamma) > 1):
+        if sum(v is not None for v in (speed, mach, tas)) != 1:
+            raise ValueError("Supply exactly one of speed, mach or tas")
+        if mach is not None:
+            speed = mach
+        elif tas is not None:
+            speed = tas
+        if h is None or mass is None:
+            raise TypeError("h and mass are required")
+        if xp is np:
+            h, mass, vs, acc, dT = (
+                np.asarray(v, dtype=float) for v in (h, mass, vs, acc, dT)
+            )
+            if np.any(~np.isfinite(h)) or np.any(~np.isfinite(dT)):
+                raise ValueError("h and dT must be finite")
+            if np.any(~np.isfinite(mass)) or np.any(mass <= 0):
+                raise ValueError("mass must be finite and positive")
+            if np.any(~np.isfinite(vs)) or np.any(~np.isfinite(acc)):
+                raise ValueError("vs and acc must be finite")
+            speed = np.asarray(speed, dtype=float)
+            if np.any(~np.isfinite(speed)) or np.any(speed <= 0):
+                name = (
+                    "mach"
+                    if mach is not None
+                    else "tas"
+                    if tas is not None
+                    else "speed"
+                )
+                raise ValueError(f"{name} must be positive and finite")
+
+        dh = h - _TROP
+        if smooth:
+            # C2 positive part matching both linear branches at ±1 m.
+            t = xp.where(dh * dh < 1.0, 0.5 * (dh + 1.0), 0.0)
+            above = xp.where(dh >= 1.0, dh, t**3 * (2.0 - t))
+        else:
+            above = xp.maximum(dh, 0.0)
+        isa = aero.T0 + aero.beta * (h - above)
+        ln_delta = _EXPONENT * xp.log(isa / aero.T0) - aero.g0 * above / (
+            aero.R * _TISA
+        )
+        temperature = isa + dT
+        if xp is np and np.any(temperature <= 0):
+            raise ValueError("The static temperature must be positive")
+        sound_speed = xp.sqrt(aero.gamma * aero.R * temperature)
+        if mach is not None:
+            mach, tas = speed, speed * sound_speed
+        elif tas is not None:
+            mach, tas = speed / sound_speed, speed
+        else:
+            is_mach = speed < 2.0
+            mach = xp.where(is_mach, speed, speed / sound_speed)
+            tas = xp.where(is_mach, speed * sound_speed, speed)
+        if xp is np and np.any(np.abs(vs) > tas):
             raise ValueError("vs must not be larger than the true airspeed")
-        log_flow = self.log_flow_parts(
-            mach,
-            np.log(_delta(h)),
-            np.log(mass),
-            sin_gamma,
-            acc / aero.g0,
-            np.log(theta),
-        )[0]
-        return np.exp(log_flow)
+        # As in drag_n, Reynolds uses ISA. Reconstructing altitude from
+        # pressure here would reintroduce the sharp temperature transition.
+        reynolds = _reynolds_from_isa(mach, isa, aero.T0, above, xp)
+        drag = self._drag_at_reynolds(mach, xp.exp(ln_delta), mass, reynolds, xp)
+        thrust = drag + mass * (aero.g0 * vs / tas + acc)
+        return xp.exp(
+            self._log_parts(
+                thrust, mach, ln_delta, xp.log(temperature / aero.T0), self._log_sfc, xp
+            )[0]
+        )
 
     def fuel_flow_at_thrust(self, thrust, mach, h, *, dT=0.0):
         """Total fuel flow in kg/s for a given total net thrust in N."""
@@ -192,9 +256,13 @@ class FuelModel:
             (1 - delta ** (1 / _EXPONENT)) * aero.T0 / (-aero.beta),
             _TROP - aero.R * _TISA / aero.g0 * (ln_delta - math.log(_DTROP)),
         )
+        reynolds = isa_reynolds_per_m(mach, altitude, xp=xp)
+        return self._drag_at_reynolds(mach, delta, xp.exp(ln_mass), reynolds, xp)
+
+    def _drag_at_reynolds(self, mach, delta, mass, reynolds, xp):
         pressure_area = 0.5 * aero.gamma * aero.p0 * delta * mach**2 * self._area
-        lift = xp.exp(ln_mass) * aero.g0 / pressure_area
-        return pressure_area * self.drag.cd(lift, mach, h=altitude, xp=xp)
+        lift = mass * aero.g0 / pressure_area
+        return pressure_area * self.drag.cd(lift, mach, reynolds_per_m=reynolds, xp=xp)
 
     def _log_parts(self, thrust, mach, ln_delta, ln_theta, log_sfc, xp):
         scale = _THRUST_FLOOR * self._corrected_reference

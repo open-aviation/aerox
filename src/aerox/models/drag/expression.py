@@ -79,10 +79,17 @@ def isa_reynolds_per_m(mach: Any, h: Any, dT: Any = 0.0, xp: Any = np) -> Any:
         offset = xp.maximum(-xp.maximum(-dT, -15.0), -25.0)
     sea_level_temperature = T0 + offset
     temperature = xp.maximum(sea_level_temperature + beta * h, 216.65 + offset)
+    return _reynolds_from_isa(
+        mach, temperature, sea_level_temperature, xp.maximum(h - 11000.0, 0.0), xp
+    )
+
+
+def _reynolds_from_isa(mach, temperature, sea_level_temperature, above, xp):
+    """Evaluate the same density and viscosity law for a supplied ISA profile."""
     density = (
         rho0
         * (temperature / sea_level_temperature) ** 4.256848030018761
-        * xp.exp(-xp.maximum(h - 11000.0, 0.0) / 6341.552161)
+        * xp.exp(-above / 6341.552161)
     )
     speed = mach * xp.sqrt(gamma * R * temperature)
     viscosity = 1.458e-6 * temperature**1.5 / (temperature + 110.4)
