@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Airbus A220-300
 ICAO: BCS3
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -302,12 +302,13 @@ FIELD horizontal_tail.arm
 END FIELD
 
 FIELD horizontal_tail.elevator_area_ratio
-  Value: null
+  Value: 0.19
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: tcca_a236_bd500_oe_r3_2024 | airbus_a220_300_app_i031_2023 | airbus_a220_acp_i009_2025
+  Status: inferred-with-uncertainty
+  Source: airbus_a220_acp_i009_2025
+  Page or section: PDF p.614, Fig. 1, scaled drawing, top view
+  Inputs: At 3800 px page height, two exposed panels of span 194 px and end chords 37 and 16 px. Divide their trapezoidal area by (470 px / 12.3 m)^2 and by 36.6 m2. Excludes the fuselage.
+  Notes: Approximate from the planning outline. Dimensions refer to the projected surface.
 END FIELD
 
 FIELD vertical_tail.area
@@ -389,12 +390,176 @@ FIELD vertical_tail.arm
 END FIELD
 
 FIELD vertical_tail.rudder_area_ratio
-  Value: null
+  Value: 0.25
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: tcca_a236_bd500_oe_r3_2024 | airbus_a220_300_app_i031_2023 | airbus_a220_acp_i009_2025
+  Status: inferred-with-uncertainty
+  Source: airbus_a220_acp_i009_2025
+  Page or section: PDF p.111, Fig. 1, general aircraft dimensions, side view
+  Inputs: At 3800 px page height, height 280 px and end chords 81 and 28 px. Divide trapezoidal area by (546 px / 11.8 m)^2 and by 28.2 m2. Scale from vertical dimension C, bridging the dimension line across the hinge.
+  Notes: Approximate from the planning outline. Dimensions refer to the projected surface.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: fowler
+  Unit: -
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-1 to 10-05-2
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+FIELD flaps.eta_inboard
+  Value: 0.1
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a220_acp_i009_2025
+  Page or section: PDF p.614, Fig. 1, scaled drawing, top view
+  Inputs: At 6400 px page height, right wing, x from left of page. Centre x=2195, tip x=3324. Divide offsets from centre by 1129 px. Fuselage side at x=2312.
+  Notes: Approximate from the planning outline. Dimensions refer to the projected surface.
+END FIELD
+
+FIELD flaps.eta_outboard
+  Value: 0.7
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a220_acp_i009_2025
+  Page or section: PDF p.614, Fig. 1, scaled drawing, top view
+  Inputs: At 6400 px page height, right wing, x from left of page. Centre x=2195, tip x=3324. Divide offsets from centre by 1129 px. Flap ends at the aileron near x=2988.
+  Notes: Approximate from the planning outline. Dimensions refer to the projected surface.
+END FIELD
+
+FIELD flaps.settings.1.flap_angle_deg
+  Value: 0.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-5, normal lever schedule
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+FIELD flaps.settings.1.slat_angle_deg
+  Value: 21.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-5, normal lever schedule
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+FIELD flaps.settings.2.flap_angle_deg
+  Value: 10.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-5, normal lever schedule
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+FIELD flaps.settings.2.slat_angle_deg
+  Value: 21.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-5, normal lever schedule
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+FIELD flaps.settings.3.flap_angle_deg
+  Value: 15.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-5, normal lever schedule
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+FIELD flaps.settings.3.slat_angle_deg
+  Value: 21.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-5, normal lever schedule
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+FIELD flaps.settings.4.flap_angle_deg
+  Value: 25.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-5, normal lever schedule
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+FIELD flaps.settings.4.slat_angle_deg
+  Value: 24.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-5, normal lever schedule
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+FIELD flaps.settings.5.flap_angle_deg
+  Value: 37.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-5, normal lever schedule
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+FIELD flaps.settings.5.slat_angle_deg
+  Value: 27.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: bd500_a220_300_fcom1_issue010_2018
+  Page or section: FCOM Vol. 1, 10-05-5, normal lever schedule
+  Applicability: A220-300, Issue 010 as reproduced on a third-party host.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.7, 0.87]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a220_acp_i009_2025
+  Page or section: PDF p.614, Fig. 1, scaled drawing, top view
+  Inputs: At 6400 px page height, right wing, x from left of page. Centre x=2195, tip x=3324. Divide offsets from centre by 1129 px. Aileron edges near x=2989 and 3182.
+  Notes: Approximate from the planning outline. Dimensions refer to the projected surface.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.25
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a220_acp_i009_2025
+  Page or section: PDF p.614, Fig. 1, scaled drawing, top view
+  Inputs: At 6400 px page height, x=3085, about 31 px aft of the hinge over 125 px local wing chord.
+  Notes: Approximate from the planning outline. Dimensions refer to the projected surface.
+END FIELD
+
+FIELD spoiler.span_limits
+  Value: [0.24, 0.69]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a220_acp_i009_2025
+  Page or section: PDF p.614, Fig. 1, scaled drawing, top view
+  Inputs: At 6400 px page height, right wing, x from left of page. Centre x=2195, tip x=3324. Divide offsets from centre by 1129 px. Envelope from first inboard panel x=2461 to last outboard panel x=2974, including gaps.
+  Notes: Approximate from the planning outline. Dimensions refer to the projected surface.
+END FIELD
+
+FIELD spoiler.chord_ratio
+  Value: 0.14
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a220_acp_i009_2025
+  Page or section: PDF p.614, Fig. 1, scaled drawing, top view
+  Inputs: At 6400 px page height, inboard near x=2530 about 32/270 and outboard near x=2780 about 31/195. Mean of the two representative local ratios.
+  Notes: Approximate from the planning outline. Dimensions refer to the projected surface.
 END FIELD
 
 LEGACY PARAMETERS

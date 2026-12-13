@@ -54,7 +54,7 @@ horizontal_tail:
   sweep: null
   dihedral: null
   arm: null
-  elevator_area_ratio: null
+  elevator_area_ratio: 0.19
 vertical_tail:
   area: 28.2
   height: null
@@ -64,16 +64,41 @@ vertical_tail:
   taper_ratio: null
   sweep: null
   arm: null
-  rudder_area_ratio: null
+  rudder_area_ratio: 0.25
 flaps:
-  type: null
+  type: fowler
   area: null
-  eta_inboard: null
-  eta_outboard: null
+  eta_inboard: 0.1
+  eta_outboard: 0.7
   flapped_area_ratio: null
   chord_ratio: null
   slatted_area_ratio: null
-  settings: null
+  settings:
+    '1':
+      flap_angle_deg: 0.0
+      slat_angle_deg: 21.0
+    '2':
+      flap_angle_deg: 10.0
+      slat_angle_deg: 21.0
+    '3':
+      flap_angle_deg: 15.0
+      slat_angle_deg: 21.0
+    '4':
+      flap_angle_deg: 25.0
+      slat_angle_deg: 24.0
+    '5':
+      flap_angle_deg: 37.0
+      slat_angle_deg: 27.0
+aileron:
+  span_limits:
+  - 0.7
+  - 0.87
+  chord_ratio: 0.25
+spoiler:
+  span_limits:
+  - 0.24
+  - 0.69
+  chord_ratio: 0.14
 engine:
   type: turbofan
   mount: underwing

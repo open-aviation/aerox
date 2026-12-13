@@ -220,9 +220,21 @@ sources:
   applicable_engine: not applicable to external tail geometry
   evidence_type: manufacturer-published-planning
   licensing_redistribution: Airbus copyright; link and factual extraction only
-  relevant_pages: A220-300 DM 12AAB locator table page 4 and figure page 8
+  relevant_pages: A220-300 DM 12AAB locator table page 4 and figure page 8, side views on PDF pages 76 and 111, scaled drawings on PDF pages 612 and 614
   limitations: Planning publication; displayed metric values are rounded from the dimension
     table.
+- id: bd500_a220_300_fcom1_issue010_2018
+  title: A220-300 Flight Crew Operating Manual, Volume 1, Flight controls
+  document_number: BD500-3AB48-32600-01 (309)
+  issue_revision: Issue 010
+  publication_date: '2018-12-13'
+  access_date: '2026-12-13'
+  url: https://www.scribd.com/document/683804861/Ilovepdf-Merged
+  applicable_aircraft: BD-500-1A11 (A220-300)
+  evidence_type: Third-party reproduction of manufacturer manual
+  licensing_redistribution: Link and factual extraction only
+  relevant_pages: High lift system, 10-05-1 to 10-05-5
+  limitations: Historical copy. Application to the A220-100 is an inference.
 - id: airbus_a350_1000_autocad_2016_04
   title: Airbus A350-1000 AutoCAD 3-view aircraft drawing
   organization: Airbus

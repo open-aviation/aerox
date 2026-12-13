@@ -137,6 +137,24 @@ def test_control_surfaces_follow_the_record():
     assert not aircraft_geometry(load_aircraft("AT72")).controls
 
 
+@pytest.mark.parametrize("code", ["BCS1", "BCS3"])
+def test_a220_viewer_controls_and_settings(code):
+    from aerox.plot import viewer_data
+
+    aircraft = load_aircraft(code)
+    assert aircraft.flaps.type == "fowler"
+    data = viewer_data([aircraft])[code]
+    controls = {c["name"] for c in data["controls"]}
+    assert controls == {"flap", "slat", "aileron", "spoiler", "elevator", "rudder"}
+    assert data["settings"] == [
+        ["1", 0, 21],
+        ["2", 10, 21],
+        ["3", 15, 21],
+        ["4", 25, 24],
+        ["5", 37, 27],
+    ]
+
+
 def test_control_surfaces_lie_on_their_surfaces():
     host = {
         "flap": "wing",
