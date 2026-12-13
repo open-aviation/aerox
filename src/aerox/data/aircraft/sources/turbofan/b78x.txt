@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Boeing 787-10 Dreamliner
 ICAO: B78X
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -526,6 +526,52 @@ FIELD vertical_tail.rudder_area_ratio
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
   Searched source: easa_ima115_issue_30 | boeing_787_acap_rev_q_2025_10 | boeing_787_10_cad_3view | lissys_2005_b787_8_piano_sample | lissys_2005_b787_8_piano_plane_file | lissys_piano_user_guide_ch03
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: single-slotted
+  Unit: -
+  Status: research-report
+  Source: delft_flap_framework_2014
+  Document title: Design Framework for Trailing Edge High-Lift Systems
+  Source URL: https://repository.tudelft.nl/record/uuid%3A40c18b6c-69a4-4365-afbd-4c61f390a522
+  Page or section: Table 2.1, PDF p.54, SSF
+  Notes: Family classification. No individual panel chord or angle is implied.
+END FIELD
+
+FIELD flaps.lever_positions
+  Value: ['UP', '1', '5', '10', '15', '17', '18', '20', '25', '30']
+  Unit: -
+  Status: secondary-compilation
+  Source: b787_systems_summary
+  Document title: B787 Systems, Flight Controls
+  Source URL: https://studylib.net/doc/28286864/624369483-systems-b787-3
+  Page or section: pp.72-73, Flap and Slat Sequencing
+  Notes: Lever markings only. Numeric labels do not establish physical surface angles.
+END FIELD
+
+FIELD flaps.settings.1.flap_angle_deg
+  Value: 0.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: b787_systems_summary
+  Document title: B787 Systems, Flight Controls
+  Source URL: https://studylib.net/doc/28286864/624369483-systems-b787-3
+  Page or section: pp.72-73, Flap and Slat Sequencing
+  Notes: Normal extension from UP. Trailing-edge flaps remain retracted, slats move to midrange. No slat angle given.
+END FIELD
+
+FIELD flaps.settings.1.slats_extended
+  Value: True
+  Unit: -
+  Status: secondary-compilation
+  Source: b787_systems_summary
+  Document title: B787 Systems, Flight Controls
+  Source URL: https://studylib.net/doc/28286864/624369483-systems-b787-3
+  Page or section: pp.72-73, Flap and Slat Sequencing
+  Notes: Normal extension from UP. Trailing-edge flaps remain retracted, slats move to midrange. No slat angle given.
 END FIELD
 
 CONTROL SURFACES

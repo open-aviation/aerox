@@ -100,6 +100,7 @@ SIMPLE_TEMPLATE: dict[str, Any] = {
         "chord_ratio": None,
         "slatted_area_ratio": None,
         "settings": None,
+        "lever_positions": None,
     },
     "aileron": {"span_limits": None, "chord_ratio": None},
     "spoiler": {"span_limits": None, "chord_ratio": None},
@@ -153,6 +154,7 @@ SIMPLE_TEMPLATE: dict[str, Any] = {
 
 #: Sections that a record has only when it gives a value for them.
 OPTIONAL_SECTIONS = frozenset({"aileron", "spoiler"})
+OPTIONAL_FLAP_FIELDS = frozenset({"lever_positions"})
 
 CANONICAL_PATHS = {
     "certification.model": "identification.represented_model",
@@ -210,7 +212,9 @@ def _ordered_like_template(
             continue
         if isinstance(empty, Mapping):
             value = value if isinstance(value, Mapping) else {}
-            result[key] = _ordered_like_template(value, empty)
+            result[key] = _ordered_like_template(
+                value, empty, OPTIONAL_FLAP_FIELDS if key == "flaps" else frozenset()
+            )
         else:
             result[key] = copy.deepcopy(value) if key in data else copy.deepcopy(empty)
     return result
@@ -352,7 +356,9 @@ def simple_from_canonical(data: Mapping[str, Any]) -> dict[str, Any]:
         "rudder_area_ratio": _get(data, "flight_controls.rudder.area_ratio"),
     }
     flap = _get(data, "flight_controls.flaps") or {}
-    result["flaps"] = _ordered_like_template(flap, SIMPLE_TEMPLATE["flaps"])
+    result["flaps"] = _ordered_like_template(
+        flap, SIMPLE_TEMPLATE["flaps"], OPTIONAL_FLAP_FIELDS
+    )
     if result["flaps"]["type"] not in FLAP_TYPES:
         result["flaps"]["type"] = None
     result["flaps"]["chord_ratio"] = (
@@ -512,11 +518,10 @@ def validate_simple(document: Any) -> list[str]:
             if not isinstance(value, Mapping):
                 issues.append(f"{path}: expected mapping")
                 return
-            expected = [
-                key
-                for key in template
-                if path or key not in OPTIONAL_SECTIONS or key in value
-            ]
+            optional = {"": OPTIONAL_SECTIONS, "flaps": OPTIONAL_FLAP_FIELDS}.get(
+                path, ()
+            )
+            expected = [key for key in template if key not in optional or key in value]
             if list(value) != expected:
                 issues.append(
                     f"{path or '<root>'}: fields/order differ from compact format"

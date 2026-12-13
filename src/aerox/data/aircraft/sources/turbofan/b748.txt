@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Boeing 747-8
 ICAO: B748
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -438,6 +438,29 @@ FIELD vertical_tail.rudder_area_ratio
   Source: -
   Reason unavailable: No exact-model public value has been adopted.
   Searched source: easa_ima196_issue_19 | boeing_747_8_acap_rev_e_2026_01 | boeing_747_8_passenger_cad_3view | boeing_747_8_freighter_cad_3view | janes_all_the_worlds_aircraft_2004_2005 | jenkinson_simpkin_rhodes_1999_data_a_table_3 | obert_2009_aerodynamic_design_of_transport_aircraft
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: mixed-single-double-slotted
+  Unit: -
+  Status: research-report
+  Source: icas_747_8_2008
+  Document title: Re-Inventing the Legend, The Development of the 747-8
+  Source URL: https://icas.org/icas_archive/ICAS2008/PAPERS/073.PDF
+  Page or section: PDF p.3, double-slotted inboard and single-slotted outboard
+END FIELD
+
+FIELD flaps.lever_positions
+  Value: ['UP', '1', '5', '10', '20', '25', '30']
+  Unit: -
+  Status: secondary-compilation
+  Source: b748_pom_r33
+  Document title: 747-8 Pilot Operating Manual, Revision 33
+  Source URL: https://www.scribd.com/document/1077249338/B747-8-POM-Rev-33
+  Page or section: 5.5.9 flap retraction schedule and normal landing flap selection
+  Notes: Lever markings only. Numeric labels do not establish physical surface angles.
 END FIELD
 
 CONTROL SURFACES

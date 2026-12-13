@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Boeing 737-800
 ICAO: B738
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -480,6 +480,17 @@ FIELD vertical_tail.rudder_area_ratio
 END FIELD
 
 HIGH-LIFT DEVICES
+
+FIELD flaps.lever_positions
+  Value: ['UP', '1', '2', '5', '10', '15', '25', '30', '40']
+  Unit: -
+  Status: secondary-compilation
+  Source: b737ng_controls_summary
+  Document title: Boeing 737 NG Systems Summary, Flight Controls
+  Source URL: https://studylib.net/doc/8341359/737-flight-controls-overview
+  Page or section: Flap and Slat Sequencing
+  Notes: Lever markings only. Numeric labels do not establish physical surface angles.
+END FIELD
 
 FIELD flaps.type
   Value: double-slotted

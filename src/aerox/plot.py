@@ -463,7 +463,7 @@ def _control_surfaces(aircraft, wing, ht, fins, fuselage_width):
 
     # Flaps
     flap_e1 = flap_chord = None
-    flap_keys = ("type", "area", "eta_inboard", "eta_outboard")
+    flap_keys = ("type", "area", "eta_inboard", "eta_outboard", "lever_positions")
     flap_keys += ("flapped_area_ratio", "chord_ratio")
     if flaps is not None and (
         any(getattr(flaps, key) is not None for key in flap_keys) or settings
@@ -471,6 +471,10 @@ def _control_surfaces(aircraft, wing, ht, fins, fuselage_width):
         rows = []
         if flaps.type:
             rows.append(["Type", flaps.type, "", "record"])
+        if flaps.lever_positions:
+            rows.append(
+                ["Lever positions", ", ".join(flaps.lever_positions), "", "record"]
+            )
         if flaps.area is not None:
             rows.append(["Area, both sides", flaps.area, "m²", "record"])
         e0, e1 = flaps.eta_inboard, flaps.eta_outboard

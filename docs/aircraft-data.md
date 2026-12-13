@@ -69,6 +69,15 @@ The old fields `bf/b`, `lambda_f`, `cf/c` and `Sf/S` are removed. For
 custom records, replace them with sourced fields that match the definitions
 above or give `null` to use the model defaults.
 
+The optional `flaps.lever_positions` list gives the labels on the flap lever
+in order. Quote numeric labels as strings. A label such as `"30"` does
+not specify a surface deflection. The viewer lists these labels in the
+flap details. Only documented angles can drive the drawing or drag inputs.
+For example, the 777 and 787 extend the slats at position 1 while the
+trailing-edge flaps remain retracted. When the only recorded setting has
+zero flap angle and unknown slat angle, the viewer lists the state in the
+surface details and hides the animation selector.
+
 `settings` maps case-sensitive names to `flap_angle_deg` and optional
 `slat_angle_deg`. Quote numeric names in YAML. Use `slats_extended` when a
 source reports the slat state without an angle. When the source lists

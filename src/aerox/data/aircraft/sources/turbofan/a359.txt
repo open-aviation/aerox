@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Airbus A350-900
 ICAO: A359
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -364,13 +364,14 @@ FIELD horizontal_tail.arm
 END FIELD
 
 FIELD horizontal_tail.elevator_area_ratio
-  Value: null
+  Value: 0.26
   Unit: nondimensional
-  Status: unresolved
-  Source: -
-  Reason unavailable: No exact-model public value has been adopted.
-  Searched source: easa_a151_issue_33 | airbus_a350_acap_2026_07 | airbus_a350_common_htp_2016_02 | airbus_a350_1000_autocad_2016_04 | airbus_a350_900_autocad_2012_05 | claeys_2018_flying_v_reference_aircraft | dezoeten_varriale_vos_2023_flying_v_performance
-  Search record: Reviewed exact-model Airbus vector drawings against the 9.42 m tail-reference-plane height in the current A350 ACAP; the A350-1000 fin remains piecewise in the evidence inventory.
+  Status: inferred-with-uncertainty
+  Source: airbus_a350_1000_autocad_2016_04 | airbus_a350_common_htp_2016_02
+  Source URL: https://www.aircraft.airbus.com/en/customer-care/fleet-wide-care/airport-operations-and-aircraft-characteristics/autocad-3-view-aircraft-drawings
+  Document title: Airbus A350-1000 AutoCAD 3-view aircraft drawing
+  Page or section: A350-1000.dxf top view 15A4, 15A5, 167D, 15A1-15A3, 1614 and Airbus common horizontal tail publication
+  Notes: Exposed panel clipped to the fuselage contour. Right polygon in mm (133068,68785), (140642,72499), (140642,73409), (132823,70586), (132897,70337), (132963,69951), (133054,69257). Twice the projected polygon area / 82 m2 = 0.2625. Approximate (+/-0.03). Airbus identifies a common tail for both variants. Excludes the buried extension used in the older gross trapezoid estimate.
 END FIELD
 
 FIELD vertical_tail.area
@@ -506,6 +507,94 @@ FIELD vertical_tail.rudder_area_ratio
 END FIELD
 
 HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: single-slotted
+  Unit: -
+  Status: research-report
+  Source: delft_flap_framework_2014
+  Document title: Design Framework for Trailing Edge High-Lift Systems
+  Source URL: https://repository.tudelft.nl/record/uuid%3A40c18b6c-69a4-4365-afbd-4c61f390a522
+  Page or section: Table 2.1, PDF p.54, SSF
+  Notes: Family classification. No individual panel chord or angle is implied.
+END FIELD
+
+FIELD flaps.lever_positions
+  Value: ['0', '1', '2', '3', 'FULL']
+  Unit: -
+  Status: secondary-compilation
+  Source: a350_ata27_training
+  Document title: A350 Technical Training Manual, ATA 27
+  Source URL: https://www.scribd.com/document/991134030/27-Flights-Controls
+  Page or section: High lift system, Control lever assembly and differential flap settings
+  Notes: A350 family lever. Deflections can depend on flight phase and panel.
+END FIELD
+
+FIELD flaps.settings.1.flap_angle_deg
+  Value: 0.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: a359_design_briefing
+  Document title: A350 Flight Deck and Systems Briefing for Pilots, V00D11029337
+  Source URL: https://es.scribd.com/document/608472385/A350-Flight-Deck-and-Systems-Briefing-for-Pilots
+  Page or section: General.6, table 3, Slats and Flaps Design Speed
+  Notes: A350-900 preliminary design values. Uses the slat column, excludes droop nose devices. Only common inboard and outboard flap angles for these phases are represented. No transfer to the -1000.
+END FIELD
+
+FIELD flaps.settings.1.slat_angle_deg
+  Value: 18.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: a359_design_briefing
+  Document title: A350 Flight Deck and Systems Briefing for Pilots, V00D11029337
+  Source URL: https://es.scribd.com/document/608472385/A350-Flight-Deck-and-Systems-Briefing-for-Pilots
+  Page or section: General.6, table 3, Slats and Flaps Design Speed
+  Notes: A350-900 preliminary design values. Uses the slat column, excludes droop nose devices. Only common inboard and outboard flap angles for these phases are represented. No transfer to the -1000.
+END FIELD
+
+FIELD flaps.settings.2.flap_angle_deg
+  Value: 20.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: a359_design_briefing
+  Document title: A350 Flight Deck and Systems Briefing for Pilots, V00D11029337
+  Source URL: https://es.scribd.com/document/608472385/A350-Flight-Deck-and-Systems-Briefing-for-Pilots
+  Page or section: General.6, table 3, Slats and Flaps Design Speed
+  Notes: A350-900 preliminary design values. Uses the slat column, excludes droop nose devices. Only common inboard and outboard flap angles for these phases are represented. No transfer to the -1000.
+END FIELD
+
+FIELD flaps.settings.2.slat_angle_deg
+  Value: 18.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: a359_design_briefing
+  Document title: A350 Flight Deck and Systems Briefing for Pilots, V00D11029337
+  Source URL: https://es.scribd.com/document/608472385/A350-Flight-Deck-and-Systems-Briefing-for-Pilots
+  Page or section: General.6, table 3, Slats and Flaps Design Speed
+  Notes: A350-900 preliminary design values. Uses the slat column, excludes droop nose devices. Only common inboard and outboard flap angles for these phases are represented. No transfer to the -1000.
+END FIELD
+
+FIELD flaps.settings.3 take-off.flap_angle_deg
+  Value: 26.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: a359_design_briefing
+  Document title: A350 Flight Deck and Systems Briefing for Pilots, V00D11029337
+  Source URL: https://es.scribd.com/document/608472385/A350-Flight-Deck-and-Systems-Briefing-for-Pilots
+  Page or section: General.6, table 3, Slats and Flaps Design Speed
+  Notes: A350-900 preliminary design values. Uses the slat column, excludes droop nose devices. Only common inboard and outboard flap angles for these phases are represented. No transfer to the -1000.
+END FIELD
+
+FIELD flaps.settings.3 take-off.slat_angle_deg
+  Value: 18.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: a359_design_briefing
+  Document title: A350 Flight Deck and Systems Briefing for Pilots, V00D11029337
+  Source URL: https://es.scribd.com/document/608472385/A350-Flight-Deck-and-Systems-Briefing-for-Pilots
+  Page or section: General.6, table 3, Slats and Flaps Design Speed
+  Notes: A350-900 preliminary design values. Uses the slat column, excludes droop nose devices. Only common inboard and outboard flap angles for these phases are represented. No transfer to the -1000.
+END FIELD
 
 FIELD flaps.eta_inboard
   Value: 0.103

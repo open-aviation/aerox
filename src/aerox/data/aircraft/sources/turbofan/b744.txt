@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Boeing 747-400
 ICAO: B744
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -501,6 +501,17 @@ FIELD vertical_tail.rudder_area_ratio
 END FIELD
 
 HIGH-LIFT DEVICES
+
+FIELD flaps.lever_positions
+  Value: ['UP', '1', '5', '10', '20', '25', '30']
+  Unit: -
+  Status: secondary-compilation
+  Source: boeing_747_400_om_2001
+  Document title: Boeing 747-400 Operations Manual D6-30151-425
+  Source URL: https://ninelima.org/poh/Boeing/747-Operations-Manual.pdf
+  Page or section: PDF p.543, flap lever
+  Notes: Lever markings only. Numeric labels do not establish physical surface angles.
+END FIELD
 
 FIELD flaps.type
   Value: triple-slotted

@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: ATR 72-500
 ICAO: AT75
-Last reviewed: 2026-08-05
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -417,6 +417,98 @@ FIELD vertical_tail.rudder_area_ratio
   Reason unavailable: No exact-model public value has been adopted.
   Searched source: easa_a084_issue_14 | atr_72_500_datasheet
   Search record: EASA TCDS EASA.A.084 and direct ATR model brochures searched. TCDS defers geometry to approved manuals; brochure values are retained by exact brochure model. No exact ATR 42-400 planform source was located for AT44.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: double-slotted
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: seeckt_presto_atr72_redesign_2011
+  Document title: Application of PreSTo: Aircraft Preliminary Sizing and Data Export to CEASIOM
+  Source URL: https://www.fzt.haw-hamburg.de/pers/Scholz/PreSTo/SEECKT-RE-KTH_Re-Design_ATR72_11-02-16.pdf
+  Page or section: p.41, High-Lift System and Figure 3.12
+  Notes: Original ATR 72 reference geometry in a redesign study. Family approximation, not an individual variant measurement. Inner and outer flaps meet at 0.39 semi-span.
+END FIELD
+
+FIELD flaps.eta_inboard
+  Value: 0.11
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: seeckt_presto_atr72_redesign_2011
+  Document title: Application of PreSTo: Aircraft Preliminary Sizing and Data Export to CEASIOM
+  Source URL: https://www.fzt.haw-hamburg.de/pers/Scholz/PreSTo/SEECKT-RE-KTH_Re-Design_ATR72_11-02-16.pdf
+  Page or section: p.41, High-Lift System and Figure 3.12
+  Notes: Original ATR 72 reference geometry in a redesign study. Family approximation, not an individual variant measurement. Inner and outer flaps meet at 0.39 semi-span.
+END FIELD
+
+FIELD flaps.eta_outboard
+  Value: 0.74
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: seeckt_presto_atr72_redesign_2011
+  Document title: Application of PreSTo: Aircraft Preliminary Sizing and Data Export to CEASIOM
+  Source URL: https://www.fzt.haw-hamburg.de/pers/Scholz/PreSTo/SEECKT-RE-KTH_Re-Design_ATR72_11-02-16.pdf
+  Page or section: p.41, High-Lift System and Figure 3.12
+  Notes: Original ATR 72 reference geometry in a redesign study. Family approximation, not an individual variant measurement. Inner and outer flaps meet at 0.39 semi-span.
+END FIELD
+
+FIELD flaps.chord_ratio
+  Value: 0.3
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: seeckt_presto_atr72_redesign_2011
+  Document title: Application of PreSTo: Aircraft Preliminary Sizing and Data Export to CEASIOM
+  Source URL: https://www.fzt.haw-hamburg.de/pers/Scholz/PreSTo/SEECKT-RE-KTH_Re-Design_ATR72_11-02-16.pdf
+  Page or section: p.41, High-Lift System and Figure 3.12
+  Notes: Original ATR 72 reference geometry in a redesign study. Family approximation, not an individual variant measurement. Inner and outer flaps meet at 0.39 semi-span.
+END FIELD
+
+FIELD flaps.settings.15.flap_angle_deg
+  Value: 15.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: atr_pec_fctm_2012
+  Document title: ATR 42-500 and 72-500 Flight Crew Training Manual
+  Source URL: https://crewserver1.piac.com.pk/Documents/Manual/ATR42/FCTM%2042_72-500.pdf
+  Page or section: 02.01.02 p.1, September 2012, Flaps operation
+  Notes: Normal flap settings for ATR 72-500.
+END FIELD
+
+FIELD flaps.settings.30.flap_angle_deg
+  Value: 30.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: atr_pec_fctm_2012
+  Document title: ATR 42-500 and 72-500 Flight Crew Training Manual
+  Source URL: https://crewserver1.piac.com.pk/Documents/Manual/ATR42/FCTM%2042_72-500.pdf
+  Page or section: 02.01.02 p.1, September 2012, Flaps operation
+  Notes: Normal flap settings for ATR 72-500.
+END FIELD
+
+CONTROL SURFACES
+
+FIELD aileron.span_limits
+  Value: [0.74, 0.99]
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: seeckt_presto_atr72_redesign_2011
+  Document title: Application of PreSTo: Aircraft Preliminary Sizing and Data Export to CEASIOM
+  Source URL: https://www.fzt.haw-hamburg.de/pers/Scholz/PreSTo/SEECKT-RE-KTH_Re-Design_ATR72_11-02-16.pdf
+  Page or section: Table 3.10, original ATR 72 column and p.41, Figure 3.12
+  Notes: Original ATR 72 reference geometry in a redesign study. Family approximation, not an individual variant measurement. Inboard end at flap end 0.74, plus relative span 0.25 gives 0.99. Table midpoint 0.435 of full span is consistent to rounding.
+END FIELD
+
+FIELD aileron.chord_ratio
+  Value: 0.35
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: seeckt_presto_atr72_redesign_2011
+  Document title: Application of PreSTo: Aircraft Preliminary Sizing and Data Export to CEASIOM
+  Source URL: https://www.fzt.haw-hamburg.de/pers/Scholz/PreSTo/SEECKT-RE-KTH_Re-Design_ATR72_11-02-16.pdf
+  Page or section: Table 3.10, original ATR 72 column and p.41, Figure 3.12
+  Notes: Original ATR 72 reference geometry in a redesign study. Family approximation, not an individual variant measurement. Inboard end at flap end 0.74, plus relative span 0.25 gives 0.99. Table midpoint 0.435 of full span is consistent to rounding.
 END FIELD
 
 LEGACY PARAMETERS

@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Canadair CRJ-700
 ICAO: CRJ7
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -440,6 +440,16 @@ FIELD vertical_tail.rudder_area_ratio
 END FIELD
 
 HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: double-slotted
+  Unit: -
+  Status: research-report
+  Source: delft_flap_framework_2014
+  Document title: Design Framework for Trailing Edge High-Lift Systems
+  Source URL: https://repository.tudelft.nl/record/uuid%3A40c18b6c-69a4-4365-afbd-4c61f390a522
+  Page or section: Table 2.1, PDF p.54, CRJ-700 vane-main DSF
+END FIELD
 
 FIELD flaps.settings.flaps 1.flap_angle_deg
   Value: 1.0

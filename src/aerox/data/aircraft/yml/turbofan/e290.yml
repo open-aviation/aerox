@@ -63,7 +63,7 @@ vertical_tail:
   arm: null
   rudder_area_ratio: null
 flaps:
-  type: null
+  type: single-slotted
   area: null
   eta_inboard: null
   eta_outboard: null

@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Boeing 737 MAX 8
 ICAO: B38M
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -495,6 +495,29 @@ FIELD vertical_tail.rudder_area_ratio
   Reason unavailable: No exact-model public value has been adopted.
   Searched source: easa_ima120_issue_29 | boeing_737_max_acap_rev_k_2025_07 | boeing_737_max8_cad_3view | obert_2009_aerodynamic_design_of_transport_aircraft
   Search record: Reviewed all four exact-model Boeing 737 MAX CAD drawings; the visible crown-to-tip fin is common, while no unambiguous rudder hinge was identified.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: double-slotted
+  Unit: -
+  Status: secondary-compilation
+  Source: malindo_737max_2019
+  Document title: 737-7/8/9 General Familiarisation, Malindo Air, March 2019
+  Source URL: https://fliphtml5.com/cnmzq/cwxd
+  Page or section: p.231, inboard and outboard flap assemblies
+END FIELD
+
+FIELD flaps.lever_positions
+  Value: ['UP', '1', '2', '5', '10', '15', '25', '30', '40']
+  Unit: -
+  Status: secondary-compilation
+  Source: malindo_737max_2019
+  Document title: 737-7/8/9 General Familiarisation, Malindo Air, March 2019
+  Source URL: https://fliphtml5.com/cnmzq/cwxd
+  Page or section: pp.231-233, trailing edge flap system and leading edge devices
+  Notes: Lever markings only. Numeric labels do not establish physical surface angles.
 END FIELD
 
 CONTROL SURFACES

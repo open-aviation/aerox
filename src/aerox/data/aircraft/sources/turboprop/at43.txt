@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: ATR 42-300/320
 ICAO: AT43
-Last reviewed: 2026-08-05
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -421,6 +421,30 @@ FIELD vertical_tail.rudder_area_ratio
   Reason unavailable: No exact-model public value has been adopted.
   Searched source: easa_a084_issue_14 | atr_42_300_datasheet
   Search record: EASA TCDS EASA.A.084 and direct ATR model brochures searched. TCDS defers geometry to approved manuals; brochure values are retained by exact brochure model. No exact ATR 42-400 planform source was located for AT44.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.settings.15.flap_angle_deg
+  Value: 15.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: atr_42_72_fctm
+  Document title: ATR Flight Crew Training Manual, Normal Procedures
+  Source URL: https://www.scribd.com/document/443641896/Fctm-Norm-Proc
+  Page or section: Applicability and ILS approach, 42 non-PEC and 72 non-PEC
+  Notes: Normal flap settings for ATR 42-300/320. Non-PEC approach selections used as nominal angles.
+END FIELD
+
+FIELD flaps.settings.30.flap_angle_deg
+  Value: 30.0
+  Unit: deg
+  Status: inferred-with-uncertainty
+  Source: atr_42_72_fctm
+  Document title: ATR Flight Crew Training Manual, Normal Procedures
+  Source URL: https://www.scribd.com/document/443641896/Fctm-Norm-Proc
+  Page or section: Applicability and ILS approach, 42 non-PEC and 72 non-PEC
+  Notes: Normal flap settings for ATR 42-300/320. Non-PEC approach selections used as nominal angles.
 END FIELD
 
 LEGACY PARAMETERS

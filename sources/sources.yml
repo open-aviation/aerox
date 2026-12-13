@@ -2976,7 +2976,7 @@ sources:
   evidence_type: academic-secondary
   licensing_redistribution: Author copyright; link only.
   relevant_pages: section 3.3 wing (PDF pp. 37-39; sweep 0/1 deg, taper 0.419, kink 0.39, dihedral
-    0), section 3.4 tailplane Tables 3.11 and 3.12 (PDF pp. 42-43)
+    0), original aileron data and high-lift stations (pp. 40-41), section 3.4 tailplane Tables 3.11 and 3.12 (PDF pp. 42-43)
   limitations: Redesign inputs stated as based on the real ATR 72; no primary citation for the
     planform values and integer-rounded aspect ratios.
 - id: learn_atc_atr72_600
@@ -5462,3 +5462,115 @@ sources:
   redistribution: link-only
   notes:
   - Take-off and maximum continuous values for CF700-2D-2 in sources/engines/engine-ratings.tsv; the flat-rating temperatures are an interpretation of Note 5.
+- id: delft_flap_framework_2014
+  title: Design Framework for Trailing Edge High-Lift Systems
+  url: https://repository.tudelft.nl/record/uuid%3A40c18b6c-69a4-4365-afbd-4c61f390a522
+  relevant_pages: Table 2.1, PDF p.54, flap types
+  evidence_type: research-report
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: malindo_737max_2019
+  title: 737-7/8/9 General Familiarisation, Malindo Air, March 2019
+  url: https://fliphtml5.com/cnmzq/cwxd
+  relevant_pages: pp.231-233, trailing edge flap system and leading edge devices
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: b737ng_controls_summary
+  title: Boeing 737 NG Systems Summary, Flight Controls
+  url: https://studylib.net/doc/8341359/737-flight-controls-overview
+  relevant_pages: Flap and Slat Sequencing
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: boeing_747_400_om_2001
+  title: Boeing 747-400 Operations Manual D6-30151-425
+  url: https://ninelima.org/poh/Boeing/747-Operations-Manual.pdf
+  relevant_pages: PDF p.543, flap lever
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: b748_pom_r33
+  title: 747-8 Pilot Operating Manual, Revision 33
+  url: https://www.scribd.com/document/1077249338/B747-8-POM-Rev-33
+  relevant_pages: 5.5.9 flap retraction schedule and normal landing flap selection
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: icas_747_8_2008
+  title: Re-Inventing the Legend, The Development of the 747-8
+  url: https://icas.org/icas_archive/ICAS2008/PAPERS/073.PDF
+  relevant_pages: PDF p.3, New Flap System
+  evidence_type: research-report
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: boeing_777_fcom_r45
+  title: Boeing 777 Flight Crew Operations Manual, Revision 45
+  url: https://crewserver1.piac.com.pk/Documents/Manual/B777/777.FCOM.REV.45.pdf
+  relevant_pages: PDF p.1536, Flaps and Slats, Flap and Slat Sequencing
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: b787_systems_summary
+  title: B787 Systems, Flight Controls
+  url: https://studylib.net/doc/28286864/624369483-systems-b787-3
+  relevant_pages: pp.72-73, Flap and Slat Sequencing
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: a350_ata27_training
+  title: A350 Technical Training Manual, ATA 27
+  url: https://www.scribd.com/document/991134030/27-Flights-Controls
+  relevant_pages: High lift system, Control lever assembly and differential flap settings
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: anacna_a380
+  title: ANACNA Scheda Informativa Airbus A380-800
+  url: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  relevant_pages: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: atr_42_72_fctm
+  title: ATR Flight Crew Training Manual, Normal Procedures
+  url: https://www.scribd.com/document/443641896/Fctm-Norm-Proc
+  relevant_pages: Applicability and ILS approach, 42 non-PEC and 72 non-PEC
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: atr_42_400_500_flaps
+  title: ATR 42 Model 400/500, Flight Controls
+  url: https://www.manualslib.com/manual/1805030/Atr-42-300.html?page=386
+  relevant_pages: 1.09.50 p.2, December 1995, flaps control lever
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: atr_pec_fctm_2012
+  title: ATR 42-500 and 72-500 Flight Crew Training Manual
+  url: https://crewserver1.piac.com.pk/Documents/Manual/ATR42/FCTM%2042_72-500.pdf
+  relevant_pages: 02.01.02 p.1, September 2012, Flaps operation
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: atr_600_systems_2016
+  title: ATR 42/72-600 Systems, Standard 2
+  url: https://www.scribd.com/document/642302093/ATR-72-600-Glass-Cockpit
+  relevant_pages: ATA 27, Flaps position indicator
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: tcca_ejets_oe_2023
+  title: Transport Canada E-Jets Operational Evaluation Report, Revision 1
+  url: https://tc.canada.ca/sites/default/files/2023-12/OE_EMBRAER_E170_E-JETS_OE_REPORT_REVISION_1_0.pdf
+  relevant_pages: PDF p.59, E190 to E190-E2 and E195-E2 differences
+  evidence_type: certified-published
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only
+- id: a359_design_briefing
+  title: A350 Flight Deck and Systems Briefing for Pilots, V00D11029337
+  url: https://es.scribd.com/document/608472385/A350-Flight-Deck-and-Systems-Briefing-for-Pilots
+  relevant_pages: General.6, table 3, Slats and Flaps Design Speed
+  evidence_type: secondary-compilation
+  access_date: '2026-12-13'
+  licensing_redistribution: Link and factual extraction only

@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: ATR 42-500
 ICAO: AT45
-Last reviewed: 2026-08-05
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -418,6 +418,41 @@ FIELD vertical_tail.rudder_area_ratio
   Reason unavailable: No exact-model public value has been adopted.
   Searched source: easa_a084_issue_14 | atr_42_500_datasheet
   Search record: EASA TCDS EASA.A.084 and direct ATR model brochures searched. TCDS defers geometry to approved manuals; brochure values are retained by exact brochure model. No exact ATR 42-400 planform source was located for AT44.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.settings.15.flap_angle_deg
+  Value: 15.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: atr_pec_fctm_2012
+  Document title: ATR 42-500 and 72-500 Flight Crew Training Manual
+  Source URL: https://crewserver1.piac.com.pk/Documents/Manual/ATR42/FCTM%2042_72-500.pdf
+  Page or section: 02.01.02 p.1, September 2012, Flaps operation
+  Notes: Normal flap settings for ATR 42-500.
+END FIELD
+
+FIELD flaps.settings.25.flap_angle_deg
+  Value: 25.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: atr_pec_fctm_2012
+  Document title: ATR 42-500 and 72-500 Flight Crew Training Manual
+  Source URL: https://crewserver1.piac.com.pk/Documents/Manual/ATR42/FCTM%2042_72-500.pdf
+  Page or section: 02.01.02 p.1, September 2012, Flaps operation
+  Notes: Normal flap settings for ATR 42-500.
+END FIELD
+
+FIELD flaps.settings.35.flap_angle_deg
+  Value: 35.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: atr_pec_fctm_2012
+  Document title: ATR 42-500 and 72-500 Flight Crew Training Manual
+  Source URL: https://crewserver1.piac.com.pk/Documents/Manual/ATR42/FCTM%2042_72-500.pdf
+  Page or section: 02.01.02 p.1, September 2012, Flaps operation
+  Notes: Normal flap settings for ATR 42-500.
 END FIELD
 
 LEGACY PARAMETERS

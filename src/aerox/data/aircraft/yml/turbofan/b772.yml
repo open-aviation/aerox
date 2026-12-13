@@ -70,7 +70,18 @@ flaps:
   flapped_area_ratio: null
   chord_ratio: null
   slatted_area_ratio: null
-  settings: null
+  settings:
+    '1':
+      flap_angle_deg: 0.0
+      slats_extended: true
+  lever_positions:
+  - UP
+  - '1'
+  - '5'
+  - '15'
+  - '20'
+  - '25'
+  - '30'
 aileron:
   span_limits:
   - 0.778

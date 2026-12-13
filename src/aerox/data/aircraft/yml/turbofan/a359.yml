@@ -55,7 +55,7 @@ horizontal_tail:
   sweep: 34.127238
   dihedral: null
   arm: null
-  elevator_area_ratio: null
+  elevator_area_ratio: 0.26
 vertical_tail:
   area: 51.153139
   height: 9.42
@@ -67,14 +67,29 @@ vertical_tail:
   arm: null
   rudder_area_ratio: 0.340347
 flaps:
-  type: null
+  type: single-slotted
   area: null
   eta_inboard: 0.103
   eta_outboard: 0.619
   flapped_area_ratio: null
   chord_ratio: null
   slatted_area_ratio: null
-  settings: null
+  settings:
+    '1':
+      flap_angle_deg: 0.0
+      slat_angle_deg: 18.0
+    '2':
+      flap_angle_deg: 20.0
+      slat_angle_deg: 18.0
+    3 take-off:
+      flap_angle_deg: 26.0
+      slat_angle_deg: 18.0
+  lever_positions:
+  - '0'
+  - '1'
+  - '2'
+  - '3'
+  - FULL
 aileron:
   span_limits:
   - 0.633

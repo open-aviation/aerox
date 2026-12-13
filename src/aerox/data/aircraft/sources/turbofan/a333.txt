@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Airbus A330-300
 ICAO: A333
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -521,6 +521,116 @@ FIELD vertical_tail.rudder_area_ratio
 END FIELD
 
 HIGH-LIFT DEVICES
+
+FIELD flaps.settings.1.flap_angle_deg
+  Value: 0.0
+  Unit: deg
+  Status: certified-published
+  Source: faa_a46nm_rev_31
+  Document title: FAA Type Certificate Data Sheet A46NM, Airbus A330, Revision 31
+  Source URL: https://web.archive.org/web/20220927004823/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/47f429eb1c4a37808625839f0077dd8f/$FILE/A46NM_Rev_31.pdf
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Notes: Aileron droop omitted. A330-200/-200F/-300 column.
+END FIELD
+
+FIELD flaps.settings.1.slat_angle_deg
+  Value: 16.0
+  Unit: deg
+  Status: certified-published
+  Source: faa_a46nm_rev_31
+  Document title: FAA Type Certificate Data Sheet A46NM, Airbus A330, Revision 31
+  Source URL: https://web.archive.org/web/20220927004823/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/47f429eb1c4a37808625839f0077dd8f/$FILE/A46NM_Rev_31.pdf
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Notes: Aileron droop omitted. A330-200/-200F/-300 column.
+END FIELD
+
+FIELD flaps.settings.1+F.flap_angle_deg
+  Value: 8.0
+  Unit: deg
+  Status: certified-published
+  Source: faa_a46nm_rev_31
+  Document title: FAA Type Certificate Data Sheet A46NM, Airbus A330, Revision 31
+  Source URL: https://web.archive.org/web/20220927004823/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/47f429eb1c4a37808625839f0077dd8f/$FILE/A46NM_Rev_31.pdf
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Notes: Aileron droop omitted. A330-200/-200F/-300 column.
+END FIELD
+
+FIELD flaps.settings.1+F.slat_angle_deg
+  Value: 16.0
+  Unit: deg
+  Status: certified-published
+  Source: faa_a46nm_rev_31
+  Document title: FAA Type Certificate Data Sheet A46NM, Airbus A330, Revision 31
+  Source URL: https://web.archive.org/web/20220927004823/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/47f429eb1c4a37808625839f0077dd8f/$FILE/A46NM_Rev_31.pdf
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Notes: Aileron droop omitted. A330-200/-200F/-300 column.
+END FIELD
+
+FIELD flaps.settings.2.flap_angle_deg
+  Value: 14.0
+  Unit: deg
+  Status: certified-published
+  Source: faa_a46nm_rev_31
+  Document title: FAA Type Certificate Data Sheet A46NM, Airbus A330, Revision 31
+  Source URL: https://web.archive.org/web/20220927004823/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/47f429eb1c4a37808625839f0077dd8f/$FILE/A46NM_Rev_31.pdf
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Notes: Aileron droop omitted. A330-200/-200F/-300 column.
+END FIELD
+
+FIELD flaps.settings.2.slat_angle_deg
+  Value: 20.0
+  Unit: deg
+  Status: certified-published
+  Source: faa_a46nm_rev_31
+  Document title: FAA Type Certificate Data Sheet A46NM, Airbus A330, Revision 31
+  Source URL: https://web.archive.org/web/20220927004823/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/47f429eb1c4a37808625839f0077dd8f/$FILE/A46NM_Rev_31.pdf
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Notes: Aileron droop omitted. A330-200/-200F/-300 column.
+END FIELD
+
+FIELD flaps.settings.3.flap_angle_deg
+  Value: 22.0
+  Unit: deg
+  Status: certified-published
+  Source: faa_a46nm_rev_31
+  Document title: FAA Type Certificate Data Sheet A46NM, Airbus A330, Revision 31
+  Source URL: https://web.archive.org/web/20220927004823/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/47f429eb1c4a37808625839f0077dd8f/$FILE/A46NM_Rev_31.pdf
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Notes: Aileron droop omitted. A330-200/-200F/-300 column.
+END FIELD
+
+FIELD flaps.settings.3.slat_angle_deg
+  Value: 23.0
+  Unit: deg
+  Status: certified-published
+  Source: faa_a46nm_rev_31
+  Document title: FAA Type Certificate Data Sheet A46NM, Airbus A330, Revision 31
+  Source URL: https://web.archive.org/web/20220927004823/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/47f429eb1c4a37808625839f0077dd8f/$FILE/A46NM_Rev_31.pdf
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Notes: Aileron droop omitted. A330-200/-200F/-300 column.
+END FIELD
+
+FIELD flaps.settings.FULL.flap_angle_deg
+  Value: 32.0
+  Unit: deg
+  Status: certified-published
+  Source: faa_a46nm_rev_31
+  Document title: FAA Type Certificate Data Sheet A46NM, Airbus A330, Revision 31
+  Source URL: https://web.archive.org/web/20220927004823/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/47f429eb1c4a37808625839f0077dd8f/$FILE/A46NM_Rev_31.pdf
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Notes: Aileron droop omitted. A330-200/-200F/-300 column.
+END FIELD
+
+FIELD flaps.settings.FULL.slat_angle_deg
+  Value: 23.0
+  Unit: deg
+  Status: certified-published
+  Source: faa_a46nm_rev_31
+  Document title: FAA Type Certificate Data Sheet A46NM, Airbus A330, Revision 31
+  Source URL: https://web.archive.org/web/20220927004823/https://rgl.faa.gov/Regulatory_and_Guidance_Library/rgMakeModel.nsf/0/47f429eb1c4a37808625839f0077dd8f/$FILE/A46NM_Rev_31.pdf
+  Page or section: Section V, PDF p.30, VFE table, slats/flaps/ailerons in degrees
+  Notes: Aileron droop omitted. A330-200/-200F/-300 column.
+END FIELD
 
 FIELD flaps.type
   Value: single-slotted

@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Airbus A380-800
 ICAO: A388
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -517,6 +517,151 @@ FIELD vertical_tail.rudder_area_ratio
   Applicability: A380-800 visible projected rudder geometry
   Uncertainty: +/-0.04
   Notes: Physical area ratio only; not control effectiveness.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: single-slotted
+  Unit: -
+  Status: research-report
+  Source: delft_flap_framework_2014
+  Document title: Design Framework for Trailing Edge High-Lift Systems
+  Source URL: https://repository.tudelft.nl/record/uuid%3A40c18b6c-69a4-4365-afbd-4c61f390a522
+  Page or section: Table 2.1, PDF p.54, SSF
+  Notes: Family classification. No individual panel chord or angle is implied.
+END FIELD
+
+FIELD flaps.eta_inboard
+  Value: 0.125
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a380_acap_2025_12
+  Document title: A380 Aircraft Characteristics - Airport and Maintenance Planning
+  Source URL: https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-12/AC_A380_20251201.pdf
+  Page or section: PDF p.39, Trailing Edge Flaps Extended, rear view
+  Notes: At 2100 px page height, centre x=1243, tip 263, drawn flap edges 1120 and 615. Absolute offset from centre / 980 px. Projected deployed envelope, uncertainty about 0.02 in station.
+END FIELD
+
+FIELD flaps.eta_outboard
+  Value: 0.64
+  Unit: -
+  Status: inferred-with-uncertainty
+  Source: airbus_a380_acap_2025_12
+  Document title: A380 Aircraft Characteristics - Airport and Maintenance Planning
+  Source URL: https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-12/AC_A380_20251201.pdf
+  Page or section: PDF p.39, Trailing Edge Flaps Extended, rear view
+  Notes: At 2100 px page height, centre x=1243, tip 263, drawn flap edges 1120 and 615. Absolute offset from centre / 980 px. Projected deployed envelope, uncertainty about 0.02 in station.
+END FIELD
+
+FIELD flaps.settings.1.flap_angle_deg
+  Value: 0.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: anacna_a380
+  Document title: ANACNA Scheda Informativa Airbus A380-800
+  Source URL: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  Page or section: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  Notes: Secondary summary of normal configurations, slat/flap order reversed for the record.
+END FIELD
+
+FIELD flaps.settings.1.slat_angle_deg
+  Value: 20.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: anacna_a380
+  Document title: ANACNA Scheda Informativa Airbus A380-800
+  Source URL: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  Page or section: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  Notes: Secondary summary of normal configurations, slat/flap order reversed for the record.
+END FIELD
+
+FIELD flaps.settings.1+F.flap_angle_deg
+  Value: 8.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: anacna_a380
+  Document title: ANACNA Scheda Informativa Airbus A380-800
+  Source URL: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  Page or section: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  Notes: Secondary summary of normal configurations, slat/flap order reversed for the record.
+END FIELD
+
+FIELD flaps.settings.1+F.slat_angle_deg
+  Value: 20.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: anacna_a380
+  Document title: ANACNA Scheda Informativa Airbus A380-800
+  Source URL: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  Page or section: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  Notes: Secondary summary of normal configurations, slat/flap order reversed for the record.
+END FIELD
+
+FIELD flaps.settings.2.flap_angle_deg
+  Value: 17.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: anacna_a380
+  Document title: ANACNA Scheda Informativa Airbus A380-800
+  Source URL: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  Page or section: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  Notes: Secondary summary of normal configurations, slat/flap order reversed for the record.
+END FIELD
+
+FIELD flaps.settings.2.slat_angle_deg
+  Value: 20.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: anacna_a380
+  Document title: ANACNA Scheda Informativa Airbus A380-800
+  Source URL: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  Page or section: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  Notes: Secondary summary of normal configurations, slat/flap order reversed for the record.
+END FIELD
+
+FIELD flaps.settings.3.flap_angle_deg
+  Value: 26.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: anacna_a380
+  Document title: ANACNA Scheda Informativa Airbus A380-800
+  Source URL: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  Page or section: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  Notes: Secondary summary of normal configurations, slat/flap order reversed for the record.
+END FIELD
+
+FIELD flaps.settings.3.slat_angle_deg
+  Value: 23.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: anacna_a380
+  Document title: ANACNA Scheda Informativa Airbus A380-800
+  Source URL: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  Page or section: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  Notes: Secondary summary of normal configurations, slat/flap order reversed for the record.
+END FIELD
+
+FIELD flaps.settings.FULL.flap_angle_deg
+  Value: 33.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: anacna_a380
+  Document title: ANACNA Scheda Informativa Airbus A380-800
+  Source URL: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  Page or section: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  Notes: Secondary summary of normal configurations, slat/flap order reversed for the record.
+END FIELD
+
+FIELD flaps.settings.FULL.slat_angle_deg
+  Value: 23.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: anacna_a380
+  Document title: ANACNA Scheda Informativa Airbus A380-800
+  Source URL: https://anacna.it/attachments/article/334/SCHEDA%20INFORMATIVA%20A380.pdf
+  Page or section: PDF p.6, section 4, Airbus STL945.1 380/05 issue 2
+  Notes: Secondary summary of normal configurations, slat/flap order reversed for the record.
 END FIELD
 
 CONTROL SURFACES

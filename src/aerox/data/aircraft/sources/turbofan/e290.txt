@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: Embraer E190-E2
 ICAO: E290
-Last reviewed: 2026-11-23
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -505,6 +505,18 @@ OTHER PARAMETERS
   kinematic.landing_distance_m = 1215; manufacturer-published; embraer_e190e2_spec_2025; landing field length at MLW, ISA, SL.
   kinematic.cruise_range_nm = 2950; manufacturer-published; embraer_e190e2_spec_2025; full passengers, LRC, typical reserves, 100 nm alternate.
   Other kinematic fields = E190 values; inferred-with-uncertainty; aerox_legacy_aircraft_database; no E290 WRAP or APD data were found, so the E190 record values are used.
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.type
+  Value: single-slotted
+  Unit: -
+  Status: research-report
+  Source: tcca_ejets_oe_2023
+  Document title: Transport Canada E-Jets Operational Evaluation Report, Revision 1
+  Source URL: https://tc.canada.ca/sites/default/files/2023-12/OE_EMBRAER_E170_E-JETS_OE_REPORT_REVISION_1_0.pdf
+  Page or section: PDF p.59, E190 to E190-E2 and E195-E2 differences
+END FIELD
 
 CONTROL SURFACES
 

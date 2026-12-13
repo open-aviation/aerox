@@ -120,10 +120,10 @@ def test_control_surfaces_follow_the_record():
     assert not controls["spoiler"]["approximate"]
     rows = {row[0]: row for row in geometry.details["elevator"]["rows"]}
     assert rows["Chord ratio"][1] == pytest.approx(0.31)
-    # A record without flap or slat data gets no flaps or slats.
+    # A380 settings supply the slat angles, and stations bound the flaps.
     geometry = aircraft_geometry(load_aircraft("A388"))
     controls = {c["name"]: c for c in geometry.controls}
-    assert set(controls) == {"aileron", "spoiler", "rudder"}
+    assert set(controls) == {"flap", "slat", "aileron", "spoiler", "rudder"}
     # Spoiler stations from the record, chord ratio from the drawing rule.
     rows = {row[0]: row for row in geometry.details["spoiler"]["rows"]}
     assert rows["Span limits η"][3] == "record"
@@ -134,7 +134,18 @@ def test_control_surfaces_follow_the_record():
     aircraft.flaps.eta_outboard = None
     rows = {row[0]: row for row in aircraft_geometry(aircraft).details["flap"]["rows"]}
     assert rows["Outboard station η"][1] == pytest.approx(0.617)
-    assert not aircraft_geometry(load_aircraft("AT72")).controls
+    assert not aircraft_geometry(load_aircraft("SF34")).controls
+
+
+def test_lever_positions_are_labels_without_implied_angles():
+    from aerox.plot import viewer_data
+
+    data = viewer_data([load_aircraft("B738"), load_aircraft("B788")])
+    assert data["B738"]["settings"] == []
+    rows = dict((r[0], r[1]) for r in data["B738"]["details"]["flap"]["rows"])
+    assert rows["Lever positions"] == "UP, 1, 2, 5, 10, 15, 25, 30, 40"
+    assert data["B788"]["settings"] == [["1", 0, None]]
+    assert "slat" in data["B788"]["details"]
 
 
 @pytest.mark.parametrize("code", ["BCS1", "BCS3"])

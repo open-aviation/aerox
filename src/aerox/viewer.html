@@ -1126,7 +1126,8 @@ function updateSettings() {
   setting = "";
   const settings = DATA[shown].settings || [];
   const movable = (DATA[shown].controls || []).some((c) => c.deflect);
-  settingBox.hidden = !(settings.length && movable);
+  // A slats-only setting with no measured slat angle has nothing to rotate.
+  settingBox.hidden = !movable || !settings.some(([, flap, slat]) => flap > 0 || slat > 0);
   settingSelect.replaceChildren(new Option("clean", ""));
   for (const [name, flap, slat] of settings) {
     const text = `${name}: flap ${flap}°` + (slat != null ? `, slat ${slat}°` : "");

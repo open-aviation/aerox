@@ -63,7 +63,7 @@ vertical_tail:
   arm: null
   rudder_area_ratio: null
 flaps:
-  type: null
+  type: mixed-single-double-slotted
   area: null
   eta_inboard: null
   eta_outboard: null
@@ -71,6 +71,14 @@ flaps:
   chord_ratio: null
   slatted_area_ratio: null
   settings: null
+  lever_positions:
+  - UP
+  - '1'
+  - '5'
+  - '10'
+  - '20'
+  - '25'
+  - '30'
 spoiler:
   span_limits:
   - 0.185

@@ -91,7 +91,22 @@ flaps:
   flapped_area_ratio: null
   chord_ratio: null
   slatted_area_ratio: null
-  settings: null
+  settings:
+    '1':
+      flap_angle_deg: 0.0
+      slat_angle_deg: 16.0
+    1+F:
+      flap_angle_deg: 8.0
+      slat_angle_deg: 16.0
+    '2':
+      flap_angle_deg: 14.0
+      slat_angle_deg: 20.0
+    '3':
+      flap_angle_deg: 22.0
+      slat_angle_deg: 23.0
+    FULL:
+      flap_angle_deg: 32.0
+      slat_angle_deg: 23.0
 aileron:
   span_limits:
   - 0.662

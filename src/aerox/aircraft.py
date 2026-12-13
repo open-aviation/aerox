@@ -218,8 +218,19 @@ class Flaps:
     chord_ratio: Optional[float] = None
     slatted_area_ratio: Optional[float] = None
     settings: Optional[Dict[str, FlapSetting]] = None
+    lever_positions: list[str] | None = None
 
     def __post_init__(self) -> None:
+        positions = self.lever_positions
+        if positions is not None and (
+            not isinstance(positions, list)
+            or not positions
+            or any(not isinstance(p, str) or not p.strip() for p in positions)
+            or len(set(positions)) != len(positions)
+        ):
+            raise ValueError(
+                "lever_positions must be a non-empty list of unique labels"
+            )
         if self.type is not None and self.type not in FLAP_TYPES:
             raise ValueError(f"unsupported flap type: {self.type!r}")
         for name in (

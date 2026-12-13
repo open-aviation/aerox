@@ -1,7 +1,7 @@
 AEROX AIRCRAFT SOURCE NOTES
 Aircraft: ATR 42-400
 ICAO: AT44
-Last reviewed: 2026-08-05
+Last reviewed: 2026-12-13
 Source ledger: sources/sources.yml
 
 CERTIFICATION SCOPE
@@ -397,6 +397,41 @@ FIELD vertical_tail.rudder_area_ratio
   Reason unavailable: No exact-model public value has been adopted.
   Searched source: easa_a084_issue_14
   Search record: EASA TCDS EASA.A.084 and direct ATR model brochures searched. TCDS defers geometry to approved manuals; brochure values are retained by exact brochure model. No exact ATR 42-400 planform source was located for AT44.
+END FIELD
+
+HIGH-LIFT DEVICES
+
+FIELD flaps.settings.15.flap_angle_deg
+  Value: 15.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: atr_42_400_500_flaps
+  Document title: ATR 42 Model 400/500, Flight Controls
+  Source URL: https://www.manualslib.com/manual/1805030/Atr-42-300.html?page=386
+  Page or section: 1.09.50 p.2, December 1995, flaps control lever
+  Notes: Normal flap settings for ATR 42-400.
+END FIELD
+
+FIELD flaps.settings.25.flap_angle_deg
+  Value: 25.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: atr_42_400_500_flaps
+  Document title: ATR 42 Model 400/500, Flight Controls
+  Source URL: https://www.manualslib.com/manual/1805030/Atr-42-300.html?page=386
+  Page or section: 1.09.50 p.2, December 1995, flaps control lever
+  Notes: Normal flap settings for ATR 42-400.
+END FIELD
+
+FIELD flaps.settings.35.flap_angle_deg
+  Value: 35.0
+  Unit: deg
+  Status: secondary-compilation
+  Source: atr_42_400_500_flaps
+  Document title: ATR 42 Model 400/500, Flight Controls
+  Source URL: https://www.manualslib.com/manual/1805030/Atr-42-300.html?page=386
+  Page or section: 1.09.50 p.2, December 1995, flaps control lever
+  Notes: Normal flap settings for ATR 42-400.
 END FIELD
 
 LEGACY PARAMETERS

@@ -342,6 +342,28 @@ def test_high_lift_named_settings_preserve_variant_and_missing_angles():
     assert flaps.settings["slats + flaps 20"].slats_extended is True
 
 
+def test_high_lift_settings_distinguish_variants_and_lever_labels():
+    assert load_aircraft("A333").flaps.settings["FULL"].flap_angle_deg == 32
+    assert "FULL" not in load_aircraft("A339").flaps.settings
+    assert load_aircraft("A388").flaps.settings["FULL"].slat_angle_deg == 23
+    assert load_aircraft("AT45").flaps.settings["35"].flap_angle_deg == 35
+    assert (
+        load_aircraft("AT76").flaps.eta_outboard
+        == load_aircraft("AT76").aileron.span_limits[0]
+    )
+    assert "17" in load_aircraft("B789").flaps.lever_positions
+    assert "17" not in load_aircraft("B788").flaps.lever_positions
+    assert load_aircraft("B772").flaps.angles_rad("1") == (0, None)
+    with pytest.raises(KeyError):
+        load_aircraft("B772").flaps.angles_rad("30")
+
+
+@pytest.mark.parametrize("positions", [[], "UP", ["UP", 1], [" "], ["1", "1"]])
+def test_flaps_reject_invalid_lever_positions(positions):
+    with pytest.raises(ValueError, match="lever_positions"):
+        Flaps(lever_positions=positions)
+
+
 @pytest.mark.parametrize(
     "changes",
     [

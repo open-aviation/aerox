@@ -70,7 +70,13 @@ flaps:
   flapped_area_ratio: null
   chord_ratio: null
   slatted_area_ratio: null
-  settings: null
+  settings:
+    '15':
+      flap_angle_deg: 15.0
+    '25':
+      flap_angle_deg: 25.0
+    '35':
+      flap_angle_deg: 35.0
 engine:
   type: turboprop
   mount: front wing leading mounted
