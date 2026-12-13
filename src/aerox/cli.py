@@ -9,8 +9,9 @@ aerox view --out viewer.html   write the page to a file instead of serving it
 from __future__ import annotations
 
 import argparse
+import subprocess
+import sys
 import tempfile
-import webbrowser
 from collections.abc import Sequence
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -56,19 +57,41 @@ def make_server(page: bytes, host: str = "127.0.0.1", port: int = 8765):
         return ThreadingHTTPServer((host, 0), Handler)
 
 
+def _open_browser(url: str) -> None:
+    # Browser processes can inherit the launcher's terminal for their lifetime.
+    # Isolate their output while retaining Python's platform and BROWSER handling.
+    try:
+        subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import sys, webbrowser; sys.exit(not webbrowser.open(sys.argv[1]))",
+                url,
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        print(
+            f"Could not open a browser automatically. Open {url} manually.",
+            file=sys.stderr,
+        )
+
+
 def _view(args: argparse.Namespace) -> int:
     page = viewer_page(args.icao)
     if args.out:
         args.out.write_bytes(page)
         print(args.out.resolve())
         if not args.no_open:
-            webbrowser.open(args.out.resolve().as_uri())
+            _open_browser(args.out.resolve().as_uri())
         return 0
     server = make_server(page, args.host, args.port)
     url = f"http://{args.host}:{server.server_address[1]}/"
-    print(f"aerox aircraft viewer at {url}  (Ctrl+C to stop)")
+    print(f"aerox aircraft viewer at {url}  (Ctrl+C to stop)", flush=True)
     if not args.no_open:
-        webbrowser.open(url)
+        _open_browser(url)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
