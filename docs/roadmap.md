@@ -1,6 +1,13 @@
 # Roadmap
 
-Updated: 2026-12-10
+Updated: 2026-12-13
+
+## Release 0.11
+
+- **Aircraft data.** Added 22 aircraft for a total of 173, including the COMAC C919 and C909 (`AJ27`), A330-800, E195-E2, MD-80 series and MD-90. The 777-8 and 777-9 records use preliminary planning data. [Aircraft data and limitations](aircraft-data.md)
+- **Control surfaces and viewer.** Added measurements from manufacturer drawings and more flap and slat settings, including both A220 variants. The viewer distinguishes lever labels from physical deflections and shows the Dash 8 Q200 and Q300 with high wings and T-tails. [Control surfaces](aircraft-data.md#control-surfaces)
+- **Fuel flow.** The calibrated fuel model accepts Mach number or true airspeed in m/s. Use `mach=` or `tas=` to make the units explicit. Updated A350 wing geometry and refitted the A350-900 cruise calibration. [Fuel model](fuel.md)
+- **Available thrust.** The rating table now covers 537 engine variants, including the JT8D-200 series and GE9X-105B1A. [Thrust model and limits](thrust.md)
 
 ## Release 0.10
 
