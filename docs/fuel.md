@@ -45,20 +45,20 @@ The model has these attributes:
 
 ## Aircraft and engines
 
-There are 20 calibrations for 16 types. `available_fuel_models()` gives the list of (type, engine family) pairs.
+There are 36 calibrations for 28 types. `available_fuel_models()` gives the list of (type, engine family) pairs.
 
 | Type | Calibrations | Default |
 |---|---|---|
 | A20N | `mixed`, `leap_1a`, `pw1100g` | `mixed` |
 | A320 | `mixed`, `cfm56_5b`, `v2500` | `mixed` |
-| A319 | `cfm56_5b` | CFM56-5B7 |
+| A319 | `mixed`, `cfm56_5b` | `mixed` |
 | A21N | `pw1100g` | PW1133G-JM |
 | A359 | `trent_xwb` | Trent XWB-84 |
-| B737, B738, B739 | `cfm56_7b` | CFM56-7B26 |
+| B737, B738, B739 | `mixed`, `cfm56_7b` | `mixed` |
 | B77W | `ge90_115b` | GE90-115B |
-| A321, A332, A333, B744, B772, B789, B78X | `mixed` | `mixed` |
+| A321, A332, A333, B38M, B39M, B744, B748, B752, B763, B764, B772, B788, B789, B78X, E170, E190, E195, E75L, E75S | `mixed` | `mixed` |
 
-Without `engine`, the model uses the mixed-fleet calibration of the type. If the type has no mixed-fleet calibration, the model uses the default engine of the aircraft record. With `engine`, give a name from the engine options of the aircraft record. The model then uses the calibration of that engine family. If that family has no calibration, the model uses the mixed-fleet calibration of the type. If the type has no mixed-fleet calibration either, `build_fuel_model` raises an error. For example, the A319 with V2500 engines has no calibration.
+Without `engine`, the model uses the mixed-fleet calibration of the type. If the type has no mixed-fleet calibration, the model uses the default engine of the aircraft record. With `engine`, give a name from the engine options of the aircraft record. The model then uses the calibration of that engine family. If that family has no calibration, the model uses the mixed-fleet calibration of the type. If the type has no mixed-fleet calibration either, `build_fuel_model` raises an error. For example, the A319 with V2500 engines uses the mixed-fleet calibration. To retain the earlier engine-specific results for the A319 or B737/B738/B739, specify `engine="CFM56-5B7"` or `engine="CFM56-7B26"`, respectively.
 
 Each calibration has an effective cruise TSFC, fitted to measured cruise fuel burn. The TSFC also absorbs the error of the drag model, so it is not the TSFC of the engine alone. The idle fuel flow and the reference cruise thrust come from the engine data.
 
@@ -68,6 +68,28 @@ For a type or engine without a calibration, give your own TSFC. The idle fuel fl
 fuel = build_fuel_model("A388", tsfc=1.6e-5)
 fuel = build_fuel_model("A320", engine="CFM56-5B4", tsfc=1.8e-5, idle_fuel_flow=0.1)
 ```
+
+## Steady cruise calibration
+
+The mixed-fleet fits for A319, A320, A321, B38M, B39M, B737, B738, B739,
+B744, B748, B752, B763, B764, B788, B789, B78X, E170, E190, E195, E75L
+and E75S use ACARS fuel flow measurements. The reports do not reliably
+identify engine variants. Engine-specific fits are unchanged.
+
+We selected directly matched cruise reports at or above 25,000 ft, Mach
+0.65–0.90, with absolute vertical rate at most 50 ft/min and estimated
+absolute acceleration at most 0.002 g. We sampled up to ten reports per
+aircraft, preferring distinct days. A robust regression trained on each
+well-sampled type screened extreme flows using mass, Mach, altitude and
+temperature. We fitted effective TSFC by minimizing mean absolute percentage
+error (MAPE) with equal weight per aircraft, holding idle flow and reference
+thrust fixed. Each type had at least five training and three test aircraft.
+
+On held-out aircraft, MAPE averaged 2.35% with equal weight across the 21
+types. This exploratory result applies to screened steady cruise. We inspected
+the split during development. B763 MAPE was 4.13% overall and 8.79% for
+the CRS report format. The reason for this difference remains unresolved.
+The B764 and E75S estimates each rely on only seven test aircraft.
 
 ## Method and limits
 

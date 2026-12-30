@@ -108,7 +108,7 @@ The maximum lift-to-drag ratio of every turbofan aircraft in the database:
 
 ### Fuel flow
 
-The calibrated fuel model combines the aircraft drag with an engine law calibrated on measured cruise fuel burn, for 16 aircraft types. It gives the total fuel flow in kg/s, with the altitude in m, the mass in kg and the vertical rate in m/s:
+The calibrated fuel model combines the aircraft drag with an engine law calibrated on measured cruise fuel burn, for 28 aircraft types. It gives the total fuel flow in kg/s, with the altitude in m, the mass in kg and the vertical rate in m/s:
 
 ```python
 from aerox.models import build_fuel_model
@@ -172,7 +172,7 @@ cas = aero.mach2cas(mach=0.78, h=10_000)   # m/s
 
 - **Aircraft data.** One YAML record per type with geometry, mass limits, and engine data. Each geometry and mass value has a source note under `src/aerox/data/aircraft/sources`.
 - **Drag.** A geometry model with skin friction and form drag, induced and wave drag, and terms for deployed flaps, slats and landing gear.
-- **Fuel flow.** A calibrated fuel model from the drag and an engine law fitted to measured cruise fuel burn, for 16 types (see [Fuel flow](docs/fuel.md)).
+- **Fuel flow.** A calibrated fuel model from the drag and an engine law fitted to measured cruise fuel burn, for 28 types (see [Fuel flow](docs/fuel.md)).
 - **Available thrust.** Take-off, maximum continuous, maximum climb, maximum cruise and idle thrust from the type certificate ratings of 537 engine variants (see [Available thrust](docs/thrust.md)).
 - **Math backends.** The drag model is also available as a closed-form expression for JAX and CasADi, for optimization and automatic differentiation (see [Math backends](docs/backends.md)).
 - **Viewer and drawings.** `aerox view` and `aerox.plot`, 2D and 3D outline drawings of each aircraft and a table of its record values.

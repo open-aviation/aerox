@@ -9,7 +9,7 @@ performance models for 170+ aircraft types, built from open sources.
   load them, and where each value comes from.
 - [Drag](drag.md): the geometry-based drag model and the simpler parabolic
   polar, how to evaluate them, and their accuracy.
-- [Fuel flow](fuel.md): corrected engine fuel flow from clean flight states or net thrust, with measured cruise calibrations for 20 configurations across 16 types, and phase-specific accuracy.
+- [Fuel flow](fuel.md): corrected engine fuel flow from clean flight states or net thrust, with measured cruise calibrations for 36 configurations across 28 types, and phase-specific accuracy.
 - [Available thrust](thrust.md): take-off, maximum continuous, climb, cruise
   and idle thrust from engine type certificate ratings, and their accuracy.
 - [Math backends](backends.md): the drag model with JAX and CasADi, for

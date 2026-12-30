@@ -8,10 +8,25 @@ from aerox.models import available_fuel_models, build_fuel_model
 
 def test_every_calibration_builds_and_gives_positive_flow():
     variants = available_fuel_models()
-    assert len(variants) == 20
-    assert len({ty for ty, _ in variants}) == 16
+    assert len(variants) == 36
+    assert len({ty for ty, _ in variants}) == 28
     for ty, _ in variants:
         assert build_fuel_model(ty).fuel_flow(0.75, 9500.0, 80000.0) > 0
+
+
+def test_steady_cruise_defaults():
+    types = (
+        "A319 A320 A321 B38M B39M B737 B738 B739 B744 B748 B752 B763 B764 "
+        "B788 B789 B78X E170 E190 E195 E75L E75S"
+    )
+    for code in types.split():
+        assert build_fuel_model(code).calibration == "mixed"
+    assert build_fuel_model("A321").tsfc == pytest.approx(1.836899863534432e-5)
+    assert build_fuel_model("B738").tsfc == pytest.approx(1.8916239624410463e-5)
+    assert build_fuel_model("B772").tsfc == pytest.approx(1.5756368642448452e-5)
+    for code in ("B37M", "B773"):
+        with pytest.raises(ValueError, match="tsfc="):
+            build_fuel_model(code)
 
 
 def test_engine_selection():
@@ -21,16 +36,16 @@ def test_engine_selection():
     assert (cfm.engine, cfm.calibration) == ("CFM56-5B4", "cfm56_5b")
     assert build_fuel_model("A320", "V2527-A5").calibration == "v2500"
     assert build_fuel_model("A20N", "LEAP-1A26").calibration == "leap_1a"
-    # The default engine of the record when the type has no mixed-fleet fit.
-    b738 = build_fuel_model("B738")
+    assert build_fuel_model("A21N").calibration == "pw1100g"
+    b738 = build_fuel_model("B738", "CFM56-7B26")
     assert (b738.engine, b738.calibration) == ("CFM56-7B26", "cfm56_7b")
     # A mixed-fleet fit covers every engine option of the type.
     assert build_fuel_model("B772", "GE90-85B").calibration == "mixed"
     assert build_fuel_model("B744").n_engines == 4
     with pytest.raises(ValueError, match="not an option"):
         build_fuel_model("A320", "GE90-115B")
-    with pytest.raises(ValueError, match="tsfc="):
-        build_fuel_model("A319", "V2522-A5")
+    assert build_fuel_model("A319", "V2522-A5").calibration == "mixed"
+    assert build_fuel_model("A319", "CFM56-5B7").calibration == "cfm56_5b"
     with pytest.raises(ValueError, match="tsfc="):
         build_fuel_model("A388")
 

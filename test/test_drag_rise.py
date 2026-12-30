@@ -8,7 +8,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from aerox import get_available_aircraft, load_aircraft
+from aerox import aero, get_available_aircraft, load_aircraft
 from aerox.models.drag import (
     DragCondition,
     TransonicGeometryDragModel,
@@ -20,7 +20,7 @@ from aerox.models.drag.wave import (
     DRAG_RISE_ONSET_MARGIN,
     KornLockWaveDrag,
 )
-from aerox.models.fuel import build_fuel_model
+from aerox.models.fuel import _delta, build_fuel_model
 
 K, G = DRAG_RISE_COEFFICIENT, DRAG_RISE_ONSET_MARGIN
 
@@ -126,42 +126,29 @@ def test_drag_above_the_cruise_mach_regression():
     assert float(b.total) == pytest.approx(0.037598017211616, rel=1e-9)
 
 
-# Fuel flow in kg/s of release 0.9, before the drag-rise term, at 10,668 m
-# ISA with 0.8 MTOW, and at 11,887 m ISA + 5 K with 0.7 MTOW.
-FUEL_AT_CRUISE = {
-    ("A320", 0.79): (0.6807512551501314, 0.6004061046068567),
-    ("A320", 0.76): (0.6531286822799597, 0.5772121736475412),
-    ("B738", 0.79): (0.706038544043125, 0.6227122553971963),
-    # B77W and A359: values with the sourced wing chords and the matching
-    # calibration.
-    ("B77W", 0.84): (2.3143144977930574, 2.0668989791762717),
-    ("A359", 0.85): (1.6943984225524928, 1.4909890543713689),
-    ("B744", 0.85): (3.0873874815874798, 2.765959022828619),
-    ("B744", 0.82): (2.9547372886217675, 2.6441767338279014),
-}
-
-
-@pytest.mark.parametrize("key", FUEL_AT_CRUISE, ids=str)
-def test_fuel_flow_at_and_below_the_cruise_mach_is_unchanged(key):
-    code, mach = key
-    aircraft = load_aircraft(code)
-    assert mach <= aircraft.drag.reference_mach
+@pytest.mark.parametrize("code", ["A320", "B738", "B77W", "A359", "B744"])
+@pytest.mark.parametrize("altitude, fraction, dt", [(10668, 0.8, 0), (11887, 0.7, 5)])
+def test_fuel_effect_of_drag_rise(code, altitude, fraction, dt):
     model = build_fuel_model(code)
-    expected = FUEL_AT_CRUISE[key]
-    assert float(model.fuel_flow(mach, 10668.0, 0.8 * aircraft.mtow)) == (
-        pytest.approx(expected[0], rel=1e-12)
-    )
-    assert float(model.fuel_flow(mach, 11887.0, 0.7 * aircraft.mtow, dT=5.0)) == (
-        pytest.approx(expected[1], rel=1e-12)
-    )
+    aircraft = model.aircraft
+    onset = model.drag.drag_rise_onset_mach
+    mach = np.array([onset - 0.03, onset, aircraft.mmo])
+    mass = fraction * aircraft.mtow
+    actual = model.fuel_flow(mach=mach, h=altitude, mass=mass, dT=dt)
 
-
-def test_fuel_flow_at_mmo_regression():
-    aircraft = load_aircraft("A320")
-    model = build_fuel_model("A320")
-    # Release 0.9 gave 0.72762 kg/s; the term adds 8.1 drag counts at MMO.
-    value = float(model.fuel_flow(0.82, 10668.0, 0.8 * aircraft.mtow))
-    assert value == pytest.approx(0.7485569288077825, rel=1e-9)
+    # Disable only the cubic term. Restoring its force via acceleration
+    # must recover the calibrated fuel flow at the same flight conditions.
+    model.drag = replace(model.drag, drag_rise_onset_mach=None)
+    baseline = model.fuel_flow(mach=mach, h=altitude, mass=mass, dT=dt)
+    np.testing.assert_array_equal(actual[:2], baseline[:2])
+    assert actual[2] > baseline[2]
+    pressure = aero.p0 * _delta(altitude)
+    q = 0.5 * aero.gamma * pressure * mach**2
+    extra_drag = q * aircraft.wing.area * K * np.maximum(mach - onset, 0.0) ** 3
+    expected = model.fuel_flow(
+        mach=mach, h=altitude, mass=mass, dT=dt, acc=extra_drag / mass
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-10)
 
 
 def test_expression_drag_rise_runs_in_jax():

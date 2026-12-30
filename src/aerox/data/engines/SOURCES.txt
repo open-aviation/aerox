@@ -86,3 +86,12 @@ Bypass ratios of engines outside the ICAO databank
   bypass ratio, its basis (published or estimate) and its source. The thrust
   model uses a row only when the ICAO databank has no bypass ratio for the
   engine or its family. A variant row has priority over a family row.
+
+Steady cruise ACARS calibration, 2026-12-29 dataset
+  File: fuel_calibrations.csv
+  Scope: mixed rows for A319 A320 A321 B38M B39M B737 B738 B739 B744 B748
+    B752 B763 B764 B788 B789 B78X E170 E190 E195 E75L E75S.
+  Effective TSFC in kg/(N s) fitted against total measured fuel flow.
+  Per-engine idle flow (kg/s) and reference thrust (N) retain the prior
+  model or default engine values. See docs/fuel.md for method and limits.
+  Only aggregate parameters are distributed. Flight reports remain private.
