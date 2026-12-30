@@ -1,6 +1,11 @@
 # Roadmap
 
-Updated: 2026-12-13
+Updated: 2026-12-30
+
+## Release 0.12
+
+- **Fuel flow.** AeroX now provides 36 calibrations across 28 aircraft types. Steady-cruise ACARS measurements supplied mixed-fleet fits for 21 types, including 12 newly supported types. The A319, B737, B738 and B739 now default to mixed-fleet fits. Explicit engine-specific calibrations remain unchanged.
+- **Validation.** Mean absolute percentage error averaged 2.35% across the 21 types on held-out aircraft in screened steady cruise. B763 errors varied by report format. See [fuel model methods and limits](fuel.md#steady-cruise-calibration).
 
 ## Release 0.11
 
